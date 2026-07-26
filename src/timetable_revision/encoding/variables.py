@@ -77,6 +77,11 @@ class VariableMap:
                 f"A variável SAT {variable} não está registrada."
             ) from error
 
+    def contains_variable(self, variable: int) -> bool:
+        """Verifica se uma variável pertence ao mapa de alocações"""
+
+        return abs(variable) in self._variable_to_assignment
+
     def __len__(self) -> int:
         """Retorna a quantidade total de variáveis criadas."""
 
