@@ -216,3 +216,108 @@ def test_rejects_inconsistent_protected_constraints(
             clauses=inconsistent_clauses,
             belief_encoder=belief_encoder,
         )
+
+def test_finds_minimum_incision_for_overlapping_kernels(
+    small_instance: TimetableInstance,
+    original_solution: TimetableSolution,
+) -> None:
+    variable_map = VariableMap(small_instance)
+
+    hard_clauses = HardConstraintEncoder(
+        instance=small_instance,
+        variable_map=variable_map,
+    ).encode()
+
+    belief_base = BeliefBase.from_solution(
+        original_solution
+    )
+
+    belief_encoder = BeliefEncoder(
+        belief_base=belief_base,
+        variable_map=variable_map,
+    )
+
+    ia_variable = variable_map.get(
+        course_id="IA",
+        timeslot_id="SEG_08",
+        room_id="S101",
+    )
+
+    grafos_variable = variable_map.get(
+        course_id="GRAFOS",
+        timeslot_id="SEG_10",
+        room_id="S102",
+    )
+
+    logica_variable = variable_map.get(
+        course_id="LOGICA",
+        timeslot_id="TER_08",
+        room_id="S101",
+    )
+
+    # Criamos propositalmente dois conflitos:
+    #
+    # IA e GRAFOS não podem manter simultaneamente
+    # suas alocações originais.
+    #
+    # GRAFOS e LOGICA também não podem manter
+    # simultaneamente suas alocações originais.
+    protected_conflict_clauses = [
+        [-ia_variable, -grafos_variable],
+        [-grafos_variable, -logica_variable],
+    ]
+
+    clauses = (
+        hard_clauses
+        + belief_encoder.encode()
+        + protected_conflict_clauses
+    )
+
+    result = ExactKernelRevision(
+        oracle=PySATOracle()
+    ).revise(
+        clauses=clauses,
+        belief_encoder=belief_encoder,
+    )
+
+    kernel_ids = {
+        frozenset(
+            belief.id
+            for belief in kernel
+        )
+        for kernel in result.kernels
+    }
+
+    assert kernel_ids == {
+        frozenset(
+            {
+                "keep::IA::SEG_08::S101",
+                "keep::GRAFOS::SEG_10::S102",
+            }
+        ),
+        frozenset(
+            {
+                "keep::GRAFOS::SEG_10::S102",
+                "keep::LOGICA::TER_08::S101",
+            }
+        ),
+    }
+
+    removed_ids = {
+        belief.id
+        for belief in result.removed_beliefs
+    }
+
+    assert removed_ids == {
+        "keep::GRAFOS::SEG_10::S102"
+    }
+
+    retained_ids = {
+        belief.id
+        for belief in result.retained_beliefs
+    }
+
+    assert retained_ids == {
+        "keep::IA::SEG_08::S101",
+        "keep::LOGICA::TER_08::S101",
+    }
