@@ -6,12 +6,10 @@ from timetable_revision.domain.beliefs import Belief
 from timetable_revision.encoding.beliefs import BeliefEncoder
 from timetable_revision.sat.oracle import CNF, SATOracle
 
-
-class UnrevisableBeliefBaseError(RuntimeError):
-    """
-    Indica que as restrições protegidas são inconsistentes
-    mesmo sem nenhuma crença da solução original.
-    """
+from timetable_revision.revision.base import (
+    UnrevisableBeliefBaseError,
+    selectors_to_beliefs,
+)
 
 
 @dataclass(frozen=True)
@@ -94,19 +92,19 @@ class ExactPartialMeetRevision:
             )
 
         remainders = tuple(
-            self._selectors_to_beliefs(
+            selectors_to_beliefs(
                 selectors=remainder,
                 belief_encoder=belief_encoder,
             )
             for remainder in remainder_selectors
         )
 
-        retained_beliefs = self._selectors_to_beliefs(
+        retained_beliefs = selectors_to_beliefs(
             selectors=selected_remainder,
             belief_encoder=belief_encoder,
         )
 
-        removed_beliefs = self._selectors_to_beliefs(
+        removed_beliefs = selectors_to_beliefs(
             selectors=removed_selectors,
             belief_encoder=belief_encoder,
         )
@@ -174,16 +172,4 @@ class ExactPartialMeetRevision:
         return max(
             remainders,
             key=len,
-        )
-
-    @staticmethod
-    def _selectors_to_beliefs(
-        selectors: Sequence[int],
-        belief_encoder: BeliefEncoder,
-    ) -> tuple[Belief, ...]:
-        """Converte seletores SAT em crenças."""
-
-        return tuple(
-            belief_encoder.belief_for_selector(selector)
-            for selector in selectors
         )
