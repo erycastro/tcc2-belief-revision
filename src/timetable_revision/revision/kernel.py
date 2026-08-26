@@ -7,15 +7,10 @@ from timetable_revision.encoding.beliefs import BeliefEncoder
 from timetable_revision.revision.hitting_set import minimum_hitting_set
 from timetable_revision.sat.oracle import CNF, SATOracle
 
-
-class UnrevisableBeliefBaseError(RuntimeError):
-    """
-    Indica que as restrições protegidas já são inconsistentes.
-
-    Nesse caso, remover crenças da base não é suficiente
-    para tornar o problema satisfatível.
-    """
-
+from timetable_revision.revision.base import (
+    UnrevisableBeliefBaseError,
+    selectors_to_beliefs,
+)
 
 @dataclass(frozen=True)
 class KernelRevisionResult:
@@ -101,19 +96,19 @@ class ExactKernelRevision:
             )
 
         kernels = tuple(
-            self._selectors_to_beliefs(
+            selectors_to_beliefs(
                 selectors=kernel,
                 belief_encoder=belief_encoder,
             )
             for kernel in kernel_selectors
         )
 
-        removed_beliefs = self._selectors_to_beliefs(
+        removed_beliefs = selectors_to_beliefs(
             selectors=incision,
             belief_encoder=belief_encoder,
         )
 
-        retained_beliefs = self._selectors_to_beliefs(
+        retained_beliefs = selectors_to_beliefs(
             selectors=retained_selectors,
             belief_encoder=belief_encoder,
         )
@@ -161,15 +156,3 @@ class ExactKernelRevision:
                     kernels.append(candidate)
 
         return tuple(kernels)
-
-    @staticmethod
-    def _selectors_to_beliefs(
-        selectors: Sequence[int],
-        belief_encoder: BeliefEncoder,
-    ) -> tuple[Belief, ...]:
-        """Converte seletores SAT novamente em crenças."""
-
-        return tuple(
-            belief_encoder.belief_for_selector(selector)
-            for selector in selectors
-        )
