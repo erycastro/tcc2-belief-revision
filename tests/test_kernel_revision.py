@@ -9,10 +9,10 @@ from timetable_revision.encoding.constraints import HardConstraintEncoder
 from timetable_revision.encoding.decoder import TimetableDecoder
 from timetable_revision.encoding.perturbations import PerturbationEncoder
 from timetable_revision.encoding.variables import VariableMap
-from timetable_revision.revision.kernel import (
-    ExactKernelRevision,
+from timetable_revision.revision.base import (
     UnrevisableBeliefBaseError,
 )
+from timetable_revision.revision.kernel import ExactKernelRevision
 from timetable_revision.sat.pysat_oracle import PySATOracle
 
 
