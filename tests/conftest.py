@@ -3,6 +3,7 @@ from timetable_revision.domain.instance import TimetableInstance
 from timetable_revision.domain.models import (
     Assignment,
     Course,
+    Professor,
     Room,
     Timeslot,
 )
@@ -15,18 +16,32 @@ def small_instance() -> TimetableInstance:
     courses = (
         Course(
             id="IA",
+            name="Inteligência Artificial",
             professor_id="P1",
             number_of_students=30,
         ),
         Course(
             id="GRAFOS",
+            name="Teoria dos Grafos",
             professor_id="P2",
             number_of_students=25,
         ),
         Course(
             id="LOGICA",
+            name="Lógica",
             professor_id="P1",
             number_of_students=20,
+        ),
+    )
+
+    professors = (
+        Professor(
+            id="P1",
+            name="Paulo"
+        ),
+        Professor(
+            id="P2",
+            name="Atílio"
         ),
     )
 
@@ -61,6 +76,7 @@ def small_instance() -> TimetableInstance:
 
     return TimetableInstance(
         courses=courses,
+        professors=professors,
         rooms=rooms,
         timeslots=timeslots,
     )
