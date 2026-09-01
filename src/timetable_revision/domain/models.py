@@ -1,8 +1,15 @@
 from dataclasses import dataclass
 
 @dataclass(frozen=True)
+class Professor:
+    id: str
+    nome: str
+
+
+@dataclass(frozen=True)
 class Course:
     id: str
+    name: str
     professor_id: str
     number_of_students: int
 
