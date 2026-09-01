@@ -1,6 +1,10 @@
 from pathlib import Path
-
-from timetable_revision.io.csv_loader import load_courses, load_professors
+from timetable_revision.io.csv_loader import (
+    load_courses,
+    load_professors,
+    load_rooms,
+    load_timeslots,
+)
 
 
 DATA_DIR = Path("data/synthetic")

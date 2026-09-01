@@ -1,7 +1,11 @@
 import csv
 from pathlib import Path
-
-from timetable_revision.domain.models import Course, Professor
+from timetable_revision.domain.models import (
+    Course,
+    Professor,
+    Room,
+    Timeslot,
+)
 
 
 def load_professors(path: str | Path) -> tuple[Professor, ...]:
