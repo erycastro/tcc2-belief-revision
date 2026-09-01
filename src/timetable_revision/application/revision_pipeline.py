@@ -9,11 +9,18 @@ from timetable_revision.encoding.perturbations import PerturbationEncoder
 from timetable_revision.encoding.variables import VariableMap
 from timetable_revision.revision.kernel import ExactKernelRevision
 from timetable_revision.sat.pysat_oracle import PySATOracle
+from timetable_revision.domain.solution import TimetableSolution
+from dataclasses import dataclass
 
+
+@dataclass(frozen=True)
+class RevisionPipelineResult:
+    revised_solution: TimetableSolution
+    changes: tuple[AssignmentChange, ...]
 
 def run_kernel_revision(
     scenario: RevisionScenario,
-) -> tuple[AssignmentChange, ...]:
+) -> RevisionPipelineResult:
 
     # 1. Cria uma variável SAT para cada alocação possível.
     variable_map = VariableMap(scenario.instance)
@@ -72,7 +79,12 @@ def run_kernel_revision(
     revised_solution = decoder.decode(result.model)
 
     # 8. Produto final: diferença entre antes e depois.
-    return compare_solutions(
-        scenario.original_solution,
-        revised_solution,
+    changes = compare_solutions(
+    scenario.original_solution,
+    revised_solution,
+    )
+
+    return RevisionPipelineResult(
+        revised_solution=revised_solution,
+        changes=changes,
     )

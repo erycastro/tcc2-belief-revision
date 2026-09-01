@@ -12,11 +12,12 @@ DATA_DIR = Path("data/synthetic")
 def test_runs_complete_kernel_revision_from_csv():
     scenario = load_scenario(DATA_DIR)
 
-    changes = run_kernel_revision(scenario)
+    result = run_kernel_revision(scenario)
 
-    assert len(changes) == 1
+    assert len(result.changes) == 1
+    assert len(result.revised_solution.assignments) == 3
 
-    change = changes[0]
+    change = result.changes[0]
 
     assert change.course_id == "IA"
 
