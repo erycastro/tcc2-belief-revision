@@ -1,0 +1,29 @@
+from pathlib import Path
+
+from timetable_revision.application.revision_pipeline import (
+    run_kernel_revision,
+)
+from timetable_revision.io.csv_loader import load_scenario
+
+
+DATA_DIR = Path("data/synthetic")
+
+
+def test_runs_complete_kernel_revision_from_csv():
+    scenario = load_scenario(DATA_DIR)
+
+    changes = run_kernel_revision(scenario)
+
+    assert len(changes) == 1
+
+    change = changes[0]
+
+    assert change.course_id == "IA"
+
+    assert change.old_timeslot_id == "SEG_08"
+    assert change.old_room_id == "S101"
+
+    assert (
+        change.new_timeslot_id != "SEG_08"
+        or change.new_room_id != "S101"
+    )
