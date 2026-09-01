@@ -31,11 +31,13 @@ def format_changes(
 
     for change in changes:
         course = courses[change.course_id]
-
         professor = professors[course.professor_id]
 
         old_timeslot = timeslots[change.old_timeslot_id]
         new_timeslot = timeslots[change.new_timeslot_id]
+
+        old_day = old_timeslot.day[:1].upper() + old_timeslot.day[1:]
+        new_day = new_timeslot.day[:1].upper() + new_timeslot.day[1:]
 
         lines.extend(
             [
@@ -44,13 +46,13 @@ def format_changes(
                 "",
                 "Antes:",
                 (
-                    f"  {old_timeslot.day} às "
+                    f"  {old_day} às "
                     f"{old_timeslot.period} — {change.old_room_id}"
                 ),
                 "",
                 "Depois:",
                 (
-                    f"  {new_timeslot.day} às "
+                    f"  {new_day} às "
                     f"{new_timeslot.period} — {change.new_room_id}"
                 ),
                 "",
