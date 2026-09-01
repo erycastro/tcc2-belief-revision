@@ -3,6 +3,7 @@ from pathlib import Path
 from timetable_revision.domain.models import Assignment
 from timetable_revision.domain.solution import TimetableSolution
 from timetable_revision.domain.instance import TimetableInstance
+from timetable_revision.domain.scenario import RevisionScenario
 from timetable_revision.domain.perturbations import (
     Perturbation,
     RoomUnavailable,
@@ -137,3 +138,15 @@ def load_perturbations(path: str | Path) -> tuple[Perturbation, ...]:
 
     return tuple(perturbations)
 
+def load_scenario(data_dir: str | Path) -> RevisionScenario:
+    data_dir = Path(data_dir)
+
+    return RevisionScenario(
+        instance=load_instance(data_dir),
+        original_solution=load_solution(
+            data_dir / "grade_original.csv"
+        ),
+        perturbations=load_perturbations(
+            data_dir / "perturbacoes.csv"
+        ),
+    )
