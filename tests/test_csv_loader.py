@@ -7,6 +7,7 @@ from timetable_revision.io.csv_loader import (
     load_timeslots,
     load_solution,
     load_perturbations,
+    load_scenario,
 )
 
 
@@ -123,3 +124,18 @@ def test_loads_room_unavailability_correctly():
 
     assert perturbation.room_id == "S101"
     assert perturbation.timeslot_id == "SEG_08"
+
+def test_loads_complete_revision_scenario():
+    scenario = load_scenario(DATA_DIR)
+
+    assert len(scenario.instance.courses) == 3
+    assert len(scenario.instance.professors) == 2
+    assert len(scenario.instance.rooms) == 2
+    assert len(scenario.instance.timeslots) == 3
+
+    assert len(scenario.original_solution.assignments) == 3
+    assert len(scenario.perturbations) == 1
+
+    assert scenario.original_solution.assignments[0].course_id == "IA"
+    assert scenario.perturbations[0].room_id == "S101"
+    assert scenario.perturbations[0].timeslot_id == "SEG_08"
