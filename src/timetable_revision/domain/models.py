@@ -3,7 +3,7 @@ from dataclasses import dataclass
 @dataclass(frozen=True)
 class Professor:
     id: str
-    nome: str
+    name: str
 
 
 @dataclass(frozen=True)
