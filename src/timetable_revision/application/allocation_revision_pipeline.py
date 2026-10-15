@@ -53,6 +53,9 @@ from timetable_revision.sat.pysat_oracle import (
 from timetable_revision.revision.kernel_reiter import (
     ReiterKernelRevision,
 )
+from timetable_revision.revision.partial_meet_reiter import (
+    ReiterPartialMeetRevision,
+)
 
 
 @dataclass(frozen=True)
@@ -259,6 +262,23 @@ def run_allocation_reiter_kernel_revision(
         preferences=preferences,
         perturbations=perturbations,
         operator=ReiterKernelRevision(
+            PySATOracle()
+        ),
+    )
+
+def run_allocation_reiter_partial_meet_revision(
+    sigaa: pd.DataFrame,
+    preferences: pd.DataFrame,
+    perturbations: tuple[
+        AllocationPerturbation,
+        ...,
+    ],
+) -> AllocationRevisionPipelineResult:
+    return run_allocation_revision(
+        sigaa=sigaa,
+        preferences=preferences,
+        perturbations=perturbations,
+        operator=ReiterPartialMeetRevision(
             PySATOracle()
         ),
     )

@@ -123,8 +123,7 @@ class ReiterKernelFinder:
                     selector
                     for selector
                     in all_selectors
-                    if selector
-                    not in excluded
+                    if selector not in excluded
                 )
 
                 kernel = (
@@ -239,8 +238,8 @@ class ReiterKernelRevision:
         para encontrar os conflitos minimais.
         """
 
-        # Primeiro verificamos se H + alpha é
-        # consistente sem nenhuma crença ativa.
+        # H + alpha precisa ser consistente mesmo
+        # sem nenhuma crença original ativa.
         background_result = (
             self.oracle.solve(
                 clauses=clauses,
@@ -259,11 +258,8 @@ class ReiterKernelRevision:
             belief_encoder.assumptions
         )
 
-        # Aqui está a principal diferença para a
-        # versão exata:
-        #
-        # não enumeramos diretamente todos os
-        # subconjuntos da base.
+        # Encontra todos os kernels usando
+        # Reiter + Black-Box expand-shrink.
         kernel_selectors = (
             self.kernel_finder.find_all(
                 clauses=clauses,
@@ -271,13 +267,17 @@ class ReiterKernelRevision:
             )
         )
 
-        # Se não há kernels, nenhuma crença precisa
-        # ser removida.
+        # A função de incisão escolhe um conjunto
+        # de crenças que intercepta todos os kernels.
+        #
+        # A implementação atual procura um hitting
+        # set de cardinalidade mínima.
         if kernel_selectors:
             incision = minimum_hitting_set(
                 universe=all_selectors,
                 conflict_sets=kernel_selectors,
             )
+
         else:
             incision = ()
 
@@ -292,6 +292,8 @@ class ReiterKernelRevision:
             not in removed_selector_set
         )
 
+        # Resolve novamente mantendo apenas as
+        # crenças que não pertencem à incisão.
         revised_result = (
             self.oracle.solve(
                 clauses=clauses,

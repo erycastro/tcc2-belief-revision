@@ -8,6 +8,7 @@ from timetable_revision.application.allocation_revision_pipeline import (
     run_allocation_kernel_revision,
     run_allocation_partial_meet_revision,
     run_allocation_reiter_kernel_revision,
+    run_allocation_reiter_partial_meet_revision,
 )
 from timetable_revision.domain.allocation_beliefs import (
     AllocationBeliefBase,
@@ -286,7 +287,10 @@ def run_experiment(
         revision_function = (
             run_allocation_partial_meet_revision
         )
-
+    elif algorithm == "partial-meet-reiter":
+        revision_function = (
+            run_allocation_reiter_partial_meet_revision
+        )
     else:
         raise ValueError(
             f"Algoritmo não suportado: {algorithm}"
@@ -431,6 +435,7 @@ def run_experiment_with_timeout(
         "kernel",
         "kernel-reiter",
         "partial-meet",
+        "partial-meet-reiter",
     }:
         raise ValueError(
             f"Algoritmo não suportado: {algorithm}"
