@@ -9,6 +9,7 @@ description = "Revisão de crenças aplicada ao timetabling universitário"
 requires-python = ">=3.11"
 dependencies = [
     "python-sat==1.9.dev6",
+    "pandas>=2.2",
 ]
 
 [project.optional-dependencies]

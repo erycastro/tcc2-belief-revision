@@ -1,0 +1,5 @@
+instance_id;algorithm;status;runtime_seconds;sections;beliefs;candidate_atoms;perturbations;hard_clauses;belief_clauses;perturbation_clauses;total_clauses;sat_variables;section_changes;belief_changes;timeout_seconds
+sigaa;kernel;solved;0.08438259991817176;3;6;12;1;24;6;1;31;18;1;2;60.0
+sigaa;partial-meet;solved;0.0794361000880599;3;6;12;1;24;6;1;31;18;1;2;60.0
+sigaa_real_multi;kernel;solved;28.433725900016725;10;20;70;1;226;20;1;247;90;2;4;60.0
+sigaa_real_multi;partial-meet;timeout;60.0;10;20;70;1;226;20;1;247;90;;;60.0
