@@ -1,7 +1,10 @@
 import pandas as pd
 
 from timetable_revision.encoding.allocation_variables import (
+    AllocationDecisionVariableMap,
     AllocationVariableMap,
+    ProfessorAtom,
+    TimeAtom,
 )
 
 
@@ -106,6 +109,214 @@ class AllocationDecoder:
                     ),
                 }
             )
+
+        return pd.DataFrame(
+            rows,
+            columns=ALLOCATION_COLUMNS,
+        )
+
+class AllocationDecisionDecoder:
+    def __init__(
+        self,
+        variable_map: AllocationDecisionVariableMap,
+        professor_candidates: pd.DataFrame,
+    ):
+        self.variable_map = variable_map
+
+        sections = (
+            professor_candidates[
+                [
+                    "disciplina",
+                    "turma",
+                    "matriculados",
+                    "capacidade",
+                ]
+            ]
+            .drop_duplicates()
+        )
+
+        self._metadata = {}
+
+        self._section_order = []
+
+        for row in sections.itertuples(
+            index=False
+        ):
+            key = (
+                row.disciplina,
+                row.turma,
+            )
+
+            if key not in self._metadata:
+                self._section_order.append(
+                    key
+                )
+
+            self._metadata[key] = (
+                row.matriculados,
+                row.capacidade,
+            )
+
+    def decode(
+        self,
+        model: tuple[int, ...],
+    ) -> pd.DataFrame:
+        selected_professors: dict[
+            tuple[str, str],
+            str,
+        ] = {}
+
+        selected_times: dict[
+            tuple[str, str, int],
+            TimeAtom,
+        ] = {}
+
+        for literal in model:
+            if literal <= 0:
+                continue
+
+            # Seletores das crenças ficam depois
+            # das variáveis de domínio.
+            if literal > len(
+                self.variable_map
+            ):
+                continue
+
+            atom = self.variable_map.get_atom(
+                literal
+            )
+
+            if isinstance(
+                atom,
+                ProfessorAtom,
+            ):
+                key = (
+                    atom.course_code,
+                    atom.section_code,
+                )
+
+                if key in selected_professors:
+                    raise ValueError(
+                        "Mais de um professor foi "
+                        "selecionado para a turma "
+                        f"{atom.course_code}/"
+                        f"{atom.section_code}."
+                    )
+
+                selected_professors[
+                    key
+                ] = atom.professor
+
+            elif isinstance(
+                atom,
+                TimeAtom,
+            ):
+                key = (
+                    atom.course_code,
+                    atom.section_code,
+                    atom.meeting_index,
+                )
+
+                if key in selected_times:
+                    raise ValueError(
+                        "Mais de um horário foi "
+                        "selecionado para a mesma "
+                        "ocorrência: "
+                        f"{atom.course_code}/"
+                        f"{atom.section_code}/"
+                        f"{atom.meeting_index}."
+                    )
+
+                selected_times[key] = atom
+
+        rows = []
+
+        for section_key in (
+            self._section_order
+        ):
+            course_code, section_code = (
+                section_key
+            )
+
+            if (
+                section_key
+                not in selected_professors
+            ):
+                raise ValueError(
+                    "Nenhum professor selecionado "
+                    "para a turma "
+                    f"{course_code}/"
+                    f"{section_code}."
+                )
+
+            professor = (
+                selected_professors[
+                    section_key
+                ]
+            )
+
+            section_times = [
+                atom
+                for (
+                    atom_course,
+                    atom_section,
+                    _,
+                ), atom
+                in selected_times.items()
+                if (
+                    atom_course
+                    == course_code
+                    and atom_section
+                    == section_code
+                )
+            ]
+
+            if not section_times:
+                raise ValueError(
+                    "Nenhum horário selecionado "
+                    "para a turma "
+                    f"{course_code}/"
+                    f"{section_code}."
+                )
+
+            section_times.sort(
+                key=lambda atom: (
+                    atom.meeting_index
+                )
+            )
+
+            (
+                matriculados,
+                capacidade,
+            ) = self._metadata[
+                section_key
+            ]
+
+            for atom in section_times:
+                horario = (
+                    f"{atom.meeting.day} "
+                    f"{atom.meeting.start_time}-"
+                    f"{atom.meeting.end_time}"
+                )
+
+                rows.append(
+                    {
+                        "disciplina": (
+                            course_code
+                        ),
+                        "turma": (
+                            section_code
+                        ),
+                        "horario": horario,
+                        "docente": professor,
+                        "matriculados": (
+                            matriculados
+                        ),
+                        "capacidade": (
+                            capacidade
+                        ),
+                    }
+                )
 
         return pd.DataFrame(
             rows,

@@ -13,3 +13,15 @@ class ProfessorUnavailable:
 AllocationPerturbation: TypeAlias = (
     ProfessorUnavailable
 )
+
+@dataclass(frozen=True)
+class InvalidTime:
+    course_code: str
+    section_code: str
+    meeting: Meeting
+
+AllocationDecisionPerturbation: TypeAlias = (
+    ProfessorUnavailable
+    | InvalidTime
+)
+

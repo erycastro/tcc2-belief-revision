@@ -63,3 +63,157 @@ class AllocationBeliefBase:
         return cls(
             beliefs=tuple(beliefs)
         )
+
+from typing import TypeAlias
+
+
+@dataclass(frozen=True)
+class ProfessorAllocationBelief:
+    id: str
+    course_code: str
+    section_code: str
+    professor: str
+    weight: int = 1
+
+
+@dataclass(frozen=True)
+class TimeAllocationBelief:
+    id: str
+    course_code: str
+    section_code: str
+    meeting_index: int
+    meeting: Meeting
+    weight: int = 1
+
+
+AllocationDecisionBelief: TypeAlias = (
+    ProfessorAllocationBelief
+    | TimeAllocationBelief
+)
+
+
+@dataclass(frozen=True)
+class AllocationDecisionBeliefBase:
+    beliefs: tuple[
+        AllocationDecisionBelief,
+        ...,
+    ]
+
+    @classmethod
+    def from_allocations(
+        cls,
+        allocations: pd.DataFrame,
+    ) -> "AllocationDecisionBeliefBase":
+        indexed = allocations.copy()
+
+        indexed["meeting_index"] = (
+            indexed.groupby(
+                [
+                    "disciplina",
+                    "turma",
+                ],
+                sort=False,
+            )
+            .cumcount()
+        )
+
+        beliefs = []
+
+        grouped = indexed.groupby(
+            [
+                "disciplina",
+                "turma",
+            ],
+            sort=False,
+        )
+
+        for (
+            course_code,
+            section_code,
+        ), group in grouped:
+            professors = (
+                group["docente_atual"]
+                .drop_duplicates()
+                .tolist()
+            )
+
+            if len(professors) != 1:
+                raise ValueError(
+                    "Uma turma da solução original "
+                    "deve possuir exatamente um docente."
+                )
+
+            professor = professors[0]
+
+            beliefs.append(
+                ProfessorAllocationBelief(
+                    id=(
+                        "keep-professor::"
+                        f"{course_code}"
+                        f"::{section_code}"
+                        f"::{professor}"
+                    ),
+                    course_code=course_code,
+                    section_code=section_code,
+                    professor=professor,
+                )
+            )
+
+            for row in group.itertuples(
+                index=False
+            ):
+                day, time_range = (
+                    row.horario.split(
+                        " ",
+                        1,
+                    )
+                )
+
+                start_time, end_time = (
+                    time_range.split(
+                        "-",
+                        1,
+                    )
+                )
+
+                meeting = Meeting(
+                    day=day.strip(),
+                    start_time=(
+                        start_time.strip()
+                    ),
+                    end_time=(
+                        end_time.strip()
+                    ),
+                )
+
+                meeting_index = int(
+                    row.meeting_index
+                )
+
+                beliefs.append(
+                    TimeAllocationBelief(
+                        id=(
+                            "keep-time::"
+                            f"{course_code}"
+                            f"::{section_code}"
+                            f"::{meeting_index}"
+                            f"::{meeting.day}"
+                            f"::{meeting.start_time}"
+                            f"::{meeting.end_time}"
+                        ),
+                        course_code=(
+                            course_code
+                        ),
+                        section_code=(
+                            section_code
+                        ),
+                        meeting_index=(
+                            meeting_index
+                        ),
+                        meeting=meeting,
+                    )
+                )
+
+        return cls(
+            beliefs=tuple(beliefs)
+        )

@@ -11,30 +11,39 @@ from timetable_revision.comparison.allocation_diff import (
 )
 from timetable_revision.domain.allocation_beliefs import (
     AllocationBeliefBase,
+    AllocationDecisionBeliefBase,
 )
 from timetable_revision.domain.allocation_changes import (
     AllocationChange,
 )
 from timetable_revision.domain.allocation_perturbations import (
+    AllocationDecisionPerturbation,
     AllocationPerturbation,
 )
 from timetable_revision.encoding.allocation_beliefs import (
     AllocationBeliefEncoder,
+    AllocationDecisionBeliefEncoder,
 )
 from timetable_revision.encoding.allocation_constraints import (
+    AllocationDecisionHardConstraintEncoder,
     AllocationHardConstraintEncoder,
 )
 from timetable_revision.encoding.allocation_decoder import (
+    AllocationDecisionDecoder,
     AllocationDecoder,
 )
 from timetable_revision.encoding.allocation_perturbations import (
+    AllocationDecisionPerturbationEncoder,
     AllocationPerturbationEncoder,
 )
 from timetable_revision.encoding.allocation_variables import (
+    AllocationDecisionVariableMap,
     AllocationVariableMap,
 )
 from timetable_revision.io.sigaa_dataframe import (
     build_allocation_candidates,
+    build_professor_decision_candidates,
+    build_time_decision_candidates,
     collapse_allocations_to_sigaa,
     explode_sigaa_allocations,
 )
@@ -56,13 +65,22 @@ from timetable_revision.revision.kernel_reiter import (
 from timetable_revision.revision.partial_meet_reiter import (
     ReiterPartialMeetRevision,
 )
-
+from timetable_revision.comparison.hamming_distance import (
+    HammingDistanceResult,
+    semantic_hamming_distance,
+)
 
 @dataclass(frozen=True)
 class AllocationRevisionPipelineResult:
     revised_sigaa: pd.DataFrame
     revised_allocations: pd.DataFrame
     changes: tuple[AllocationChange, ...]
+
+@dataclass(frozen=True)
+class AllocationDecisionRevisionPipelineResult:
+    revised_sigaa: pd.DataFrame
+    revised_allocations: pd.DataFrame
+    hamming_distance: HammingDistanceResult
 
 
 def run_allocation_revision(
@@ -275,6 +293,192 @@ def run_allocation_reiter_partial_meet_revision(
     ],
 ) -> AllocationRevisionPipelineResult:
     return run_allocation_revision(
+        sigaa=sigaa,
+        preferences=preferences,
+        perturbations=perturbations,
+        operator=ReiterPartialMeetRevision(
+            PySATOracle()
+        ),
+    )
+
+def run_allocation_decision_revision(
+    sigaa: pd.DataFrame,
+    preferences: pd.DataFrame,
+    perturbations: tuple[
+        AllocationDecisionPerturbation,
+        ...,
+    ],
+    operator: RevisionOperator,
+) -> AllocationDecisionRevisionPipelineResult:
+    # Mantemos as validações já existentes
+    # entre SIGAA e elegibilidade de professores.
+    validate_allocation_inputs(
+        sigaa,
+        preferences,
+    )
+
+    # Uma linha por encontro da turma.
+    allocations = explode_sigaa_allocations(
+        sigaa
+    )
+
+    # Decisões de professor:
+    # um conjunto de candidatos por turma.
+    professor_candidates = (
+        build_professor_decision_candidates(
+            allocations,
+            preferences,
+        )
+    )
+
+    # Decisões de horário:
+    # 25 opções para cada ocorrência semanal.
+    time_candidates = (
+        build_time_decision_candidates(
+            allocations
+        )
+    )
+
+    # Agora o universo proposicional contém
+    # ProfessorAtom e TimeAtom separadamente.
+    variable_map = (
+        AllocationDecisionVariableMap(
+            professor_candidates,
+            time_candidates,
+        )
+    )
+
+    # Restrições duras:
+    #
+    # - exatamente um professor por turma;
+    # - exatamente um horário por ocorrência;
+    # - encontros da mesma turma em slots distintos;
+    # - professor não pode estar em duas turmas
+    #   simultaneamente.
+    hard_clauses = (
+        AllocationDecisionHardConstraintEncoder(
+            professor_candidates,
+            time_candidates,
+            variable_map,
+        ).encode()
+    )
+
+    # A solução original vira:
+    #
+    # 1 crença de professor por turma
+    # +
+    # 1 crença de horário por ocorrência.
+    belief_base = (
+        AllocationDecisionBeliefBase
+        .from_allocations(
+            allocations
+        )
+    )
+
+    belief_encoder = (
+        AllocationDecisionBeliefEncoder(
+            belief_base,
+            variable_map,
+        )
+    )
+
+    belief_clauses = (
+        belief_encoder.encode()
+    )
+
+    # Perturbações protegidas, como InvalidTime.
+    perturbation_encoder = (
+        AllocationDecisionPerturbationEncoder(
+            variable_map
+        )
+    )
+
+    perturbation_clauses: list[
+        list[int]
+    ] = []
+
+    for perturbation in perturbations:
+        perturbation_clauses.extend(
+            perturbation_encoder.encode(
+                perturbation
+            )
+        )
+
+    clauses = (
+        hard_clauses
+        + belief_clauses
+        + perturbation_clauses
+    )
+
+    # O núcleo dos algoritmos de revisão
+    # continua exatamente o mesmo.
+    revision_result = operator.revise(
+        clauses,
+        belief_encoder,
+    )
+
+    decoder = AllocationDecisionDecoder(
+        variable_map,
+        professor_candidates,
+    )
+
+    revised_allocations = decoder.decode(
+        revision_result.model
+    )
+
+    revised_sigaa = (
+        collapse_allocations_to_sigaa(
+            revised_allocations
+        )
+    )
+
+    # Métrica oficial da solução revisada.
+    hamming_distance = (
+        semantic_hamming_distance(
+            sigaa,
+            revised_sigaa,
+        )
+    )
+
+    return (
+        AllocationDecisionRevisionPipelineResult(
+            revised_sigaa=revised_sigaa,
+            revised_allocations=(
+                revised_allocations
+            ),
+            hamming_distance=(
+                hamming_distance
+            ),
+        )
+    )
+
+def run_allocation_decision_reiter_kernel_revision(
+    sigaa: pd.DataFrame,
+    preferences: pd.DataFrame,
+    perturbations: tuple[
+        AllocationDecisionPerturbation,
+        ...,
+    ],
+) -> AllocationDecisionRevisionPipelineResult:
+    return run_allocation_decision_revision(
+        sigaa=sigaa,
+        preferences=preferences,
+        perturbations=perturbations,
+        operator=ReiterKernelRevision(
+            PySATOracle()
+        ),
+    )
+
+
+def run_allocation_decision_reiter_partial_meet_revision(
+    sigaa: pd.DataFrame,
+    preferences: pd.DataFrame,
+    perturbations: tuple[
+        AllocationDecisionPerturbation,
+        ...,
+    ],
+) -> AllocationDecisionRevisionPipelineResult:
+    return run_allocation_decision_revision(
         sigaa=sigaa,
         preferences=preferences,
         perturbations=perturbations,

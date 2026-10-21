@@ -12,6 +12,20 @@ class AllocationAtom:
     meeting: Meeting
     professor: str
 
+@dataclass(frozen=True)
+class ProfessorAtom:
+    course_code: str
+    section_code: str
+    professor: str
+
+
+@dataclass(frozen=True)
+class TimeAtom:
+    course_code: str
+    section_code: str
+    meeting_index: int
+    meeting: Meeting
+
 
 def _parse_meeting(value: str) -> Meeting:
     day, time_range = value.split(" ", 1)
@@ -74,3 +88,132 @@ class AllocationVariableMap:
 
     def __len__(self) -> int:
         return len(self._atom_to_variable)
+
+from typing import TypeAlias
+
+
+AllocationDecisionAtom: TypeAlias = (
+    ProfessorAtom | TimeAtom
+)
+
+
+class AllocationDecisionVariableMap:
+    def __init__(
+        self,
+        professor_candidates: pd.DataFrame,
+        time_candidates: pd.DataFrame,
+    ):
+        self._atom_to_variable: dict[
+            AllocationDecisionAtom,
+            int,
+        ] = {}
+
+        self._variable_to_atom: dict[
+            int,
+            AllocationDecisionAtom,
+        ] = {}
+
+        next_variable = 1
+
+        unique_professors = (
+            professor_candidates[
+                [
+                    "disciplina",
+                    "turma",
+                    "docente_candidato",
+                ]
+            ]
+            .drop_duplicates()
+        )
+
+        for row in unique_professors.itertuples(
+            index=False
+        ):
+            atom = ProfessorAtom(
+                course_code=row.disciplina,
+                section_code=row.turma,
+                professor=(
+                    row.docente_candidato
+                ),
+            )
+
+            self._register(
+                atom,
+                next_variable,
+            )
+
+            next_variable += 1
+
+        unique_times = (
+            time_candidates[
+                [
+                    "disciplina",
+                    "turma",
+                    "meeting_index",
+                    "horario_candidato",
+                ]
+            ]
+            .drop_duplicates()
+        )
+
+        for row in unique_times.itertuples(
+            index=False
+        ):
+            atom = TimeAtom(
+                course_code=row.disciplina,
+                section_code=row.turma,
+                meeting_index=(
+                    int(row.meeting_index)
+                ),
+                meeting=_parse_meeting(
+                    row.horario_candidato
+                ),
+            )
+
+            self._register(
+                atom,
+                next_variable,
+            )
+
+            next_variable += 1
+
+    def _register(
+        self,
+        atom: AllocationDecisionAtom,
+        variable: int,
+    ) -> None:
+        if atom in self._atom_to_variable:
+            raise ValueError(
+                "Átomo duplicado no mapa "
+                f"de variáveis: {atom}"
+            )
+
+        self._atom_to_variable[
+            atom
+        ] = variable
+
+        self._variable_to_atom[
+            variable
+        ] = atom
+
+    def get_variable(
+        self,
+        atom: AllocationDecisionAtom,
+    ) -> int:
+        return self._atom_to_variable[
+            atom
+        ]
+
+    def get_atom(
+        self,
+        variable: int,
+    ) -> AllocationDecisionAtom:
+        return self._variable_to_atom[
+            variable
+        ]
+
+    def __len__(self) -> int:
+        return len(
+            self._atom_to_variable
+        )
+

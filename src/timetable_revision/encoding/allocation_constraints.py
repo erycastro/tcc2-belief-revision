@@ -5,7 +5,10 @@ import pandas as pd
 from timetable_revision.domain.sigaa import Meeting
 from timetable_revision.encoding.allocation_variables import (
     AllocationAtom,
+    AllocationDecisionVariableMap,
     AllocationVariableMap,
+    ProfessorAtom,
+    TimeAtom,
 )
 
 
@@ -194,6 +197,343 @@ class AllocationHardConstraintEncoder:
                     [
                         -first_variable,
                         -second_variable,
+                    ]
+                )
+
+        return clauses
+
+class AllocationDecisionHardConstraintEncoder:
+    def __init__(
+        self,
+        professor_candidates: pd.DataFrame,
+        time_candidates: pd.DataFrame,
+        variable_map: AllocationDecisionVariableMap,
+    ):
+        self.professor_candidates = (
+            professor_candidates[
+                [
+                    "disciplina",
+                    "turma",
+                    "docente_candidato",
+                ]
+            ]
+            .drop_duplicates()
+            .copy()
+        )
+
+        self.time_candidates = (
+            time_candidates[
+                [
+                    "disciplina",
+                    "turma",
+                    "meeting_index",
+                    "horario_candidato",
+                ]
+            ]
+            .drop_duplicates()
+            .copy()
+        )
+
+        self.variable_map = variable_map
+
+    def encode(self) -> list[list[int]]:
+        clauses = []
+
+        clauses.extend(
+            self._encode_professor_conflicts()
+        )
+
+        clauses.extend(
+            self._encode_exactly_one_professor_per_section()
+        )
+
+        clauses.extend(
+            self._encode_exactly_one_time_per_meeting()
+        )
+
+        clauses.extend(
+            self._encode_distinct_times_within_section()
+        )
+
+        return clauses
+
+    def _professor_variable_for_row(
+        self,
+        row,
+    ) -> int:
+        atom = ProfessorAtom(
+            course_code=row.disciplina,
+            section_code=row.turma,
+            professor=row.docente_candidato,
+        )
+
+        return self.variable_map.get_variable(
+            atom
+        )
+
+    def _time_variable_for_row(
+        self,
+        row,
+    ) -> int:
+        atom = TimeAtom(
+            course_code=row.disciplina,
+            section_code=row.turma,
+            meeting_index=int(
+                row.meeting_index
+            ),
+            meeting=_parse_meeting(
+                row.horario_candidato
+            ),
+        )
+
+        return self.variable_map.get_variable(
+            atom
+        )
+
+    def _encode_exactly_one_professor_per_section(
+        self,
+    ) -> list[list[int]]:
+        clauses = []
+
+        grouped = self.professor_candidates.groupby(
+            [
+                "disciplina",
+                "turma",
+            ],
+            sort=False,
+        )
+
+        for _, group in grouped:
+            variables = [
+                self._professor_variable_for_row(
+                    row
+                )
+                for row
+                in group.itertuples(
+                    index=False
+                )
+            ]
+
+            # Pelo menos um professor.
+            clauses.append(variables)
+
+            # No máximo um professor.
+            for first, second in combinations(
+                variables,
+                2,
+            ):
+                clauses.append(
+                    [-first, -second]
+                )
+
+        return clauses
+
+    def _encode_exactly_one_time_per_meeting(
+        self,
+    ) -> list[list[int]]:
+        clauses = []
+
+        grouped = self.time_candidates.groupby(
+            [
+                "disciplina",
+                "turma",
+                "meeting_index",
+            ],
+            sort=False,
+        )
+
+        for _, group in grouped:
+            variables = [
+                self._time_variable_for_row(
+                    row
+                )
+                for row
+                in group.itertuples(
+                    index=False
+                )
+            ]
+
+            # Pelo menos um horário.
+            clauses.append(variables)
+
+            # No máximo um horário.
+            for first, second in combinations(
+                variables,
+                2,
+            ):
+                clauses.append(
+                    [-first, -second]
+                )
+
+        return clauses
+
+    def _encode_distinct_times_within_section(
+        self,
+    ) -> list[list[int]]:
+        clauses = []
+        
+
+        grouped = self.time_candidates.groupby(
+            [
+                "disciplina",
+                "turma",
+                "horario_candidato",
+            ],
+            sort=False,
+        )
+
+        for _, group in grouped:
+            rows = list(
+                group.itertuples(
+                    index=False
+                )
+            )
+
+            for first, second in combinations(
+                rows,
+                2,
+            ):
+                if (
+                    int(first.meeting_index)
+                    == int(second.meeting_index)
+                ):
+                    continue
+
+                first_variable = (
+                    self._time_variable_for_row(
+                        first
+                    )
+                )
+
+                second_variable = (
+                    self._time_variable_for_row(
+                        second
+                    )
+                )
+
+                clauses.append(
+                    [
+                        -first_variable,
+                        -second_variable,
+                    ]
+                )
+
+        return clauses
+
+    def _encode_professor_conflicts(
+        self,
+    ) -> list[list[int]]:
+        clauses = []
+
+        professor_times = (
+            self.professor_candidates.merge(
+                self.time_candidates,
+                on=[
+                    "disciplina",
+                    "turma",
+                ],
+                how="inner",
+            )
+            [
+                [
+                    "disciplina",
+                    "turma",
+                    "docente_candidato",
+                    "meeting_index",
+                    "horario_candidato",
+                ]
+            ]
+            .drop_duplicates()
+        )
+
+        grouped = professor_times.groupby(
+            [
+                "docente_candidato",
+                "horario_candidato",
+            ],
+            sort=False,
+        )
+
+        for _, group in grouped:
+            rows = list(
+                group.itertuples(
+                    index=False
+                )
+            )
+
+            for first, second in combinations(
+                rows,
+                2,
+            ):
+                first_section = (
+                    first.disciplina,
+                    first.turma,
+                )
+
+                second_section = (
+                    second.disciplina,
+                    second.turma,
+                )
+
+                # Conflitos entre encontros da mesma
+                # turma já são tratados pela restrição
+                # de horários distintos.
+                if (
+                    first_section
+                    == second_section
+                ):
+                    continue
+
+                first_professor = (
+                    self.variable_map.get_variable(
+                        ProfessorAtom(
+                            course_code=(
+                                first.disciplina
+                            ),
+                            section_code=(
+                                first.turma
+                            ),
+                            professor=(
+                                first.docente_candidato
+                            ),
+                        )
+                    )
+                )
+
+                second_professor = (
+                    self.variable_map.get_variable(
+                        ProfessorAtom(
+                            course_code=(
+                                second.disciplina
+                            ),
+                            section_code=(
+                                second.turma
+                            ),
+                            professor=(
+                                second.docente_candidato
+                            ),
+                        )
+                    )
+                )
+
+                first_time = (
+                    self._time_variable_for_row(
+                        first
+                    )
+                )
+
+                second_time = (
+                    self._time_variable_for_row(
+                        second
+                    )
+                )
+
+                clauses.append(
+                    [
+                        -first_professor,
+                        -first_time,
+                        -second_professor,
+                        -second_time,
                     ]
                 )
 
