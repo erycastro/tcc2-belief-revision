@@ -4,8 +4,8 @@ from timetable_revision.domain.allocation_beliefs import (
     AllocationDecisionBelief,
     AllocationDecisionBeliefBase,
     ProfessorAllocationBelief,
-    TimeAllocationBelief,
     RoomAllocationBelief,
+    TimeAllocationBelief,
 )
 
 from timetable_revision.encoding.allocation_variables import (
@@ -13,8 +13,8 @@ from timetable_revision.encoding.allocation_variables import (
     AllocationDecisionVariableMap,
     AllocationVariableMap,
     ProfessorAtom,
-    TimeAtom,
     RoomAtom,
+    TimeAtom,
 )
 
 
@@ -31,7 +31,8 @@ class AllocationBeliefEncoder:
         self._selector_to_belief = {}
 
         next_selector = (
-            len(variable_map) + 1
+            variable_map.max_variable
+            + 1
         )
 
         for belief in belief_base.beliefs:
@@ -94,7 +95,18 @@ class AllocationBeliefEncoder:
             selector
         ]
 
+
 class AllocationDecisionBeliefEncoder:
+    """
+    Codifica as crenças da solução original usando
+    variáveis seletoras.
+
+    Os seletores são criados depois de todas as
+    variáveis SAT já reservadas pelo variable_map,
+    incluindo eventuais variáveis auxiliares usadas
+    pelas restrições duras.
+    """
+
     def __init__(
         self,
         belief_base: AllocationDecisionBeliefBase,
@@ -114,7 +126,8 @@ class AllocationDecisionBeliefEncoder:
         ] = {}
 
         next_selector = (
-            len(variable_map) + 1
+            variable_map.max_variable
+            + 1
         )
 
         for belief in belief_base.beliefs:
@@ -178,8 +191,12 @@ class AllocationDecisionBeliefEncoder:
                 RoomAllocationBelief,
             ):
                 atom = RoomAtom(
-                    course_code=belief.course_code,
-                    section_code=belief.section_code,
+                    course_code=(
+                        belief.course_code
+                    ),
+                    section_code=(
+                        belief.section_code
+                    ),
                     meeting_index=(
                         belief.meeting_index
                     ),

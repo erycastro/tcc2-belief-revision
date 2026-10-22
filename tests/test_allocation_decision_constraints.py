@@ -16,6 +16,9 @@ from timetable_revision.io.sigaa_dataframe import (
     build_professor_decision_candidates,
     build_time_decision_candidates,
 )
+from timetable_revision.sat.pysat_oracle import (
+    PySATOracle,
+)
 
 
 def _allocations() -> pd.DataFrame:
@@ -198,10 +201,21 @@ def test_two_times_of_same_meeting_cannot_both_be_selected():
         )
     )
 
-    assert (
-        [-morning, -afternoon]
-        in clauses
-    )
+    oracle = PySATOracle()
+
+    try:
+        result = oracle.solve(
+            clauses=clauses,
+            assumptions=(
+                morning,
+                afternoon,
+            ),
+        )
+
+        assert not result.satisfiable
+
+    finally:
+        oracle.close()
 
 
 def test_expected_clause_count():
@@ -210,7 +224,13 @@ def test_expected_clause_count():
     # Professores:
     # 2 cláusulas.
     #
-    # Exactly-one de horário:
+    # Exactly-one de horário com encoding pairwise:
+    #
+    # 25 opções:
+    # 1 AtLeastOne + C(25, 2)
+    # = 1 + 300
+    # = 301 cláusulas por encontro.
+    #
     # 2 encontros × 301 = 602.
     #
     # Horários distintos dentro da turma:
@@ -220,6 +240,7 @@ def test_expected_clause_count():
     # 2 + 602 + 25 = 629.
 
     assert len(clauses) == 629
+
 
 def test_two_meetings_cannot_use_same_time():
     variable_map, clauses = _build()
@@ -297,6 +318,7 @@ def test_two_meetings_may_use_different_times():
         -first_meeting,
         -second_meeting,
     ] not in clauses
+
 
 def _two_section_build():
     allocations = pd.DataFrame(
@@ -569,6 +591,7 @@ def test_different_professors_do_not_create_conflict():
         -time_second,
     ] not in clauses
 
+
 def test_exactly_one_room_per_meeting():
     professor_candidates = pd.DataFrame(
         [
@@ -652,6 +675,7 @@ def test_exactly_one_room_per_meeting():
         -sala_a,
         -sala_b,
     ] in clauses
+
 
 def test_two_meetings_cannot_use_same_room_at_same_time():
     professor_candidates = pd.DataFrame(

@@ -1,3 +1,4 @@
+from collections.abc import Sequence
 from itertools import combinations
 
 import pandas as pd
@@ -24,6 +25,151 @@ def _parse_meeting(value: str) -> Meeting:
     )
 
 
+def _negated_conjunction(
+    conjunction: Sequence[int],
+) -> list[int]:
+    return [
+        -literal
+        for literal in conjunction
+    ]
+
+
+def _encode_at_most_one_conjunctions(
+    conjunctions: Sequence[
+        Sequence[int]
+    ],
+    variable_map: AllocationDecisionVariableMap,
+) -> list[list[int]]:
+    """
+    Codifica AtMostOne sobre condições que podem
+    ser conjunções de literais.
+
+    Para grupos pequenos utiliza pairwise.
+
+    Para grupos maiores utiliza encoding
+    sequencial, reduzindo o crescimento
+    quadrático.
+    """
+
+    normalized = tuple(
+        tuple(conjunction)
+        for conjunction in conjunctions
+    )
+
+    for conjunction in normalized:
+        if not conjunction:
+            raise ValueError(
+                "Uma conjunção usada em AtMostOne "
+                "não pode ser vazia."
+            )
+
+    count = len(
+        normalized
+    )
+
+    if count <= 1:
+        return []
+
+    if count <= 5:
+        clauses = []
+
+        for first, second in combinations(
+            normalized,
+            2,
+        ):
+            clauses.append(
+                _negated_conjunction(
+                    first
+                )
+                + _negated_conjunction(
+                    second
+                )
+            )
+
+        return clauses
+
+    prefix_variables = (
+        variable_map
+        .new_auxiliary_variables(
+            count - 1
+        )
+    )
+
+    clauses: list[
+        list[int]
+    ] = []
+
+    # C1 -> s1
+    clauses.append(
+        _negated_conjunction(
+            normalized[0]
+        )
+        + [
+            prefix_variables[0],
+        ]
+    )
+
+    for index in range(
+        1,
+        count - 1,
+    ):
+        condition = (
+            normalized[index]
+        )
+
+        previous_prefix = (
+            prefix_variables[
+                index - 1
+            ]
+        )
+
+        current_prefix = (
+            prefix_variables[
+                index
+            ]
+        )
+
+        # Ci -> si
+        clauses.append(
+            _negated_conjunction(
+                condition
+            )
+            + [
+                current_prefix,
+            ]
+        )
+
+        # s(i-1) -> si
+        clauses.append(
+            [
+                -previous_prefix,
+                current_prefix,
+            ]
+        )
+
+        # Ci -> not s(i-1)
+        clauses.append(
+            _negated_conjunction(
+                condition
+            )
+            + [
+                -previous_prefix,
+            ]
+        )
+
+    # Cn -> not s(n-1)
+    clauses.append(
+        _negated_conjunction(
+            normalized[-1]
+        )
+        + [
+            -prefix_variables[-1],
+        ]
+    )
+
+    return clauses
+
+
 class AllocationHardConstraintEncoder:
     def __init__(
         self,
@@ -45,7 +191,9 @@ class AllocationHardConstraintEncoder:
 
         self.variable_map = variable_map
 
-    def encode(self) -> list[list[int]]:
+    def encode(
+        self,
+    ) -> list[list[int]]:
         clauses = []
 
         clauses.extend(
@@ -75,8 +223,11 @@ class AllocationHardConstraintEncoder:
             professor=row.docente_candidato,
         )
 
-        return self.variable_map.get_variable(
-            atom
+        return (
+            self.variable_map
+            .get_variable(
+                atom
+            )
         )
 
     def _encode_exactly_one_professor_per_meeting(
@@ -95,21 +246,28 @@ class AllocationHardConstraintEncoder:
 
         for _, group in grouped:
             variables = [
-                self._variable_for_row(row)
+                self._variable_for_row(
+                    row
+                )
                 for row
-                in group.itertuples(index=False)
+                in group.itertuples(
+                    index=False
+                )
             ]
 
-            # Pelo menos um professor.
-            clauses.append(variables)
+            clauses.append(
+                variables
+            )
 
-            # No máximo um professor.
             for first, second in combinations(
                 variables,
                 2,
             ):
                 clauses.append(
-                    [-first, -second]
+                    [
+                        -first,
+                        -second,
+                    ]
                 )
 
         return clauses
@@ -130,23 +288,35 @@ class AllocationHardConstraintEncoder:
 
         for _, group in grouped:
             variables = [
-                self._variable_for_row(row)
+                self._variable_for_row(
+                    row
+                )
                 for row
-                in group.itertuples(index=False)
+                in group.itertuples(
+                    index=False
+                )
             ]
 
             if len(variables) <= 1:
                 continue
 
-            reference = variables[0]
+            reference = (
+                variables[0]
+            )
 
             for variable in variables[1:]:
                 clauses.append(
-                    [-reference, variable]
+                    [
+                        -reference,
+                        variable,
+                    ]
                 )
 
                 clauses.append(
-                    [-variable, reference]
+                    [
+                        -variable,
+                        reference,
+                    ]
                 )
 
         return clauses
@@ -166,7 +336,9 @@ class AllocationHardConstraintEncoder:
 
         for _, group in grouped:
             rows = list(
-                group.itertuples(index=False)
+                group.itertuples(
+                    index=False
+                )
             )
 
             for first, second in combinations(
@@ -183,15 +355,22 @@ class AllocationHardConstraintEncoder:
                     second.turma,
                 )
 
-                if first_section == second_section:
+                if (
+                    first_section
+                    == second_section
+                ):
                     continue
 
                 first_variable = (
-                    self._variable_for_row(first)
+                    self._variable_for_row(
+                        first
+                    )
                 )
 
                 second_variable = (
-                    self._variable_for_row(second)
+                    self._variable_for_row(
+                        second
+                    )
                 )
 
                 clauses.append(
@@ -210,7 +389,8 @@ class AllocationDecisionHardConstraintEncoder:
         professor_candidates: pd.DataFrame,
         time_candidates: pd.DataFrame,
         variable_map: AllocationDecisionVariableMap,
-        room_candidates: pd.DataFrame | None = None,
+        room_candidates: pd.DataFrame
+        | None = None,
     ):
         self.professor_candidates = (
             professor_candidates[
@@ -253,9 +433,13 @@ class AllocationDecisionHardConstraintEncoder:
                 .copy()
             )
 
-        self.variable_map = variable_map
+        self.variable_map = (
+            variable_map
+        )
 
-    def encode(self) -> list[list[int]]:
+    def encode(
+        self,
+    ) -> list[list[int]]:
         clauses = []
 
         clauses.extend(
@@ -278,18 +462,39 @@ class AllocationDecisionHardConstraintEncoder:
             clauses.extend(
                 self._encode_exactly_one_room_per_meeting()
             )
+
             clauses.extend(
                 self._encode_room_conflicts()
             )
 
         return clauses
+
     def _encode_room_conflicts(
         self,
     ) -> list[list[int]]:
+        """
+        Impede duas ocorrências de ocuparem
+        simultaneamente a mesma sala e horário.
+
+        Para cada par (sala, horário):
+
+            AtMostOne(
+                Room(e1,r) AND Time(e1,t),
+                Room(e2,r) AND Time(e2,t),
+                ...
+            )
+
+        Para grupos grandes utiliza encoding
+        sequencial em vez da enumeração de todos
+        os pares.
+        """
+
         if self.room_candidates is None:
             return []
 
-        clauses = []
+        clauses: list[
+            list[int]
+        ] = []
 
         room_times = (
             self.room_candidates.merge(
@@ -322,66 +527,40 @@ class AllocationDecisionHardConstraintEncoder:
         )
 
         for _, group in grouped:
-            rows = list(
-                group.itertuples(
-                    index=False
+            conjunctions = []
+
+            for row in group.itertuples(
+                index=False
+            ):
+                room_variable = (
+                    self._room_variable_for_row(
+                        row
+                    )
+                )
+
+                time_variable = (
+                    self._time_variable_for_row(
+                        row
+                    )
+                )
+
+                conjunctions.append(
+                    (
+                        room_variable,
+                        time_variable,
+                    )
+                )
+
+            clauses.extend(
+                _encode_at_most_one_conjunctions(
+                    conjunctions=(
+                        conjunctions
+                    ),
+                    variable_map=(
+                        self.variable_map
+                    ),
                 )
             )
-
-            for first, second in combinations(
-                rows,
-                2,
-            ):
-                first_occurrence = (
-                    first.disciplina,
-                    first.turma,
-                    int(first.meeting_index),
-                )
-
-                second_occurrence = (
-                    second.disciplina,
-                    second.turma,
-                    int(second.meeting_index),
-                )
-
-                if (
-                    first_occurrence
-                    == second_occurrence
-                ):
-                    continue
-
-                first_room = (
-                    self._room_variable_for_row(
-                        first
-                    )
-                )
-
-                second_room = (
-                    self._room_variable_for_row(
-                        second
-                    )
-                )
-
-                first_time = (
-                    self._time_variable_for_row(
-                        first
-                    )
-                )
-
-                second_time = (
-                    self._time_variable_for_row(
-                        second
-                    )
-                )
-
-                clauses.append(
-                    [
-                        -first_room,
-                        -first_time,
-                        -second_room,
-                        -second_time,
-                    ]
-                )
 
         return clauses
 
@@ -390,13 +569,22 @@ class AllocationDecisionHardConstraintEncoder:
         row,
     ) -> int:
         atom = ProfessorAtom(
-            course_code=row.disciplina,
-            section_code=row.turma,
-            professor=row.docente_candidato,
+            course_code=(
+                row.disciplina
+            ),
+            section_code=(
+                row.turma
+            ),
+            professor=(
+                row.docente_candidato
+            ),
         )
 
-        return self.variable_map.get_variable(
-            atom
+        return (
+            self.variable_map
+            .get_variable(
+                atom
+            )
         )
 
     def _time_variable_for_row(
@@ -404,8 +592,12 @@ class AllocationDecisionHardConstraintEncoder:
         row,
     ) -> int:
         atom = TimeAtom(
-            course_code=row.disciplina,
-            section_code=row.turma,
+            course_code=(
+                row.disciplina
+            ),
+            section_code=(
+                row.turma
+            ),
             meeting_index=int(
                 row.meeting_index
             ),
@@ -414,8 +606,11 @@ class AllocationDecisionHardConstraintEncoder:
             ),
         )
 
-        return self.variable_map.get_variable(
-            atom
+        return (
+            self.variable_map
+            .get_variable(
+                atom
+            )
         )
 
     def _room_variable_for_row(
@@ -423,16 +618,23 @@ class AllocationDecisionHardConstraintEncoder:
         row,
     ) -> int:
         atom = RoomAtom(
-            course_code=row.disciplina,
-            section_code=row.turma,
+            course_code=(
+                row.disciplina
+            ),
+            section_code=(
+                row.turma
+            ),
             meeting_index=int(
                 row.meeting_index
             ),
             room=row.sala,
         )
 
-        return self.variable_map.get_variable(
-            atom
+        return (
+            self.variable_map
+            .get_variable(
+                atom
+            )
         )
 
     def _encode_exactly_one_professor_per_section(
@@ -440,12 +642,15 @@ class AllocationDecisionHardConstraintEncoder:
     ) -> list[list[int]]:
         clauses = []
 
-        grouped = self.professor_candidates.groupby(
-            [
-                "disciplina",
-                "turma",
-            ],
-            sort=False,
+        grouped = (
+            self.professor_candidates
+            .groupby(
+                [
+                    "disciplina",
+                    "turma",
+                ],
+                sort=False,
+            )
         )
 
         for _, group in grouped:
@@ -459,16 +664,19 @@ class AllocationDecisionHardConstraintEncoder:
                 )
             ]
 
-            # Pelo menos um professor.
-            clauses.append(variables)
+            clauses.append(
+                variables
+            )
 
-            # No máximo um professor.
             for first, second in combinations(
                 variables,
                 2,
             ):
                 clauses.append(
-                    [-first, -second]
+                    [
+                        -first,
+                        -second,
+                    ]
                 )
 
         return clauses
@@ -476,15 +684,27 @@ class AllocationDecisionHardConstraintEncoder:
     def _encode_exactly_one_time_per_meeting(
         self,
     ) -> list[list[int]]:
+        """
+        Exatamente um horário por encontro.
+
+        Mantemos a codificação pairwise porque a
+        alternativa sequencial foi avaliada
+        experimentalmente e apresentou pior
+        desempenho no benchmark.
+        """
+
         clauses = []
 
-        grouped = self.time_candidates.groupby(
-            [
-                "disciplina",
-                "turma",
-                "meeting_index",
-            ],
-            sort=False,
+        grouped = (
+            self.time_candidates
+            .groupby(
+                [
+                    "disciplina",
+                    "turma",
+                    "meeting_index",
+                ],
+                sort=False,
+            )
         )
 
         for _, group in grouped:
@@ -498,8 +718,15 @@ class AllocationDecisionHardConstraintEncoder:
                 )
             ]
 
+            if not variables:
+                raise ValueError(
+                    "Encontro sem horários candidatos."
+                )
+
             # Pelo menos um horário.
-            clauses.append(variables)
+            clauses.append(
+                variables
+            )
 
             # No máximo um horário.
             for first, second in combinations(
@@ -507,7 +734,10 @@ class AllocationDecisionHardConstraintEncoder:
                 2,
             ):
                 clauses.append(
-                    [-first, -second]
+                    [
+                        -first,
+                        -second,
+                    ]
                 )
 
         return clauses
@@ -515,18 +745,30 @@ class AllocationDecisionHardConstraintEncoder:
     def _encode_exactly_one_room_per_meeting(
         self,
     ) -> list[list[int]]:
+        """
+        Exatamente uma sala por encontro.
+
+        Mantemos a codificação pairwise porque a
+        alternativa sequencial foi avaliada
+        experimentalmente e apresentou pior
+        desempenho no benchmark.
+        """
+
         if self.room_candidates is None:
             return []
 
         clauses = []
 
-        grouped = self.room_candidates.groupby(
-            [
-                "disciplina",
-                "turma",
-                "meeting_index",
-            ],
-            sort=False,
+        grouped = (
+            self.room_candidates
+            .groupby(
+                [
+                    "disciplina",
+                    "turma",
+                    "meeting_index",
+                ],
+                sort=False,
+            )
         )
 
         for _, group in grouped:
@@ -546,7 +788,9 @@ class AllocationDecisionHardConstraintEncoder:
                 )
 
             # Pelo menos uma sala.
-            clauses.append(variables)
+            clauses.append(
+                variables
+            )
 
             # No máximo uma sala.
             for first, second in combinations(
@@ -554,7 +798,10 @@ class AllocationDecisionHardConstraintEncoder:
                 2,
             ):
                 clauses.append(
-                    [-first, -second]
+                    [
+                        -first,
+                        -second,
+                    ]
                 )
 
         return clauses
@@ -564,13 +811,16 @@ class AllocationDecisionHardConstraintEncoder:
     ) -> list[list[int]]:
         clauses = []
 
-        grouped = self.time_candidates.groupby(
-            [
-                "disciplina",
-                "turma",
-                "horario_candidato",
-            ],
-            sort=False,
+        grouped = (
+            self.time_candidates
+            .groupby(
+                [
+                    "disciplina",
+                    "turma",
+                    "horario_candidato",
+                ],
+                sort=False,
+            )
         )
 
         for _, group in grouped:
@@ -585,8 +835,12 @@ class AllocationDecisionHardConstraintEncoder:
                 2,
             ):
                 if (
-                    int(first.meeting_index)
-                    == int(second.meeting_index)
+                    int(
+                        first.meeting_index
+                    )
+                    == int(
+                        second.meeting_index
+                    )
                 ):
                     continue
 
@@ -614,6 +868,14 @@ class AllocationDecisionHardConstraintEncoder:
     def _encode_professor_conflicts(
         self,
     ) -> list[list[int]]:
+        """
+        Codificação pairwise original.
+
+        Uma alternativa sequencial com auxiliares
+        foi testada e descartada porque apresentou
+        runtime substancialmente pior.
+        """
+
         clauses = []
 
         professor_times = (
@@ -637,12 +899,14 @@ class AllocationDecisionHardConstraintEncoder:
             .drop_duplicates()
         )
 
-        grouped = professor_times.groupby(
-            [
-                "docente_candidato",
-                "horario_candidato",
-            ],
-            sort=False,
+        grouped = (
+            professor_times.groupby(
+                [
+                    "docente_candidato",
+                    "horario_candidato",
+                ],
+                sort=False,
+            )
         )
 
         for _, group in grouped:
@@ -666,9 +930,6 @@ class AllocationDecisionHardConstraintEncoder:
                     second.turma,
                 )
 
-                # Conflitos entre encontros da mesma
-                # turma já são tratados pela restrição
-                # de horários distintos.
                 if (
                     first_section
                     == second_section
@@ -676,7 +937,8 @@ class AllocationDecisionHardConstraintEncoder:
                     continue
 
                 first_professor = (
-                    self.variable_map.get_variable(
+                    self.variable_map
+                    .get_variable(
                         ProfessorAtom(
                             course_code=(
                                 first.disciplina
@@ -692,7 +954,8 @@ class AllocationDecisionHardConstraintEncoder:
                 )
 
                 second_professor = (
-                    self.variable_map.get_variable(
+                    self.variable_map
+                    .get_variable(
                         ProfessorAtom(
                             course_code=(
                                 second.disciplina

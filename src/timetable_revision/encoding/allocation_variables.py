@@ -107,6 +107,22 @@ class AllocationVariableMap:
             variable
         ]
 
+    @property
+    def max_variable(
+        self,
+    ) -> int:
+        """
+        Maior identificador SAT reservado.
+
+        Nesta representação legada não existem
+        variáveis auxiliares, portanto o maior ID
+        coincide com a quantidade de átomos.
+        """
+
+        return len(
+            self._atom_to_variable
+        )
+
     def __len__(self) -> int:
         return len(
             self._atom_to_variable
@@ -121,6 +137,24 @@ AllocationDecisionAtom: TypeAlias = (
 
 
 class AllocationDecisionVariableMap:
+    """
+    Mapeia os átomos semânticos da grade para IDs SAT.
+
+    Além das variáveis do domínio, o mapa mantém um
+    namespace para variáveis auxiliares usadas apenas
+    pela codificação CNF.
+
+    Variáveis auxiliares não representam decisões da
+    grade e, por isso, não são registradas como átomos.
+
+    Consequentemente:
+
+    - len(variable_map) conta apenas decisões reais;
+    - max_variable inclui também IDs auxiliares;
+    - seletores de crenças devem ser criados somente
+      depois de max_variable.
+    """
+
     def __init__(
         self,
         professor_candidates: pd.DataFrame,
@@ -137,6 +171,10 @@ class AllocationDecisionVariableMap:
             int,
             AllocationDecisionAtom,
         ] = {}
+
+        self._auxiliary_variables: list[
+            int
+        ] = []
 
         next_variable = 1
 
@@ -240,6 +278,10 @@ class AllocationDecisionVariableMap:
 
                 next_variable += 1
 
+        self._next_free_variable = (
+            next_variable
+        )
+
     def _register(
         self,
         atom: AllocationDecisionAtom,
@@ -275,7 +317,87 @@ class AllocationDecisionVariableMap:
             variable
         ]
 
+    def new_auxiliary_variable(
+        self,
+    ) -> int:
+        """
+        Reserva um novo ID SAT para uso interno
+        da codificação CNF.
+
+        O ID não recebe um átomo semântico porque
+        não representa professor, horário ou sala.
+        """
+
+        variable = (
+            self._next_free_variable
+        )
+
+        self._next_free_variable += 1
+
+        self._auxiliary_variables.append(
+            variable
+        )
+
+        return variable
+
+    def new_auxiliary_variables(
+        self,
+        count: int,
+    ) -> tuple[int, ...]:
+        """
+        Reserva vários IDs auxiliares consecutivos.
+        """
+
+        if count < 0:
+            raise ValueError(
+                "count não pode ser negativo."
+            )
+
+        return tuple(
+            self.new_auxiliary_variable()
+            for _ in range(count)
+        )
+
+    @property
+    def auxiliary_variables(
+        self,
+    ) -> tuple[int, ...]:
+        return tuple(
+            self._auxiliary_variables
+        )
+
+    def is_auxiliary_variable(
+        self,
+        variable: int,
+    ) -> bool:
+        return (
+            variable
+            in self._auxiliary_variables
+        )
+
+    @property
+    def max_variable(
+        self,
+    ) -> int:
+        """
+        Maior ID SAT reservado até o momento.
+
+        Diferentemente de len(self), inclui variáveis
+        auxiliares.
+        """
+
+        return (
+            self._next_free_variable
+            - 1
+        )
+
     def __len__(self) -> int:
+        """
+        Quantidade de variáveis semânticas do domínio.
+
+        Variáveis auxiliares não entram nesta contagem.
+        """
+
         return len(
             self._atom_to_variable
         )

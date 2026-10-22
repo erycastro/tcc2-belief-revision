@@ -1,13 +1,6 @@
 from collections import deque
 from collections.abc import Sequence
 
-from timetable_revision.revision.partial_meet_black_box import (
-    BlackBoxRemainderFinder,
-)
-from timetable_revision.sat.oracle import (
-    CNF,
-    SATOracle,
-)
 from timetable_revision.encoding.beliefs import (
     BeliefEncoder,
 )
@@ -17,6 +10,13 @@ from timetable_revision.revision.base import (
 )
 from timetable_revision.revision.partial_meet import (
     PartialMeetRevisionResult,
+)
+from timetable_revision.revision.partial_meet_glass_box import (
+    GlassBoxRemainderFinder,
+)
+from timetable_revision.sat.oracle import (
+    CNF,
+    SATOracle,
 )
 
 
@@ -28,8 +28,12 @@ class ReiterRemainderFinder:
     Cada nó representa um conjunto de crenças que são
     obrigatórias naquele ramo da busca.
 
-    O BlackBoxRemainderFinder encontra um remainder
-    maximal contendo essas crenças obrigatórias.
+    Para encontrar um remainder contendo essas crenças,
+    utiliza GlassBoxRemainderFinder, que explora
+    UNSAT cores do SAT solver.
+
+    A implementação permanece baseada exclusivamente
+    em SAT; não utiliza MaxSAT.
     """
 
     def __init__(
@@ -39,7 +43,7 @@ class ReiterRemainderFinder:
         self.oracle = oracle
 
         self.remainder_finder = (
-            BlackBoxRemainderFinder(
+            GlassBoxRemainderFinder(
                 oracle
             )
         )
@@ -54,7 +58,9 @@ class ReiterRemainderFinder:
         consistentes dos seletores fornecidos.
         """
 
-        all_selectors = tuple(selectors)
+        all_selectors = tuple(
+            selectors
+        )
 
         pending = deque(
             [
@@ -102,9 +108,9 @@ class ReiterRemainderFinder:
             ):
                 continue
 
-            # Se um remainder já encontrado contém
-            # todas as crenças obrigatórias deste ramo,
-            # ele pode ser reutilizado.
+            # Se um remainder já conhecido contém todas
+            # as crenças obrigatórias deste ramo, ele
+            # pode ser reutilizado sem nova busca.
             remainder = (
                 self._find_compatible_known_remainder(
                     remainders=remainders,
@@ -113,15 +119,18 @@ class ReiterRemainderFinder:
             )
 
             if remainder is None:
+                required_in_order = tuple(
+                    selector
+                    for selector in all_selectors
+                    if selector in required
+                )
+
                 remainder = (
                     self.remainder_finder.find_one(
                         clauses=clauses,
                         selectors=all_selectors,
-                        required_selectors=tuple(
-                            selector
-                            for selector
-                            in all_selectors
-                            if selector in required
+                        required_selectors=(
+                            required_in_order
                         ),
                     )
                 )
@@ -152,17 +161,16 @@ class ReiterRemainderFinder:
                 )
 
             # Complemento do remainder:
-            # crenças que precisaram ser removidas.
+            # crenças que não puderam ser preservadas.
             removed = tuple(
                 selector
                 for selector in all_selectors
-                if selector
-                not in remainder_set
+                if selector not in remainder_set
             )
 
-            # Para encontrar um remainder diferente,
-            # pelo menos uma crença que foi removida
-            # agora deverá ser obrigatoriamente retida.
+            # Para encontrar outro remainder, pelo
+            # menos uma crença removida neste ramo
+            # deverá ser obrigatoriamente preservada.
             for selector in removed:
                 child = frozenset(
                     set(required)
@@ -202,14 +210,21 @@ class ReiterRemainderFinder:
 
         return None
 
+
 class ReiterPartialMeetRevision:
     """
-    Revisão por Partial Meet usando busca guiada por
-    Reiter e descoberta Black-Box de remainders.
+    Revisão por Partial Meet usando:
+
+    - busca de Reiter para enumerar remainders;
+    - descoberta Glass-Box auxiliada por UNSAT cores;
+    - SAT incremental;
+    - seleção de remainder de maior cardinalidade.
+
+    Não utiliza MaxSAT.
 
     Mantém a mesma política da implementação exata:
 
-    1. encontra todos os remainders;
+    1. encontra os remainders maximais;
     2. seleciona um remainder de cardinalidade máxima;
     3. remove as crenças que não pertencem a ele;
     4. resolve novamente com as crenças preservadas.
@@ -234,14 +249,16 @@ class ReiterPartialMeetRevision:
     ) -> PartialMeetRevisionResult:
         """
         Revisa a base por Partial Meet utilizando
-        Reiter para encontrar os remainders.
+        Reiter e descoberta core-guided de remainders.
         """
 
         # H + alpha precisa ser consistente mesmo
         # sem nenhuma crença original ativa.
-        background_result = self.oracle.solve(
-            clauses=clauses,
-            assumptions=(),
+        background_result = (
+            self.oracle.solve(
+                clauses=clauses,
+                assumptions=(),
+            )
         )
 
         if not background_result.satisfiable:
@@ -255,8 +272,6 @@ class ReiterPartialMeetRevision:
             belief_encoder.assumptions
         )
 
-        # Aqui está a diferença em relação à versão
-        # exata: não enumeramos o powerset da base.
         remainder_selectors = (
             self.remainder_finder.find_all(
                 clauses=clauses,
@@ -280,9 +295,11 @@ class ReiterPartialMeetRevision:
             if selector not in selected_set
         )
 
-        revised_result = self.oracle.solve(
-            clauses=clauses,
-            assumptions=selected_remainder,
+        revised_result = (
+            self.oracle.solve(
+                clauses=clauses,
+                assumptions=selected_remainder,
+            )
         )
 
         if (
@@ -299,7 +316,8 @@ class ReiterPartialMeetRevision:
                 selectors=remainder,
                 belief_encoder=belief_encoder,
             )
-            for remainder in remainder_selectors
+            for remainder
+            in remainder_selectors
         )
 
         retained_beliefs = (

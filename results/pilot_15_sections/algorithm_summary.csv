@@ -1,0 +1,3 @@
+﻿algorithm;runs;solved;errors;mean_runtime_seconds;median_runtime_seconds;mean_perturbation_count;mean_total_changes;mean_hamming_per_perturbation;max_total_changes;cross_section_chain_scenarios;max_additional_changed_sections
+kernel-reiter;2;2;0;1.673995900000591;1.673995900000591;4.5;6.0;1.5;6;0;0
+partial-meet-reiter;2;2;0;1.4898241000009875;1.4898241000009875;4.5;6.0;1.5;6;0;0

@@ -21,6 +21,9 @@ from timetable_revision.io.timetable_writer import (
     write_allocation_solution_by_professor_csv,
     write_allocation_solution_csv,
 )
+from timetable_revision.sat.pysat_oracle import (
+    PySATOracle,
+)
 
 
 ExperimentScenario = (
@@ -37,6 +40,28 @@ class AllocationExperimentResult:
     perturbation_type: str
     status: str
     runtime_seconds: float
+
+    sat_solver_builds: int
+    sat_solver_reuses: int
+    sat_solve_calls: int
+    sat_sat_results: int
+    sat_unsat_results: int
+    sat_core_extractions: int
+    sat_core_literals_total: int
+    sat_max_core_size: int
+    sat_assumptions_total: int
+    sat_max_assumptions: int
+
+    cnf_clauses: int
+    cnf_variables: int
+    cnf_clauses_loaded_total: int
+
+    cnf_normalization_seconds: float
+    sat_solver_bootstrap_seconds: float
+    sat_solve_seconds: float
+    sat_mean_solve_seconds: float
+    sat_oracle_seconds: float
+    non_oracle_seconds: float
 
     total_changes: int | None
     normalized_hamming_distance: float | None
@@ -168,6 +193,136 @@ def _write_experiment_outputs(
     )
 
 
+def _collect_sat_metrics(
+    runtime_seconds: float,
+) -> dict:
+    metrics = (
+        PySATOracle
+        .global_metrics_snapshot()
+    )
+
+    oracle_seconds = float(
+        metrics[
+            "oracle_seconds"
+        ]
+    )
+
+    non_oracle_seconds = max(
+        0.0,
+        runtime_seconds
+        - oracle_seconds,
+    )
+
+    return {
+        "sat_solver_builds":
+            int(
+                metrics[
+                    "solver_builds"
+                ]
+            ),
+        "sat_solver_reuses":
+            int(
+                metrics[
+                    "solver_reuses"
+                ]
+            ),
+        "sat_solve_calls":
+            int(
+                metrics[
+                    "solve_calls"
+                ]
+            ),
+        "sat_sat_results":
+            int(
+                metrics[
+                    "sat_results"
+                ]
+            ),
+        "sat_unsat_results":
+            int(
+                metrics[
+                    "unsat_results"
+                ]
+            ),
+        "sat_core_extractions":
+            int(
+                metrics[
+                    "core_extractions"
+                ]
+            ),
+        "sat_core_literals_total":
+            int(
+                metrics[
+                    "core_literals_total"
+                ]
+            ),
+        "sat_max_core_size":
+            int(
+                metrics[
+                    "max_core_size"
+                ]
+            ),
+        "sat_assumptions_total":
+            int(
+                metrics[
+                    "assumptions_total"
+                ]
+            ),
+        "sat_max_assumptions":
+            int(
+                metrics[
+                    "max_assumptions"
+                ]
+            ),
+        "cnf_clauses":
+            int(
+                metrics[
+                    "cnf_clauses"
+                ]
+            ),
+        "cnf_variables":
+            int(
+                metrics[
+                    "cnf_variables"
+                ]
+            ),
+        "cnf_clauses_loaded_total":
+            int(
+                metrics[
+                    "clauses_loaded_total"
+                ]
+            ),
+        "cnf_normalization_seconds":
+            float(
+                metrics[
+                    "cnf_normalization_seconds"
+                ]
+            ),
+        "sat_solver_bootstrap_seconds":
+            float(
+                metrics[
+                    "solver_bootstrap_seconds"
+                ]
+            ),
+        "sat_solve_seconds":
+            float(
+                metrics[
+                    "solve_seconds"
+                ]
+            ),
+        "sat_mean_solve_seconds":
+            float(
+                metrics[
+                    "mean_solve_seconds"
+                ]
+            ),
+        "sat_oracle_seconds":
+            oracle_seconds,
+        "non_oracle_seconds":
+            non_oracle_seconds,
+    }
+
+
 def run_allocation_experiment(
     sigaa: pd.DataFrame,
     preferences: pd.DataFrame,
@@ -199,6 +354,9 @@ def run_allocation_experiment(
         perturbations
     )
 
+    # Cada execução precisa de métricas isoladas.
+    PySATOracle.reset_global_metrics()
+
     start = perf_counter()
 
     try:
@@ -216,6 +374,12 @@ def run_allocation_experiment(
 
         runtime_seconds = (
             perf_counter() - start
+        )
+
+        sat_metrics = (
+            _collect_sat_metrics(
+                runtime_seconds
+            )
         )
 
         if output_dir is not None:
@@ -255,6 +419,7 @@ def run_allocation_experiment(
             runtime_seconds=(
                 runtime_seconds
             ),
+            **sat_metrics,
             total_changes=(
                 distance.total
             ),
@@ -290,6 +455,12 @@ def run_allocation_experiment(
             perf_counter() - start
         )
 
+        sat_metrics = (
+            _collect_sat_metrics(
+                runtime_seconds
+            )
+        )
+
         return AllocationExperimentResult(
             scenario_id=(
                 scenario.scenario_id
@@ -303,6 +474,7 @@ def run_allocation_experiment(
             runtime_seconds=(
                 runtime_seconds
             ),
+            **sat_metrics,
             total_changes=None,
             normalized_hamming_distance=None,
             professor_changes=None,
@@ -352,6 +524,25 @@ def write_experiment_summary_csv(
         "perturbation_count",
         "status",
         "runtime_seconds",
+        "sat_solver_builds",
+        "sat_solver_reuses",
+        "sat_solve_calls",
+        "sat_sat_results",
+        "sat_unsat_results",
+        "sat_core_extractions",
+        "sat_core_literals_total",
+        "sat_max_core_size",
+        "sat_assumptions_total",
+        "sat_max_assumptions",
+        "cnf_clauses",
+        "cnf_variables",
+        "cnf_clauses_loaded_total",
+        "cnf_normalization_seconds",
+        "sat_solver_bootstrap_seconds",
+        "sat_solve_seconds",
+        "sat_mean_solve_seconds",
+        "sat_oracle_seconds",
+        "non_oracle_seconds",
         "total_changes",
         "normalized_hamming_distance",
         "hamming_per_perturbation",

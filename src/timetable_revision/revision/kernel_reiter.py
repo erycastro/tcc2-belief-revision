@@ -14,8 +14,8 @@ from timetable_revision.revision.hitting_set import (
 from timetable_revision.revision.kernel import (
     KernelRevisionResult,
 )
-from timetable_revision.revision.kernel_black_box import (
-    BlackBoxKernelFinder,
+from timetable_revision.revision.kernel_glass_box import (
+    GlassBoxKernelFinder,
 )
 from timetable_revision.sat.oracle import (
     CNF,
@@ -25,14 +25,15 @@ from timetable_revision.sat.oracle import (
 
 class ReiterKernelFinder:
     """
-    Encontra todos os kernels usando uma busca
+    Encontra todos os kernels usando busca de Reiter
     guiada por conjuntos de exclusão.
 
     Cada nó representa um conjunto de seletores
     temporariamente excluídos.
 
-    O BlackBoxKernelFinder encontra um kernel
-    minimal entre os seletores ainda disponíveis.
+    Para descobrir um novo kernel entre os seletores
+    disponíveis, utiliza GlassBoxKernelFinder, que
+    explora UNSAT cores fornecidos pelo SAT solver.
     """
 
     def __init__(
@@ -42,7 +43,7 @@ class ReiterKernelFinder:
         self.oracle = oracle
 
         self.kernel_finder = (
-            BlackBoxKernelFinder(
+            GlassBoxKernelFinder(
                 oracle
             )
         )
@@ -71,8 +72,8 @@ class ReiterKernelFinder:
             frozenset[int]
         ] = set()
 
-        # Quando uma determinada exclusão deixa
-        # todo o restante consistente, qualquer
+        # Quando determinada exclusão deixa todo
+        # o restante consistente, qualquer
         # superconjunto dessa exclusão também
         # será consistente.
         consistent_exclusions: list[
@@ -108,9 +109,10 @@ class ReiterKernelFinder:
             ):
                 continue
 
-            # Se algum kernel já conhecido ainda
-            # está completamente disponível neste
-            # ramo, podemos reutilizá-lo.
+            # Se algum kernel já conhecido continua
+            # completamente disponível neste ramo,
+            # podemos reutilizá-lo sem nova consulta
+            # ao SAT solver.
             kernel = (
                 self._find_available_known_kernel(
                     kernels=kernels,
@@ -204,16 +206,18 @@ class ReiterKernelFinder:
 
 class ReiterKernelRevision:
     """
-    Revisão por Kernel usando busca guiada por Reiter
-    e descoberta Black-Box de kernels com expand-shrink.
+    Revisão por Kernel usando:
 
-    O operador preserva a mesma semântica geral do
-    ExactKernelRevision:
+    - busca de Reiter para enumerar kernels;
+    - descoberta Glass-Box baseada em UNSAT cores;
+    - função de incisão de cardinalidade mínima.
+
+    A semântica geral permanece a mesma:
 
     1. encontra todos os kernels;
     2. calcula uma incisão de cardinalidade mínima;
-    3. remove as crenças da incisão;
-    4. resolve novamente com as crenças restantes.
+    3. remove as crenças pertencentes à incisão;
+    4. resolve novamente mantendo as demais crenças.
     """
 
     def __init__(
@@ -235,7 +239,7 @@ class ReiterKernelRevision:
     ) -> KernelRevisionResult:
         """
         Revisa a base por Kernel utilizando Reiter
-        para encontrar os conflitos minimais.
+        e descoberta Glass-Box dos conflitos.
         """
 
         # H + alpha precisa ser consistente mesmo
@@ -258,8 +262,6 @@ class ReiterKernelRevision:
             belief_encoder.assumptions
         )
 
-        # Encontra todos os kernels usando
-        # Reiter + Black-Box expand-shrink.
         kernel_selectors = (
             self.kernel_finder.find_all(
                 clauses=clauses,
@@ -270,8 +272,8 @@ class ReiterKernelRevision:
         # A função de incisão escolhe um conjunto
         # de crenças que intercepta todos os kernels.
         #
-        # A implementação atual procura um hitting
-        # set de cardinalidade mínima.
+        # A implementação procura um hitting set de
+        # cardinalidade mínima.
         if kernel_selectors:
             incision = minimum_hitting_set(
                 universe=all_selectors,

@@ -1,0 +1,8 @@
+﻿category;clauses;percentage_of_base
+professor_conflicts;6000;19.695378151260503
+exactly_one_professor;288;0.9453781512605042
+exactly_one_time;3612;11.856617647058822
+distinct_times_within_section;150;0.4923844537815126
+exactly_one_room;2784;9.138655462184873
+room_conflicts;17600;57.773109243697476
+belief_clauses;30;0.09847689075630252
