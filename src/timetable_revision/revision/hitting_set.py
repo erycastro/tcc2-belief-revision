@@ -1,5 +1,5 @@
 from collections.abc import Sequence
-from itertools import combinations
+from functools import lru_cache
 
 
 def minimum_hitting_set(
@@ -9,132 +9,262 @@ def minimum_hitting_set(
     """
     Encontra um hitting set de cardinalidade mínima.
 
-    Um hitting set é um subconjunto que possui pelo
-    menos um elemento em comum com cada conjunto
-    conflitante.
+    A implementação é exata.
 
-    A busca continua sendo exata:
-    testamos candidatos em ordem crescente de
-    cardinalidade e retornamos o primeiro que
-    intercepta todos os conflitos.
+    Em vez de enumerar todos os subconjuntos do
+    universo em cardinalidade crescente, resolve o
+    problema recursivamente:
 
-    Otimização:
-    apenas elementos que aparecem em pelo menos
-    um conjunto conflitante precisam ser considerados.
+    1. escolhe um conflito ainda não atingido;
+    2. ramifica apenas sobre os elementos desse
+       conflito;
+    3. remove todos os conflitos atingidos pelo
+       elemento escolhido;
+    4. memoriza subproblemas já resolvidos.
 
-    Isso segue diretamente a definição da função
-    de incisão do operador Kernel: a incisão deve
-    pertencer à união dos kernels.
+    Conflitos unitários são resolvidos sem
+    ramificação, pois seu único elemento é
+    obrigatório.
 
-    Em caso de empate, mantém-se a ordem relativa
-    dos elementos no universo original.
+    Em caso de empate entre hitting sets de mesma
+    cardinalidade, preserva-se o mesmo critério
+    determinístico da implementação anterior:
+    preferência lexicográfica segundo a ordem dos
+    elementos no universo original.
     """
 
-    # Remove duplicatas do universo preservando
-    # a ordem original.
+    # Remove duplicatas preservando a ordem.
     normalized_universe = tuple(
         dict.fromkeys(universe)
     )
 
-    # Normaliza cada kernel/conjunto conflitante.
-    normalized_conflicts = tuple(
-        frozenset(conflict_set)
-        for conflict_set in conflict_sets
+    universe_set = set(
+        normalized_universe
     )
 
-    # Sem conflitos, não é necessário remover
-    # nenhuma crença.
-    if not normalized_conflicts:
+    rank = {
+        element: index
+        for index, element
+        in enumerate(
+            normalized_universe
+        )
+    }
+
+    raw_conflicts = tuple(
+        frozenset(conflict)
+        for conflict in conflict_sets
+    )
+
+    if not raw_conflicts:
         return ()
 
-    # Um conjunto conflitante vazio não pode ser
-    # atingido por nenhum hitting set.
     if any(
-        not conflict_set
-        for conflict_set in normalized_conflicts
+        not conflict
+        for conflict in raw_conflicts
     ):
         raise ValueError(
             "Não existe hitting set para um "
             "conjunto conflitante vazio."
         )
 
-    # -------------------------------------------------
-    # OTIMIZAÇÃO
-    # -------------------------------------------------
-    #
-    # A função de incisão só precisa escolher
-    # elementos que pertencem a algum kernel.
-    #
-    # Se uma crença não aparece em nenhum kernel,
-    # removê-la não ajuda a atingir conflito algum.
-    #
-    # Portanto, restringimos o universo à união
-    # dos conjuntos conflitantes.
-    # -------------------------------------------------
+    # Elementos fora do universo não podem fazer
+    # parte da incisão.
+    normalized_conflicts = []
 
-    conflict_union = set().union(
-        *normalized_conflicts
-    )
+    for conflict in raw_conflicts:
+        available = frozenset(
+            conflict.intersection(
+                universe_set
+            )
+        )
 
-    relevant_universe = tuple(
-        element
-        for element in normalized_universe
-        if element in conflict_union
-    )
-
-    # Verificação defensiva:
-    # todo conflito precisa possuir pelo menos
-    # um elemento disponível no universo.
-    for conflict_set in normalized_conflicts:
-        if not conflict_set.intersection(
-            relevant_universe
-        ):
+        if not available:
             raise ValueError(
                 "Não foi possível encontrar um "
                 "hitting set: existe um conflito "
                 "sem elementos presentes no universo."
             )
 
-    # -------------------------------------------------
-    # BUSCA EXATA
-    # -------------------------------------------------
-    #
-    # A lógica original permanece:
-    #
-    # tamanho 1
-    # tamanho 2
-    # tamanho 3
-    # ...
-    #
-    # Assim que encontramos um candidato que
-    # atinge todos os kernels, sabemos que sua
-    # cardinalidade é mínima.
-    # -------------------------------------------------
+        normalized_conflicts.append(
+            available
+        )
 
-    for size in range(
-        1,
-        len(relevant_universe) + 1,
-    ):
-        for candidate in combinations(
-            relevant_universe,
-            size,
-        ):
-            candidate_set = set(
-                candidate
-            )
+    # Remove conflitos duplicados.
+    unique_conflicts = set(
+        normalized_conflicts
+    )
 
-            hits_every_conflict = all(
-                candidate_set.intersection(
-                    conflict_set
+    # Se A ⊆ B, basta garantir que A seja atingido:
+    # qualquer elemento que atinja A também atinge B.
+    #
+    # Portanto, B é redundante.
+    minimal_conflicts = []
+
+    ordered_conflicts = sorted(
+        unique_conflicts,
+        key=lambda conflict: (
+            len(conflict),
+            tuple(
+                sorted(
+                    rank[element]
+                    for element
+                    in conflict
                 )
-                for conflict_set
-                in normalized_conflicts
+            ),
+        ),
+    )
+
+    for conflict in ordered_conflicts:
+        if any(
+            existing.issubset(
+                conflict
+            )
+            for existing
+            in minimal_conflicts
+        ):
+            continue
+
+        minimal_conflicts.append(
+            conflict
+        )
+
+    initial_state = frozenset(
+        minimal_conflicts
+    )
+
+    def ordered_solution(
+        elements: frozenset[int],
+    ) -> tuple[int, ...]:
+        return tuple(
+            element
+            for element
+            in normalized_universe
+            if element in elements
+        )
+
+    def solution_key(
+        solution: tuple[int, ...],
+    ) -> tuple[
+        int,
+        tuple[int, ...],
+    ]:
+        return (
+            len(solution),
+            tuple(
+                rank[element]
+                for element
+                in solution
+            ),
+        )
+
+    def choose_conflict(
+        conflicts: frozenset[
+            frozenset[int]
+        ],
+    ) -> frozenset[int]:
+        """
+        Escolhe primeiro o conflito com menos
+        alternativas.
+
+        Isso faz com que conflitos singleton sejam
+        tratados imediatamente.
+        """
+
+        return min(
+            conflicts,
+            key=lambda conflict: (
+                len(conflict),
+                tuple(
+                    sorted(
+                        rank[element]
+                        for element
+                        in conflict
+                    )
+                ),
+            ),
+        )
+
+    @lru_cache(
+        maxsize=None
+    )
+    def solve(
+        conflicts: frozenset[
+            frozenset[int]
+        ],
+    ) -> tuple[int, ...]:
+        if not conflicts:
+            return ()
+
+        conflict = choose_conflict(
+            conflicts
+        )
+
+        best_solution = None
+
+        branch_elements = sorted(
+            conflict,
+            key=lambda element: (
+                rank[element]
+            ),
+        )
+
+        for element in branch_elements:
+            remaining_conflicts = (
+                frozenset(
+                    other
+                    for other
+                    in conflicts
+                    if element
+                    not in other
+                )
             )
 
-            if hits_every_conflict:
-                return candidate
+            suffix = solve(
+                remaining_conflicts
+            )
 
-    raise ValueError(
-        "Não foi possível encontrar um "
-        "hitting set para os conflitos."
+            candidate_set = (
+                frozenset(
+                    suffix
+                )
+                | {
+                    element
+                }
+            )
+
+            candidate = (
+                ordered_solution(
+                    candidate_set
+                )
+            )
+
+            if best_solution is None:
+                best_solution = (
+                    candidate
+                )
+                continue
+
+            if (
+                solution_key(
+                    candidate
+                )
+                <
+                solution_key(
+                    best_solution
+                )
+            ):
+                best_solution = (
+                    candidate
+                )
+
+        if best_solution is None:
+            raise ValueError(
+                "Não foi possível encontrar um "
+                "hitting set para os conflitos."
+            )
+
+        return best_solution
+
+    return solve(
+        initial_state
     )
