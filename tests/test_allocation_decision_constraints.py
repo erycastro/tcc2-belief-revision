@@ -6,6 +6,7 @@ from timetable_revision.encoding.allocation_constraints import (
 from timetable_revision.encoding.allocation_variables import (
     AllocationDecisionVariableMap,
     ProfessorAtom,
+    RoomAtom,
     TimeAtom,
 )
 from timetable_revision.domain.sigaa import (
@@ -567,3 +568,205 @@ def test_different_professors_do_not_create_conflict():
         -atilio,
         -time_second,
     ] not in clauses
+
+def test_exactly_one_room_per_meeting():
+    professor_candidates = pd.DataFrame(
+        [
+            {
+                "disciplina": "QXD0176",
+                "turma": "01A",
+                "docente_candidato": "RENAN",
+            }
+        ]
+    )
+
+    time_candidates = pd.DataFrame(
+        [
+            {
+                "disciplina": "QXD0176",
+                "turma": "01A",
+                "meeting_index": 0,
+                "horario_candidato":
+                    "QUI 10:00-12:00",
+            }
+        ]
+    )
+
+    room_candidates = pd.DataFrame(
+        [
+            {
+                "disciplina": "QXD0176",
+                "turma": "01A",
+                "meeting_index": 0,
+                "sala": "SALA A",
+            },
+            {
+                "disciplina": "QXD0176",
+                "turma": "01A",
+                "meeting_index": 0,
+                "sala": "SALA B",
+            },
+        ]
+    )
+
+    variable_map = (
+        AllocationDecisionVariableMap(
+            professor_candidates,
+            time_candidates,
+            room_candidates,
+        )
+    )
+
+    encoder = (
+        AllocationDecisionHardConstraintEncoder(
+            professor_candidates,
+            time_candidates,
+            variable_map,
+            room_candidates,
+        )
+    )
+
+    clauses = encoder.encode()
+
+    sala_a = variable_map.get_variable(
+        RoomAtom(
+            course_code="QXD0176",
+            section_code="01A",
+            meeting_index=0,
+            room="SALA A",
+        )
+    )
+
+    sala_b = variable_map.get_variable(
+        RoomAtom(
+            course_code="QXD0176",
+            section_code="01A",
+            meeting_index=0,
+            room="SALA B",
+        )
+    )
+
+    assert [sala_a, sala_b] in clauses
+
+    assert [
+        -sala_a,
+        -sala_b,
+    ] in clauses
+
+def test_two_meetings_cannot_use_same_room_at_same_time():
+    professor_candidates = pd.DataFrame(
+        [
+            {
+                "disciplina": "QXD001",
+                "turma": "01A",
+                "docente_candidato": "PROF A",
+            },
+            {
+                "disciplina": "QXD002",
+                "turma": "01A",
+                "docente_candidato": "PROF B",
+            },
+        ]
+    )
+
+    time_candidates = pd.DataFrame(
+        [
+            {
+                "disciplina": "QXD001",
+                "turma": "01A",
+                "meeting_index": 0,
+                "horario_candidato":
+                    "SEG 08:00-10:00",
+            },
+            {
+                "disciplina": "QXD002",
+                "turma": "01A",
+                "meeting_index": 0,
+                "horario_candidato":
+                    "SEG 08:00-10:00",
+            },
+        ]
+    )
+
+    room_candidates = pd.DataFrame(
+        [
+            {
+                "disciplina": "QXD001",
+                "turma": "01A",
+                "meeting_index": 0,
+                "sala": "SALA A",
+            },
+            {
+                "disciplina": "QXD002",
+                "turma": "01A",
+                "meeting_index": 0,
+                "sala": "SALA A",
+            },
+        ]
+    )
+
+    variable_map = AllocationDecisionVariableMap(
+        professor_candidates,
+        time_candidates,
+        room_candidates,
+    )
+
+    encoder = AllocationDecisionHardConstraintEncoder(
+        professor_candidates,
+        time_candidates,
+        variable_map,
+        room_candidates,
+    )
+
+    clauses = encoder.encode()
+
+    first_room = variable_map.get_variable(
+        RoomAtom(
+            course_code="QXD001",
+            section_code="01A",
+            meeting_index=0,
+            room="SALA A",
+        )
+    )
+
+    second_room = variable_map.get_variable(
+        RoomAtom(
+            course_code="QXD002",
+            section_code="01A",
+            meeting_index=0,
+            room="SALA A",
+        )
+    )
+
+    first_time = variable_map.get_variable(
+        TimeAtom(
+            course_code="QXD001",
+            section_code="01A",
+            meeting_index=0,
+            meeting=Meeting(
+                day="SEG",
+                start_time="08:00",
+                end_time="10:00",
+            ),
+        )
+    )
+
+    second_time = variable_map.get_variable(
+        TimeAtom(
+            course_code="QXD002",
+            section_code="01A",
+            meeting_index=0,
+            meeting=Meeting(
+                day="SEG",
+                start_time="08:00",
+                end_time="10:00",
+            ),
+        )
+    )
+
+    assert [
+        -first_room,
+        -first_time,
+        -second_room,
+        -second_time,
+    ] in clauses

@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from typing import TypeAlias
 
 import pandas as pd
 
@@ -64,8 +65,6 @@ class AllocationBeliefBase:
             beliefs=tuple(beliefs)
         )
 
-from typing import TypeAlias
-
 
 @dataclass(frozen=True)
 class ProfessorAllocationBelief:
@@ -86,9 +85,20 @@ class TimeAllocationBelief:
     weight: int = 1
 
 
+@dataclass(frozen=True)
+class RoomAllocationBelief:
+    id: str
+    course_code: str
+    section_code: str
+    meeting_index: int
+    room: str
+    weight: int = 1
+
+
 AllocationDecisionBelief: TypeAlias = (
     ProfessorAllocationBelief
     | TimeAllocationBelief
+    | RoomAllocationBelief
 )
 
 
@@ -213,6 +223,38 @@ class AllocationDecisionBeliefBase:
                         meeting=meeting,
                     )
                 )
+
+                if (
+                    "sala" in indexed.columns
+                    and hasattr(row, "sala")
+                    and pd.notna(row.sala)
+                    and str(row.sala).strip()
+                ):
+                    room = str(
+                        row.sala
+                    ).strip()
+
+                    beliefs.append(
+                        RoomAllocationBelief(
+                            id=(
+                                "keep-room::"
+                                f"{course_code}"
+                                f"::{section_code}"
+                                f"::{meeting_index}"
+                                f"::{room}"
+                            ),
+                            course_code=(
+                                course_code
+                            ),
+                            section_code=(
+                                section_code
+                            ),
+                            meeting_index=(
+                                meeting_index
+                            ),
+                            room=room,
+                        )
+                    )
 
         return cls(
             beliefs=tuple(beliefs)

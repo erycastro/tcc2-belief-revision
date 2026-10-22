@@ -7,6 +7,7 @@ from timetable_revision.encoding.allocation_variables import (
     AllocationDecisionVariableMap,
     ProfessorAtom,
     TimeAtom,
+    RoomAtom,
 )
 from timetable_revision.io.sigaa_dataframe import (
     build_professor_decision_candidates,
@@ -165,3 +166,143 @@ def test_same_time_for_different_meeting_indices_is_distinct():
         variable_map.get_variable(first)
         != variable_map.get_variable(second)
     )
+
+def test_room_atom_is_hashable_and_comparable():
+    first = RoomAtom(
+        course_code="QXD0176",
+        section_code="01A",
+        meeting_index=0,
+        room="BLOCO 2 - SALA 2",
+    )
+
+    second = RoomAtom(
+        course_code="QXD0176",
+        section_code="01A",
+        meeting_index=0,
+        room="BLOCO 2 - SALA 2",
+    )
+
+    assert first == second
+    assert hash(first) == hash(second)
+
+
+def test_room_atoms_differ_by_meeting_index():
+    first = RoomAtom(
+        course_code="QXD0176",
+        section_code="01A",
+        meeting_index=0,
+        room="BLOCO 2 - SALA 2",
+    )
+
+    second = RoomAtom(
+        course_code="QXD0176",
+        section_code="01A",
+        meeting_index=1,
+        room="BLOCO 2 - SALA 2",
+    )
+
+    assert first != second
+
+
+def test_room_atoms_differ_by_room():
+    first = RoomAtom(
+        course_code="QXD0176",
+        section_code="01A",
+        meeting_index=0,
+        room="BLOCO 2 - SALA 2",
+    )
+
+    second = RoomAtom(
+        course_code="QXD0176",
+        section_code="01A",
+        meeting_index=0,
+        room="BLOCO 3 - SALA 1",
+    )
+
+    assert first != second
+
+def test_decision_variable_map_includes_room_atoms():
+    professor_candidates = pd.DataFrame(
+        [
+            {
+                "disciplina": "QXD0176",
+                "turma": "01A",
+                "docente_candidato": "RENAN",
+            }
+        ]
+    )
+
+    time_candidates = pd.DataFrame(
+        [
+            {
+                "disciplina": "QXD0176",
+                "turma": "01A",
+                "meeting_index": 0,
+                "horario_candidato": "QUI 10:00-12:00",
+            }
+        ]
+    )
+
+    room_candidates = pd.DataFrame(
+        [
+            {
+                "disciplina": "QXD0176",
+                "turma": "01A",
+                "meeting_index": 0,
+                "sala": "BLOCO 1 - SALA 2",
+            }
+        ]
+    )
+
+    variable_map = AllocationDecisionVariableMap(
+        professor_candidates,
+        time_candidates,
+        room_candidates,
+    )
+
+    room_atom = RoomAtom(
+        course_code="QXD0176",
+        section_code="01A",
+        meeting_index=0,
+        room="BLOCO 1 - SALA 2",
+    )
+
+    variable = variable_map.get_variable(
+        room_atom
+    )
+
+    assert variable > 0
+    assert (
+        variable_map.get_atom(variable)
+        == room_atom
+    )
+
+
+def test_decision_variable_map_without_rooms_still_works():
+    professor_candidates = pd.DataFrame(
+        [
+            {
+                "disciplina": "QXD0176",
+                "turma": "01A",
+                "docente_candidato": "RENAN",
+            }
+        ]
+    )
+
+    time_candidates = pd.DataFrame(
+        [
+            {
+                "disciplina": "QXD0176",
+                "turma": "01A",
+                "meeting_index": 0,
+                "horario_candidato": "QUI 10:00-12:00",
+            }
+        ]
+    )
+
+    variable_map = AllocationDecisionVariableMap(
+        professor_candidates,
+        time_candidates,
+    )
+
+    assert len(variable_map) == 2

@@ -4,6 +4,7 @@ from timetable_revision.domain.allocation_beliefs import (
     AllocationDecisionBeliefBase,
     ProfessorAllocationBelief,
     TimeAllocationBelief,
+    RoomAllocationBelief,
 )
 from timetable_revision.encoding.allocation_beliefs import (
     AllocationDecisionBeliefEncoder,
@@ -12,6 +13,7 @@ from timetable_revision.encoding.allocation_variables import (
     AllocationDecisionVariableMap,
     ProfessorAtom,
     TimeAtom,
+    RoomAtom,
 )
 from timetable_revision.io.sigaa_dataframe import (
     build_professor_decision_candidates,
@@ -224,3 +226,152 @@ def test_selectors_start_after_domain_variables():
     assert min(
         assumptions
     ) == len(variable_map) + 1
+
+def test_two_meeting_section_with_rooms_has_five_beliefs():
+    allocations = pd.DataFrame(
+        [
+            {
+                "disciplina": "QXD0176",
+                "turma": "01A",
+                "horario": "QUI 10:00-12:00",
+                "docente_atual": "RENAN",
+                "sala": "SALA A",
+            },
+            {
+                "disciplina": "QXD0176",
+                "turma": "01A",
+                "horario": "SEX 10:00-12:00",
+                "docente_atual": "RENAN",
+                "sala": "SALA B",
+            },
+        ]
+    )
+
+    belief_base = (
+        AllocationDecisionBeliefBase
+        .from_allocations(
+            allocations
+        )
+    )
+
+    assert len(belief_base.beliefs) == 5
+
+    room_beliefs = [
+        belief
+        for belief in belief_base.beliefs
+        if isinstance(
+            belief,
+            RoomAllocationBelief,
+        )
+    ]
+
+    assert len(room_beliefs) == 2
+
+    assert {
+        (
+            belief.meeting_index,
+            belief.room,
+        )
+        for belief in room_beliefs
+    } == {
+        (0, "SALA A"),
+        (1, "SALA B"),
+    }
+
+
+def test_room_belief_is_encoded_as_room_atom():
+    allocations = pd.DataFrame(
+        [
+            {
+                "disciplina": "QXD0176",
+                "turma": "01A",
+                "horario": "QUI 10:00-12:00",
+                "docente_atual": "RENAN",
+                "sala": "SALA A",
+            }
+        ]
+    )
+
+    professor_candidates = pd.DataFrame(
+        [
+            {
+                "disciplina": "QXD0176",
+                "turma": "01A",
+                "docente_candidato": "RENAN",
+            }
+        ]
+    )
+
+    time_candidates = pd.DataFrame(
+        [
+            {
+                "disciplina": "QXD0176",
+                "turma": "01A",
+                "meeting_index": 0,
+                "horario_candidato":
+                    "QUI 10:00-12:00",
+            }
+        ]
+    )
+
+    room_candidates = pd.DataFrame(
+        [
+            {
+                "disciplina": "QXD0176",
+                "turma": "01A",
+                "meeting_index": 0,
+                "sala": "SALA A",
+            }
+        ]
+    )
+
+    belief_base = (
+        AllocationDecisionBeliefBase
+        .from_allocations(
+            allocations
+        )
+    )
+
+    variable_map = (
+        AllocationDecisionVariableMap(
+            professor_candidates,
+            time_candidates,
+            room_candidates,
+        )
+    )
+
+    encoder = AllocationDecisionBeliefEncoder(
+        belief_base,
+        variable_map,
+    )
+
+    clauses = encoder.encode()
+
+    room_belief = next(
+        belief
+        for belief in belief_base.beliefs
+        if isinstance(
+            belief,
+            RoomAllocationBelief,
+        )
+    )
+
+    selector = encoder.selector_for(
+        room_belief
+    )
+
+    room_variable = (
+        variable_map.get_variable(
+            RoomAtom(
+                course_code="QXD0176",
+                section_code="01A",
+                meeting_index=0,
+                room="SALA A",
+            )
+        )
+    )
+
+    assert [
+        -selector,
+        room_variable,
+    ] in clauses

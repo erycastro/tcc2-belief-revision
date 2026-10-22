@@ -1,6 +1,7 @@
 from timetable_revision.domain.allocation_perturbations import (
-    AllocationPerturbation,
     AllocationDecisionPerturbation,
+    AllocationPerturbation,
+    InvalidRoom,
     InvalidTime,
     ProfessorUnavailable,
 )
@@ -8,8 +9,9 @@ from timetable_revision.domain.allocation_perturbations import (
 from timetable_revision.encoding.allocation_variables import (
     AllocationDecisionVariableMap,
     AllocationVariableMap,
-    TimeAtom,
     ProfessorAtom,
+    RoomAtom,
+    TimeAtom,
 )
 
 
@@ -65,6 +67,7 @@ class AllocationPerturbationEncoder:
 
         return clauses
 
+
 class AllocationDecisionPerturbationEncoder:
     def __init__(
         self,
@@ -81,6 +84,14 @@ class AllocationDecisionPerturbationEncoder:
             InvalidTime,
         ):
             return self._encode_invalid_time(
+                perturbation
+            )
+
+        if isinstance(
+            perturbation,
+            InvalidRoom,
+        ):
+            return self._encode_invalid_room(
                 perturbation
             )
 
@@ -141,6 +152,48 @@ class AllocationDecisionPerturbationEncoder:
 
         return clauses
 
+    def _encode_invalid_room(
+        self,
+        perturbation: InvalidRoom,
+    ) -> list[list[int]]:
+        clauses = []
+
+        for variable in range(
+            1,
+            len(self.variable_map) + 1,
+        ):
+            atom = self.variable_map.get_atom(
+                variable
+            )
+
+            if not isinstance(
+                atom,
+                RoomAtom,
+            ):
+                continue
+
+            if (
+                atom.course_code
+                == perturbation.course_code
+                and atom.section_code
+                == perturbation.section_code
+                and atom.room
+                == perturbation.room
+            ):
+                clauses.append(
+                    [-variable]
+                )
+
+        if not clauses:
+            raise ValueError(
+                "InvalidRoom referencia uma turma "
+                "ou sala que não pertence ao "
+                "domínio experimental: "
+                f"{perturbation}"
+            )
+
+        return clauses
+
     def _encode_professor_unavailable(
         self,
         perturbation: ProfessorUnavailable,
@@ -148,7 +201,6 @@ class AllocationDecisionPerturbationEncoder:
         clauses = []
 
         professor_variables = []
-
         time_variables = []
 
         for variable in range(
@@ -160,7 +212,10 @@ class AllocationDecisionPerturbationEncoder:
             )
 
             if (
-                isinstance(atom, ProfessorAtom)
+                isinstance(
+                    atom,
+                    ProfessorAtom,
+                )
                 and atom.professor
                 == perturbation.professor
             ):
@@ -173,7 +228,10 @@ class AllocationDecisionPerturbationEncoder:
                 )
 
             elif (
-                isinstance(atom, TimeAtom)
+                isinstance(
+                    atom,
+                    TimeAtom,
+                )
                 and atom.meeting
                 == perturbation.meeting
             ):

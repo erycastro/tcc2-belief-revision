@@ -11,6 +11,7 @@ from timetable_revision.encoding.allocation_variables import (
     AllocationDecisionVariableMap,
     ProfessorAtom,
     TimeAtom,
+    RoomAtom,
 )
 from timetable_revision.io.sigaa_dataframe import (
     build_professor_decision_candidates,
@@ -291,3 +292,168 @@ def test_decoder_requires_professor():
         decoder.decode(
             (time_variable,)
         )
+
+def test_decision_decoder_includes_room_per_meeting():
+    professor_candidates = pd.DataFrame(
+        [
+            {
+                "disciplina": "QXD0176",
+                "turma": "01A",
+                "docente_candidato": "RENAN",
+                "matriculados": 30,
+                "capacidade": 40,
+            }
+        ]
+    )
+
+    time_candidates = pd.DataFrame(
+        [
+            {
+                "disciplina": "QXD0176",
+                "turma": "01A",
+                "meeting_index": 0,
+                "horario_candidato":
+                    "QUI 10:00-12:00",
+            },
+            {
+                "disciplina": "QXD0176",
+                "turma": "01A",
+                "meeting_index": 1,
+                "horario_candidato":
+                    "SEX 10:00-12:00",
+            },
+        ]
+    )
+
+    room_candidates = pd.DataFrame(
+        [
+            {
+                "disciplina": "QXD0176",
+                "turma": "01A",
+                "meeting_index": 0,
+                "sala": "SALA A",
+            },
+            {
+                "disciplina": "QXD0176",
+                "turma": "01A",
+                "meeting_index": 0,
+                "sala": "SALA B",
+            },
+            {
+                "disciplina": "QXD0176",
+                "turma": "01A",
+                "meeting_index": 1,
+                "sala": "SALA A",
+            },
+            {
+                "disciplina": "QXD0176",
+                "turma": "01A",
+                "meeting_index": 1,
+                "sala": "SALA B",
+            },
+        ]
+    )
+
+    variable_map = (
+        AllocationDecisionVariableMap(
+            professor_candidates,
+            time_candidates,
+            room_candidates,
+        )
+    )
+
+    professor_variable = (
+        variable_map.get_variable(
+            ProfessorAtom(
+                course_code="QXD0176",
+                section_code="01A",
+                professor="RENAN",
+            )
+        )
+    )
+
+    first_time = variable_map.get_variable(
+        TimeAtom(
+            course_code="QXD0176",
+            section_code="01A",
+            meeting_index=0,
+            meeting=Meeting(
+                day="QUI",
+                start_time="10:00",
+                end_time="12:00",
+            ),
+        )
+    )
+
+    second_time = variable_map.get_variable(
+        TimeAtom(
+            course_code="QXD0176",
+            section_code="01A",
+            meeting_index=1,
+            meeting=Meeting(
+                day="SEX",
+                start_time="10:00",
+                end_time="12:00",
+            ),
+        )
+    )
+
+    first_room = variable_map.get_variable(
+        RoomAtom(
+            course_code="QXD0176",
+            section_code="01A",
+            meeting_index=0,
+            room="SALA A",
+        )
+    )
+
+    second_room = variable_map.get_variable(
+        RoomAtom(
+            course_code="QXD0176",
+            section_code="01A",
+            meeting_index=1,
+            room="SALA B",
+        )
+    )
+
+    decoder = AllocationDecisionDecoder(
+        variable_map,
+        professor_candidates,
+    )
+
+    result = decoder.decode(
+        (
+            professor_variable,
+            first_time,
+            second_time,
+            first_room,
+            second_room,
+        )
+    )
+
+    assert len(result) == 2
+
+    assert list(
+        result["meeting_index"]
+    ) == [0, 1]
+
+    assert list(
+        result["sala"]
+    ) == [
+        "SALA A",
+        "SALA B",
+    ]
+
+    assert list(
+        result["horario"]
+    ) == [
+        "QUI 10:00-12:00",
+        "SEX 10:00-12:00",
+    ]
+
+    assert list(
+        result["docente"]
+    ) == [
+        "RENAN",
+        "RENAN",
+    ]

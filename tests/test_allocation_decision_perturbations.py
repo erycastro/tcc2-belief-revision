@@ -4,6 +4,7 @@ import pytest
 from timetable_revision.domain.allocation_perturbations import (
     InvalidTime,
     ProfessorUnavailable,
+    InvalidRoom,
 )
 from timetable_revision.domain.sigaa import (
     Meeting,
@@ -15,6 +16,7 @@ from timetable_revision.encoding.allocation_variables import (
     AllocationDecisionVariableMap,
     ProfessorAtom,
     TimeAtom,
+    RoomAtom,
 )
 from timetable_revision.io.sigaa_dataframe import (
     build_professor_decision_candidates,
@@ -347,3 +349,168 @@ def test_professor_unavailable_does_not_affect_other_professor():
         -livia,
         -time_variable,
     ] not in clauses
+
+def test_invalid_room_removes_room_from_all_section_meetings():
+    professor_candidates = pd.DataFrame(
+        [
+            {
+                "disciplina": "QXD0176",
+                "turma": "01A",
+                "docente_candidato": "RENAN",
+            }
+        ]
+    )
+
+    time_candidates = pd.DataFrame(
+        [
+            {
+                "disciplina": "QXD0176",
+                "turma": "01A",
+                "meeting_index": 0,
+                "horario_candidato":
+                    "QUI 10:00-12:00",
+            },
+            {
+                "disciplina": "QXD0176",
+                "turma": "01A",
+                "meeting_index": 1,
+                "horario_candidato":
+                    "SEX 10:00-12:00",
+            },
+        ]
+    )
+
+    room_candidates = pd.DataFrame(
+        [
+            {
+                "disciplina": "QXD0176",
+                "turma": "01A",
+                "meeting_index": 0,
+                "sala": "SALA A",
+            },
+            {
+                "disciplina": "QXD0176",
+                "turma": "01A",
+                "meeting_index": 0,
+                "sala": "SALA B",
+            },
+            {
+                "disciplina": "QXD0176",
+                "turma": "01A",
+                "meeting_index": 1,
+                "sala": "SALA A",
+            },
+            {
+                "disciplina": "QXD0176",
+                "turma": "01A",
+                "meeting_index": 1,
+                "sala": "SALA B",
+            },
+        ]
+    )
+
+    variable_map = (
+        AllocationDecisionVariableMap(
+            professor_candidates,
+            time_candidates,
+            room_candidates,
+        )
+    )
+
+    encoder = (
+        AllocationDecisionPerturbationEncoder(
+            variable_map
+        )
+    )
+
+    clauses = encoder.encode(
+        InvalidRoom(
+            course_code="QXD0176",
+            section_code="01A",
+            room="SALA A",
+        )
+    )
+
+    first_room = variable_map.get_variable(
+        RoomAtom(
+            course_code="QXD0176",
+            section_code="01A",
+            meeting_index=0,
+            room="SALA A",
+        )
+    )
+
+    second_room = variable_map.get_variable(
+        RoomAtom(
+            course_code="QXD0176",
+            section_code="01A",
+            meeting_index=1,
+            room="SALA A",
+        )
+    )
+
+    assert [-first_room] in clauses
+    assert [-second_room] in clauses
+    assert len(clauses) == 2
+
+def test_invalid_room_rejects_unknown_room():
+    professor_candidates = pd.DataFrame(
+        [
+            {
+                "disciplina": "QXD0176",
+                "turma": "01A",
+                "docente_candidato": "RENAN",
+            }
+        ]
+    )
+
+    time_candidates = pd.DataFrame(
+        [
+            {
+                "disciplina": "QXD0176",
+                "turma": "01A",
+                "meeting_index": 0,
+                "horario_candidato":
+                    "QUI 10:00-12:00",
+            }
+        ]
+    )
+
+    room_candidates = pd.DataFrame(
+        [
+            {
+                "disciplina": "QXD0176",
+                "turma": "01A",
+                "meeting_index": 0,
+                "sala": "SALA A",
+            }
+        ]
+    )
+
+    variable_map = (
+        AllocationDecisionVariableMap(
+            professor_candidates,
+            time_candidates,
+            room_candidates,
+        )
+    )
+
+    encoder = (
+        AllocationDecisionPerturbationEncoder(
+            variable_map
+        )
+    )
+
+    with pytest.raises(
+        ValueError,
+        match="InvalidRoom",
+    ):
+        encoder.encode(
+            InvalidRoom(
+                course_code="QXD0176",
+                section_code="01A",
+                room="SALA INEXISTENTE",
+            )
+        )
+
+    

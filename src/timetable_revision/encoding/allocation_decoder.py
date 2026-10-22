@@ -4,6 +4,7 @@ from timetable_revision.encoding.allocation_variables import (
     AllocationDecisionVariableMap,
     AllocationVariableMap,
     ProfessorAtom,
+    RoomAtom,
     TimeAtom,
 )
 
@@ -13,6 +14,18 @@ ALLOCATION_COLUMNS = [
     "turma",
     "horario",
     "docente",
+    "matriculados",
+    "capacidade",
+]
+
+
+ALLOCATION_DECISION_COLUMNS = [
+    "disciplina",
+    "turma",
+    "meeting_index",
+    "horario",
+    "docente",
+    "sala",
     "matriculados",
     "capacidade",
 ]
@@ -115,6 +128,7 @@ class AllocationDecoder:
             columns=ALLOCATION_COLUMNS,
         )
 
+
 class AllocationDecisionDecoder:
     def __init__(
         self,
@@ -157,6 +171,21 @@ class AllocationDecisionDecoder:
                 row.capacidade,
             )
 
+        # Mantém compatibilidade com o modelo
+        # anterior, que não possuía salas.
+        self._room_aware = any(
+            isinstance(
+                self.variable_map.get_atom(
+                    variable
+                ),
+                RoomAtom,
+            )
+            for variable in range(
+                1,
+                len(self.variable_map) + 1,
+            )
+        )
+
     def decode(
         self,
         model: tuple[int, ...],
@@ -169,6 +198,11 @@ class AllocationDecisionDecoder:
         selected_times: dict[
             tuple[str, str, int],
             TimeAtom,
+        ] = {}
+
+        selected_rooms: dict[
+            tuple[str, str, int],
+            RoomAtom,
         ] = {}
 
         for literal in model:
@@ -228,6 +262,28 @@ class AllocationDecisionDecoder:
                     )
 
                 selected_times[key] = atom
+
+            elif isinstance(
+                atom,
+                RoomAtom,
+            ):
+                key = (
+                    atom.course_code,
+                    atom.section_code,
+                    atom.meeting_index,
+                )
+
+                if key in selected_rooms:
+                    raise ValueError(
+                        "Mais de uma sala foi "
+                        "selecionada para a mesma "
+                        "ocorrência: "
+                        f"{atom.course_code}/"
+                        f"{atom.section_code}/"
+                        f"{atom.meeting_index}."
+                    )
+
+                selected_rooms[key] = atom
 
         rows = []
 
@@ -293,30 +349,87 @@ class AllocationDecisionDecoder:
             ]
 
             for atom in section_times:
+                meeting_key = (
+                    course_code,
+                    section_code,
+                    atom.meeting_index,
+                )
+
                 horario = (
                     f"{atom.meeting.day} "
                     f"{atom.meeting.start_time}-"
                     f"{atom.meeting.end_time}"
                 )
 
-                rows.append(
-                    {
-                        "disciplina": (
-                            course_code
-                        ),
-                        "turma": (
-                            section_code
-                        ),
-                        "horario": horario,
-                        "docente": professor,
-                        "matriculados": (
-                            matriculados
-                        ),
-                        "capacidade": (
-                            capacidade
-                        ),
-                    }
-                )
+                if self._room_aware:
+                    if (
+                        meeting_key
+                        not in selected_rooms
+                    ):
+                        raise ValueError(
+                            "Nenhuma sala selecionada "
+                            "para a ocorrência "
+                            f"{course_code}/"
+                            f"{section_code}/"
+                            f"{atom.meeting_index}."
+                        )
+
+                    room = (
+                        selected_rooms[
+                            meeting_key
+                        ].room
+                    )
+
+                    rows.append(
+                        {
+                            "disciplina": (
+                                course_code
+                            ),
+                            "turma": (
+                                section_code
+                            ),
+                            "meeting_index": (
+                                atom.meeting_index
+                            ),
+                            "horario": horario,
+                            "docente": professor,
+                            "sala": room,
+                            "matriculados": (
+                                matriculados
+                            ),
+                            "capacidade": (
+                                capacidade
+                            ),
+                        }
+                    )
+
+                else:
+                    rows.append(
+                        {
+                            "disciplina": (
+                                course_code
+                            ),
+                            "turma": (
+                                section_code
+                            ),
+                            "horario": horario,
+                            "docente": professor,
+                            "matriculados": (
+                                matriculados
+                            ),
+                            "capacidade": (
+                                capacidade
+                            ),
+                        }
+                    )
+
+        if self._room_aware:
+            return pd.DataFrame(
+                rows,
+                columns=(
+                    ALLOCATION_DECISION_COLUMNS
+                ),
+            )
 
         return pd.DataFrame(
             rows,

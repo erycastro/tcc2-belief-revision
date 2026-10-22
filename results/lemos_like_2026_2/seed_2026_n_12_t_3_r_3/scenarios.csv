@@ -1,0 +1,7 @@
+﻿scenario_id;seed;tipo;disciplina;turma;meeting_index;dia;inicio;fim;sala
+invalid-time-001;2026;invalid_time;QXD0006;02A;1;SEX;15:30;17:30;
+invalid-time-002;2026;invalid_time;QXD0007;03A;0;SEG;10:00;12:00;
+invalid-time-003;2026;invalid_time;QXD0007;07A;0;SEG;10:00;12:00;
+invalid-room-001;2026;invalid_room;QXD0006;02A;;;;;BLOCO 2 - SALA 3
+invalid-room-002;2026;invalid_room;QXD0007;05A;;;;;BLOCO 1 - LABORATORIO 4
+invalid-room-003;2026;invalid_room;QXD0008;03A;;;;;BLOCO 4 - SALA 1

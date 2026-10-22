@@ -1,0 +1,2 @@
+﻿seed;max_sections;scenario_count_per_type;invalid_time_probability;invalid_room_probability;algorithms
+2026;24;1;0.21;0.25;kernel-reiter|partial-meet-reiter

@@ -1,0 +1,13 @@
+﻿scenario_id;seed;algorithm;perturbation_type;status;runtime_seconds;total_changes;normalized_hamming_distance;professor_changes;time_changes;room_changes;total_decisions;changed_sections;error_message
+invalid-time-001;2026;kernel-reiter;invalid_time;solved;19.59574490005616;1;0.016666666666666666;0;1;0;60;1;
+invalid-time-001;2026;partial-meet-reiter;invalid_time;solved;7.029843700001948;1;0.016666666666666666;0;1;0;60;1;
+invalid-time-002;2026;kernel-reiter;invalid_time;solved;27.81573799997568;1;0.016666666666666666;0;1;0;60;1;
+invalid-time-002;2026;partial-meet-reiter;invalid_time;solved;14.501834399998188;1;0.016666666666666666;0;1;0;60;1;
+invalid-time-003;2026;kernel-reiter;invalid_time;solved;32.573674499988556;1;0.016666666666666666;0;1;0;60;1;
+invalid-time-003;2026;partial-meet-reiter;invalid_time;solved;20.94336540007498;1;0.016666666666666666;0;1;0;60;1;
+invalid-room-001;2026;kernel-reiter;invalid_room;solved;22.05540089996066;2;0.03333333333333333;0;0;2;60;1;
+invalid-room-001;2026;partial-meet-reiter;invalid_room;solved;7.652293699909933;2;0.03333333333333333;0;0;2;60;1;
+invalid-room-002;2026;kernel-reiter;invalid_room;solved;47.30986119993031;2;0.03333333333333333;0;0;2;60;1;
+invalid-room-002;2026;partial-meet-reiter;invalid_room;solved;20.798771400004625;2;0.03333333333333333;0;0;2;60;1;
+invalid-room-003;2026;kernel-reiter;invalid_room;solved;71.15230169997085;2;0.03333333333333333;0;0;2;60;1;
+invalid-room-003;2026;partial-meet-reiter;invalid_room;solved;33.14913769997656;2;0.03333333333333333;0;0;2;60;1;

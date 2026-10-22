@@ -1,0 +1,3 @@
+﻿algorithm;runs;solved;errors;mean_runtime_seconds;median_runtime_seconds;mean_total_changes;max_total_changes;chain_scenarios_hd_ge_2;multi_section_scenarios
+kernel-reiter;6;6;0;36.7504535333137;30.194706249982122;1.5;2;3;0
+partial-meet-reiter;6;6;0;17.345874383327708;17.650302900001407;1.5;2;3;0

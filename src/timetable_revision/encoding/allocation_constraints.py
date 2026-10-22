@@ -8,6 +8,7 @@ from timetable_revision.encoding.allocation_variables import (
     AllocationDecisionVariableMap,
     AllocationVariableMap,
     ProfessorAtom,
+    RoomAtom,
     TimeAtom,
 )
 
@@ -202,12 +203,14 @@ class AllocationHardConstraintEncoder:
 
         return clauses
 
+
 class AllocationDecisionHardConstraintEncoder:
     def __init__(
         self,
         professor_candidates: pd.DataFrame,
         time_candidates: pd.DataFrame,
         variable_map: AllocationDecisionVariableMap,
+        room_candidates: pd.DataFrame | None = None,
     ):
         self.professor_candidates = (
             professor_candidates[
@@ -234,6 +237,22 @@ class AllocationDecisionHardConstraintEncoder:
             .copy()
         )
 
+        if room_candidates is None:
+            self.room_candidates = None
+        else:
+            self.room_candidates = (
+                room_candidates[
+                    [
+                        "disciplina",
+                        "turma",
+                        "meeting_index",
+                        "sala",
+                    ]
+                ]
+                .drop_duplicates()
+                .copy()
+            )
+
         self.variable_map = variable_map
 
     def encode(self) -> list[list[int]]:
@@ -254,6 +273,115 @@ class AllocationDecisionHardConstraintEncoder:
         clauses.extend(
             self._encode_distinct_times_within_section()
         )
+
+        if self.room_candidates is not None:
+            clauses.extend(
+                self._encode_exactly_one_room_per_meeting()
+            )
+            clauses.extend(
+                self._encode_room_conflicts()
+            )
+
+        return clauses
+    def _encode_room_conflicts(
+        self,
+    ) -> list[list[int]]:
+        if self.room_candidates is None:
+            return []
+
+        clauses = []
+
+        room_times = (
+            self.room_candidates.merge(
+                self.time_candidates,
+                on=[
+                    "disciplina",
+                    "turma",
+                    "meeting_index",
+                ],
+                how="inner",
+            )
+            [
+                [
+                    "disciplina",
+                    "turma",
+                    "meeting_index",
+                    "sala",
+                    "horario_candidato",
+                ]
+            ]
+            .drop_duplicates()
+        )
+
+        grouped = room_times.groupby(
+            [
+                "sala",
+                "horario_candidato",
+            ],
+            sort=False,
+        )
+
+        for _, group in grouped:
+            rows = list(
+                group.itertuples(
+                    index=False
+                )
+            )
+
+            for first, second in combinations(
+                rows,
+                2,
+            ):
+                first_occurrence = (
+                    first.disciplina,
+                    first.turma,
+                    int(first.meeting_index),
+                )
+
+                second_occurrence = (
+                    second.disciplina,
+                    second.turma,
+                    int(second.meeting_index),
+                )
+
+                if (
+                    first_occurrence
+                    == second_occurrence
+                ):
+                    continue
+
+                first_room = (
+                    self._room_variable_for_row(
+                        first
+                    )
+                )
+
+                second_room = (
+                    self._room_variable_for_row(
+                        second
+                    )
+                )
+
+                first_time = (
+                    self._time_variable_for_row(
+                        first
+                    )
+                )
+
+                second_time = (
+                    self._time_variable_for_row(
+                        second
+                    )
+                )
+
+                clauses.append(
+                    [
+                        -first_room,
+                        -first_time,
+                        -second_room,
+                        -second_time,
+                    ]
+                )
 
         return clauses
 
@@ -284,6 +412,23 @@ class AllocationDecisionHardConstraintEncoder:
             meeting=_parse_meeting(
                 row.horario_candidato
             ),
+        )
+
+        return self.variable_map.get_variable(
+            atom
+        )
+
+    def _room_variable_for_row(
+        self,
+        row,
+    ) -> int:
+        atom = RoomAtom(
+            course_code=row.disciplina,
+            section_code=row.turma,
+            meeting_index=int(
+                row.meeting_index
+            ),
+            room=row.sala,
         )
 
         return self.variable_map.get_variable(
@@ -367,11 +512,57 @@ class AllocationDecisionHardConstraintEncoder:
 
         return clauses
 
+    def _encode_exactly_one_room_per_meeting(
+        self,
+    ) -> list[list[int]]:
+        if self.room_candidates is None:
+            return []
+
+        clauses = []
+
+        grouped = self.room_candidates.groupby(
+            [
+                "disciplina",
+                "turma",
+                "meeting_index",
+            ],
+            sort=False,
+        )
+
+        for _, group in grouped:
+            variables = [
+                self._room_variable_for_row(
+                    row
+                )
+                for row
+                in group.itertuples(
+                    index=False
+                )
+            ]
+
+            if not variables:
+                raise ValueError(
+                    "Encontro sem salas candidatas."
+                )
+
+            # Pelo menos uma sala.
+            clauses.append(variables)
+
+            # No máximo uma sala.
+            for first, second in combinations(
+                variables,
+                2,
+            ):
+                clauses.append(
+                    [-first, -second]
+                )
+
+        return clauses
+
     def _encode_distinct_times_within_section(
         self,
     ) -> list[list[int]]:
         clauses = []
-        
 
         grouped = self.time_candidates.groupby(
             [

@@ -1,0 +1,3 @@
+﻿algorithm;runs;solved;errors;mean_runtime_seconds;median_runtime_seconds;mean_perturbation_count;mean_direct_invalidated_decisions;mean_total_changes;mean_amplification_decisions;max_amplification_decisions;decision_amplification_scenarios;cross_section_chain_scenarios;max_additional_changed_sections
+kernel-reiter;6;6;0;72.76852716666569;69.89679475000594;4.0;5.833333333333333;5.833333333333333;0.0;0;0;0;0
+partial-meet-reiter;6;6;0;25.300507233342312;25.35782570001902;4.0;5.833333333333333;5.833333333333333;0.0;0;0;0;0

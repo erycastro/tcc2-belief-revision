@@ -272,3 +272,64 @@ def test_different_number_of_meetings_is_rejected():
             original,
             revised,
         )
+
+def test_hamming_distance_counts_room_changes():
+    original = pd.DataFrame(
+        [
+            {
+                "disciplina": "QXD0176",
+                "turma": "01A",
+                "meeting_index": 0,
+                "horario": "QUI 10:00-12:00",
+                "docente": "RENAN",
+                "sala": "SALA A",
+            },
+            {
+                "disciplina": "QXD0176",
+                "turma": "01A",
+                "meeting_index": 1,
+                "horario": "SEX 10:00-12:00",
+                "docente": "RENAN",
+                "sala": "SALA B",
+            },
+        ]
+    )
+
+    revised = pd.DataFrame(
+        [
+            {
+                "disciplina": "QXD0176",
+                "turma": "01A",
+                "meeting_index": 0,
+                "horario": "QUI 10:00-12:00",
+                "docente": "RENAN",
+                "sala": "SALA C",
+            },
+            {
+                "disciplina": "QXD0176",
+                "turma": "01A",
+                "meeting_index": 1,
+                "horario": "SEX 10:00-12:00",
+                "docente": "RENAN",
+                "sala": "SALA B",
+            },
+        ]
+    )
+
+    result = semantic_hamming_distance(
+        original,
+        revised,
+    )
+
+    assert result.professor_changes == 0
+    assert result.time_changes == 0
+    assert result.room_changes == 1
+
+    assert result.total == 1
+
+    # 1 professor
+    # + 2 horários
+    # + 2 salas
+    assert result.total_decisions == 5
+
+    assert result.normalized == 0.2

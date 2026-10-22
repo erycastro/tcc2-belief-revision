@@ -4,6 +4,7 @@ from timetable_revision.io.sigaa_dataframe import (
     add_meeting_indices,
     build_professor_decision_candidates,
     build_time_decision_candidates,
+    build_room_decision_candidates,
 )
 
 
@@ -159,3 +160,121 @@ def test_friday_evening_is_candidate_for_every_meeting():
                 ]
             )
         )
+
+def test_build_room_decision_candidates():
+    allocations = pd.DataFrame(
+        [
+            {
+                "disciplina": "QXD0176",
+                "turma": "01A",
+                "horario": "QUI 10:00-12:00",
+            },
+            {
+                "disciplina": "QXD0176",
+                "turma": "01A",
+                "horario": "SEX 10:00-12:00",
+            },
+        ]
+    )
+
+    rooms = pd.DataFrame(
+        [
+            {
+                "sala": "BLOCO 1 - SALA 2",
+                "capacidade": 55,
+            },
+            {
+                "sala": "BLOCO 3 - SALA 1",
+                "capacidade": 52,
+            },
+        ]
+    )
+
+    candidates = (
+        build_room_decision_candidates(
+            allocations,
+            rooms,
+        )
+    )
+
+    assert len(candidates) == 4
+
+    assert set(
+        candidates["meeting_index"]
+    ) == {0, 1}
+
+    assert set(
+        candidates["sala"]
+    ) == {
+        "BLOCO 1 - SALA 2",
+        "BLOCO 3 - SALA 1",
+    }
+
+
+def test_room_candidates_preserve_capacity():
+    allocations = pd.DataFrame(
+        [
+            {
+                "disciplina": "QXD0176",
+                "turma": "01A",
+                "horario": "QUI 10:00-12:00",
+            }
+        ]
+    )
+
+    rooms = pd.DataFrame(
+        [
+            {
+                "sala": "BLOCO 1 - SALA 2",
+                "capacidade": 55,
+            }
+        ]
+    )
+
+    candidates = (
+        build_room_decision_candidates(
+            allocations,
+            rooms,
+        )
+    )
+
+    assert (
+        candidates.iloc[0][
+            "sala_capacidade"
+        ]
+        == 55
+    )
+
+
+def test_room_candidates_do_not_duplicate_rooms():
+    allocations = pd.DataFrame(
+        [
+            {
+                "disciplina": "QXD0176",
+                "turma": "01A",
+                "horario": "QUI 10:00-12:00",
+            }
+        ]
+    )
+
+    rooms = pd.DataFrame(
+        [
+            {
+                "sala": "BLOCO 1 - SALA 2",
+                "capacidade": 55,
+            },
+            {
+                "sala": "BLOCO 1 - SALA 2",
+                "capacidade": 55,
+            },
+        ]
+    )
+
+    candidates = (
+        build_room_decision_candidates(
+            allocations,
+            rooms,
+        )
+    )
+
+    assert len(candidates) == 1

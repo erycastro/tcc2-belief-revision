@@ -1,0 +1,7 @@
+﻿scenario_id;seed;disruption_type;perturbation_count;perturbed_sections
+invalid-time-001;2027;invalid_time;5;4
+invalid-time-002;2028;invalid_time;5;5
+invalid-time-003;2029;invalid_time;3;2
+invalid-room-001;102027;invalid_room;3;3
+invalid-room-002;102028;invalid_room;5;5
+invalid-room-003;102029;invalid_room;3;3

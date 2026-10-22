@@ -5,6 +5,7 @@ from timetable_revision.domain.allocation_beliefs import (
     AllocationDecisionBeliefBase,
     ProfessorAllocationBelief,
     TimeAllocationBelief,
+    RoomAllocationBelief,
 )
 
 from timetable_revision.encoding.allocation_variables import (
@@ -13,6 +14,7 @@ from timetable_revision.encoding.allocation_variables import (
     AllocationVariableMap,
     ProfessorAtom,
     TimeAtom,
+    RoomAtom,
 )
 
 
@@ -169,6 +171,19 @@ class AllocationDecisionBeliefEncoder:
                         belief.meeting_index
                     ),
                     meeting=belief.meeting,
+                )
+
+            elif isinstance(
+                belief,
+                RoomAllocationBelief,
+            ):
+                atom = RoomAtom(
+                    course_code=belief.course_code,
+                    section_code=belief.section_code,
+                    meeting_index=(
+                        belief.meeting_index
+                    ),
+                    room=belief.room,
                 )
 
             else:
