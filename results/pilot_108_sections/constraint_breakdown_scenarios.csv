@@ -1,0 +1,3 @@
+﻿scenario_id;perturbation_type;cnf_clauses;base_clauses;perturbation_clauses
+invalid-time-001;invalid_time;816503;816411;92
+invalid-room-001;invalid_room;816479;816411;68

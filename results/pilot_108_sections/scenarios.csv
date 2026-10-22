@@ -1,0 +1,81 @@
+﻿scenario_id;seed;disruption_type;perturbation_index;disciplina;turma;dia;inicio;fim;sala
+invalid-time-001;2027;invalid_time;1;QXD0006;01A;QUI;10:00;12:00;
+invalid-time-001;2027;invalid_time;2;QXD0006;02A;QUI;15:30;17:30;
+invalid-time-001;2027;invalid_time;3;QXD0007;01A;SEG;10:00;12:00;
+invalid-time-001;2027;invalid_time;4;QXD0007;01A;QUA;08:00;10:00;
+invalid-time-001;2027;invalid_time;5;QXD0007;03A;QUA;08:00;10:00;
+invalid-time-001;2027;invalid_time;6;QXD0008;04A;QUA;10:00;12:00;
+invalid-time-001;2027;invalid_time;7;QXD0010;05A;SEG;13:30;15:30;
+invalid-time-001;2027;invalid_time;8;QXD0012;02A;SEX;15:30;17:30;
+invalid-time-001;2027;invalid_time;9;QXD0016;01A;SEG;08:00;10:00;
+invalid-time-001;2027;invalid_time;10;QXD0017;01A;QUA;13:30;15:30;
+invalid-time-001;2027;invalid_time;11;QXD0017;04A;SEG;13:30;15:30;
+invalid-time-001;2027;invalid_time;12;QXD0017;04A;TER;13:30;15:30;
+invalid-time-001;2027;invalid_time;13;QXD0021;02A;TER;18:00;20:00;
+invalid-time-001;2027;invalid_time;14;QXD0021;03A;QUI;15:30;17:30;
+invalid-time-001;2027;invalid_time;15;QXD0040;02A;QUA;10:00;12:00;
+invalid-time-001;2027;invalid_time;16;QXD0041;03A;SEG;15:30;17:30;
+invalid-time-001;2027;invalid_time;17;QXD0046;01A;SEX;10:00;12:00;
+invalid-time-001;2027;invalid_time;18;QXD0120;01A;QUA;10:00;12:00;
+invalid-time-001;2027;invalid_time;19;QXD0127;01A;TER;13:30;15:30;
+invalid-time-001;2027;invalid_time;20;QXD0129;01A;TER;15:30;17:30;
+invalid-time-001;2027;invalid_time;21;QXD0129;02A;TER;13:30;15:30;
+invalid-time-001;2027;invalid_time;22;QXD0135;02;SEG;15:30;17:30;
+invalid-time-001;2027;invalid_time;23;QXD0141;01A;QUI;15:30;17:30;
+invalid-time-001;2027;invalid_time;24;QXD0141;01A;SEX;15:30;17:30;
+invalid-time-001;2027;invalid_time;25;QXD0150;01A;QUI;08:00;10:00;
+invalid-time-001;2027;invalid_time;26;QXD0150;01A;SEX;08:00;10:00;
+invalid-time-001;2027;invalid_time;27;QXD0180;01A;TER;08:00;10:00;
+invalid-time-001;2027;invalid_time;28;QXD0199;01A;SEX;10:00;12:00;
+invalid-time-001;2027;invalid_time;29;QXD0211;01A;QUA;08:00;10:00;
+invalid-time-001;2027;invalid_time;30;QXD0211;02A;TER;15:30;17:30;
+invalid-time-001;2027;invalid_time;31;QXD0229;01A;TER;10:00;12:00;
+invalid-time-001;2027;invalid_time;32;QXD0229;01A;QUA;10:00;12:00;
+invalid-time-001;2027;invalid_time;33;QXD0232;01A;QUI;08:00;10:00;
+invalid-time-001;2027;invalid_time;34;QXD0245;02A;QUA;10:00;12:00;
+invalid-time-001;2027;invalid_time;35;QXD0248;02A;SEG;08:00;10:00;
+invalid-time-001;2027;invalid_time;36;QXD0251;01A;SEX;10:00;12:00;
+invalid-time-001;2027;invalid_time;37;QXD0253;02A;TER;10:00;12:00;
+invalid-time-001;2027;invalid_time;38;QXD0254;02A;QUI;10:00;12:00;
+invalid-time-001;2027;invalid_time;39;QXD0254;02A;SEX;10:00;12:00;
+invalid-time-001;2027;invalid_time;40;QXD0259;01A;SEG;15:30;17:30;
+invalid-time-001;2027;invalid_time;41;QXD0259;01A;TER;15:30;17:30;
+invalid-time-001;2027;invalid_time;42;QXD0264;01A;SEX;08:00;10:00;
+invalid-time-001;2027;invalid_time;43;QXD0288;01A;SEX;15:30;17:30;
+invalid-time-001;2027;invalid_time;44;QXD0501;01A;SEX;13:30;15:30;
+invalid-time-001;2027;invalid_time;45;QXD0501;02A;SEX;15:30;17:30;
+invalid-time-001;2027;invalid_time;46;QXD0510;01A;SEX;10:00;12:00;
+invalid-room-001;102027;invalid_room;1;QXD0006;01A;;;;BLOCO 1 - SALA 2
+invalid-room-001;102027;invalid_room;2;QXD0006;02A;;;;BLOCO 2 - SALA 3
+invalid-room-001;102027;invalid_room;3;QXD0007;02A;;;;BLOCO 1 - LABORATORIO 3
+invalid-room-001;102027;invalid_room;4;QXD0010;05A;;;;BLOCO 4 - LABORATORIO DE INFORMATICA
+invalid-room-001;102027;invalid_room;5;QXD0011;02A;;;;BLOCO 1 - LABORATORIO 2
+invalid-room-001;102027;invalid_room;6;QXD0012;03A;;;;BLOCO 4 - SALA 2
+invalid-room-001;102027;invalid_room;7;QXD0013;01A;;;;BLOCO 4 - SALA 2
+invalid-room-001;102027;invalid_room;8;QXD0016;01A;;;;BLOCO 3 - SALA 2
+invalid-room-001;102027;invalid_room;9;QXD0017;04A;;;;BLOCO 3 - SALA 1
+invalid-room-001;102027;invalid_room;10;QXD0021;03A;;;;BLOCO 1 - SALA 2
+invalid-room-001;102027;invalid_room;11;QXD0025;01A;;;;BLOCO 3 - SALA 3
+invalid-room-001;102027;invalid_room;12;QXD0043;01A;;;;BLOCO 2 - SALA 4
+invalid-room-001;102027;invalid_room;13;QXD0046;01A;;;;BLOCO 2 - SALA 1
+invalid-room-001;102027;invalid_room;14;QXD0066;01;;;;BLOCO 1 - LABORATORIO 2
+invalid-room-001;102027;invalid_room;15;QXD0069;02;;;;BLOCO 4 - SALA 2
+invalid-room-001;102027;invalid_room;16;QXD0099;01A;;;;BLOCO 1 - LABORATORIO 2
+invalid-room-001;102027;invalid_room;17;QXD0115;01A;;;;BLOCO 3 - LABORATORIO 7
+invalid-room-001;102027;invalid_room;18;QXD0129;01A;;;;BLOCO 2 - LABORATORIO DE REDES
+invalid-room-001;102027;invalid_room;19;QXD0129;02A;;;;BLOCO 2 - LABORATORIO DE REDES
+invalid-room-001;102027;invalid_room;20;QXD0140;01;;;;BLOCO 3 - SALA 4
+invalid-room-001;102027;invalid_room;21;QXD0144;01;;;;BLOCO 4 - SALA 2
+invalid-room-001;102027;invalid_room;22;QXD0197;01A;;;;BLOCO 3 - LABORATORIO 7
+invalid-room-001;102027;invalid_room;23;QXD0211;02A;;;;BLOCO 1 - SALA 2
+invalid-room-001;102027;invalid_room;24;QXD0228;01A;;;;BLOCO 4 - SALA 3
+invalid-room-001;102027;invalid_room;25;QXD0245;01A;;;;BLOCO 3 - SALA 1
+invalid-room-001;102027;invalid_room;26;QXD0251;01A;;;;BLOCO 4 - SALA 3
+invalid-room-001;102027;invalid_room;27;QXD0251;02A;;;;BLOCO 2 - SALA 4
+invalid-room-001;102027;invalid_room;28;QXD0252;01A;;;;BLOCO 4 - SALA 2
+invalid-room-001;102027;invalid_room;29;QXD0254;03A;;;;BLOCO 3 - SALA 2
+invalid-room-001;102027;invalid_room;30;QXD0256;01A;;;;BLOCO 3 - SALA 1
+invalid-room-001;102027;invalid_room;31;QXD0271;01A;;;;BLOCO 3 - SALA 4
+invalid-room-001;102027;invalid_room;32;QXD0277;01A;;;;BLOCO 1 - LABORATORIO 2
+invalid-room-001;102027;invalid_room;33;QXD0288;01A;;;;BLOCO 3 - SALA 4
+invalid-room-001;102027;invalid_room;34;QXD0505;01A;;;;BLOCO 3 - SALA 2
