@@ -1,3 +1,6 @@
+
+"""Executa cenarios de timetabling com Kernel, Partial Meet ou MaxSAT."""
+
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from time import perf_counter
@@ -5,6 +8,7 @@ from time import perf_counter
 import pandas as pd
 
 from timetable_revision.application.allocation_revision_pipeline import (
+    run_allocation_decision_maxsat_revision,
     run_allocation_decision_reiter_kernel_revision,
     run_allocation_decision_reiter_partial_meet_revision,
 )
@@ -21,14 +25,35 @@ from timetable_revision.io.timetable_writer import (
     write_allocation_solution_by_professor_csv,
     write_allocation_solution_csv,
 )
-from timetable_revision.sat.pysat_oracle import (
-    PySATOracle,
-)
+from timetable_revision.sat.pysat_oracle import PySATOracle
 
 
 ExperimentScenario = (
-    AllocationDecisionScenario
-    | AllocationDisruptionScenario
+    AllocationDecisionScenario | AllocationDisruptionScenario
+)
+
+# Esses contadores registram apenas chamadas via PySATOracle.
+# O RC2 possui seu proprio mecanismo de resolucao.
+_SAT_METRIC_FIELDS = (
+    "sat_solver_builds",
+    "sat_solver_reuses",
+    "sat_solve_calls",
+    "sat_sat_results",
+    "sat_unsat_results",
+    "sat_core_extractions",
+    "sat_core_literals_total",
+    "sat_max_core_size",
+    "sat_assumptions_total",
+    "sat_max_assumptions",
+    "cnf_clauses",
+    "cnf_variables",
+    "cnf_clauses_loaded_total",
+    "cnf_normalization_seconds",
+    "sat_solver_bootstrap_seconds",
+    "sat_solve_seconds",
+    "sat_mean_solve_seconds",
+    "sat_oracle_seconds",
+    "non_oracle_seconds",
 )
 
 
@@ -41,27 +66,27 @@ class AllocationExperimentResult:
     status: str
     runtime_seconds: float
 
-    sat_solver_builds: int
-    sat_solver_reuses: int
-    sat_solve_calls: int
-    sat_sat_results: int
-    sat_unsat_results: int
-    sat_core_extractions: int
-    sat_core_literals_total: int
-    sat_max_core_size: int
-    sat_assumptions_total: int
-    sat_max_assumptions: int
+    sat_solver_builds: int | None
+    sat_solver_reuses: int | None
+    sat_solve_calls: int | None
+    sat_sat_results: int | None
+    sat_unsat_results: int | None
+    sat_core_extractions: int | None
+    sat_core_literals_total: int | None
+    sat_max_core_size: int | None
+    sat_assumptions_total: int | None
+    sat_max_assumptions: int | None
 
-    cnf_clauses: int
-    cnf_variables: int
-    cnf_clauses_loaded_total: int
+    cnf_clauses: int | None
+    cnf_variables: int | None
+    cnf_clauses_loaded_total: int | None
 
-    cnf_normalization_seconds: float
-    sat_solver_bootstrap_seconds: float
-    sat_solve_seconds: float
-    sat_mean_solve_seconds: float
-    sat_oracle_seconds: float
-    non_oracle_seconds: float
+    cnf_normalization_seconds: float | None
+    sat_solver_bootstrap_seconds: float | None
+    sat_solve_seconds: float | None
+    sat_mean_solve_seconds: float | None
+    sat_oracle_seconds: float | None
+    non_oracle_seconds: float | None
 
     total_changes: int | None
     normalized_hamming_distance: float | None
@@ -74,24 +99,21 @@ class AllocationExperimentResult:
     perturbation_count: int = 1
     hamming_per_perturbation: float | None = None
     error_message: str | None = None
+    maxsat_optimal_cost: int | None = None
 
 
-def _get_revision_function(
-    algorithm: str,
-):
+def _get_revision_function(algorithm: str):
     if algorithm == "kernel-reiter":
-        return (
-            run_allocation_decision_reiter_kernel_revision
-        )
+        return run_allocation_decision_reiter_kernel_revision
 
     if algorithm == "partial-meet-reiter":
-        return (
-            run_allocation_decision_reiter_partial_meet_revision
-        )
+        return run_allocation_decision_reiter_partial_meet_revision
+
+    if algorithm == "maxsat-rc2":
+        return run_allocation_decision_maxsat_revision
 
     raise ValueError(
-        "Algoritmo não suportado: "
-        f"{algorithm}"
+        f"Algoritmo nao suportado: {algorithm}"
     )
 
 
@@ -104,9 +126,7 @@ def _get_scenario_perturbations(
     ):
         return scenario.perturbations
 
-    return (
-        scenario.perturbation,
-    )
+    return (scenario.perturbation,)
 
 
 def _get_perturbation_type(
@@ -116,37 +136,22 @@ def _get_perturbation_type(
         scenario,
         AllocationDisruptionScenario,
     ):
-        return (
-            scenario.disruption_type
-        )
+        return scenario.disruption_type
 
-    perturbation = (
-        scenario.perturbation
-    )
+    perturbation = scenario.perturbation
 
-    if isinstance(
-        perturbation,
-        InvalidTime,
-    ):
+    if isinstance(perturbation, InvalidTime):
         return "invalid_time"
 
-    if isinstance(
-        perturbation,
-        InvalidRoom,
-    ):
+    if isinstance(perturbation, InvalidRoom):
         return "invalid_room"
 
-    return type(
-        perturbation
-    ).__name__
+    return type(perturbation).__name__
 
 
-def _safe_directory_name(
-    value: str,
-) -> str:
+def _safe_directory_name(value: str) -> str:
     return (
-        value
-        .strip()
+        value.strip()
         .replace(" ", "-")
         .replace("/", "-")
         .replace("\\", "-")
@@ -159,168 +164,120 @@ def _write_experiment_outputs(
     scenario_id: str,
     algorithm: str,
 ) -> None:
-    scenario_directory = (
+    directory = (
         output_dir
-        / _safe_directory_name(
-            scenario_id
-        )
-        / _safe_directory_name(
-            algorithm
-        )
+        / _safe_directory_name(scenario_id)
+        / _safe_directory_name(algorithm)
     )
 
-    scenario_directory.mkdir(
+    directory.mkdir(
         parents=True,
         exist_ok=True,
     )
 
     write_allocation_solution_csv(
         result.revised_allocations,
-        scenario_directory
-        / "solution_revised.csv",
+        directory / "solution_revised.csv",
     )
 
     write_allocation_solution_by_professor_csv(
         result.revised_allocations,
-        scenario_directory
-        / "solution_by_professor.csv",
+        directory / "solution_by_professor.csv",
     )
 
     write_allocation_changes_csv(
         result.changes,
-        scenario_directory
-        / "changes.csv",
+        directory / "changes.csv",
     )
+
+
+def _unavailable_sat_metrics() -> dict[str, None]:
+    """Nao reporta como zero metricas nao instrumentadas pelo RC2."""
+    return dict.fromkeys(_SAT_METRIC_FIELDS)
 
 
 def _collect_sat_metrics(
     runtime_seconds: float,
 ) -> dict:
-    metrics = (
-        PySATOracle
-        .global_metrics_snapshot()
-    )
+    """Coleta metricas registradas pelo PySATOracle."""
+    metrics = PySATOracle.global_metrics_snapshot()
 
     oracle_seconds = float(
-        metrics[
-            "oracle_seconds"
-        ]
+        metrics["oracle_seconds"]
     )
 
     non_oracle_seconds = max(
         0.0,
-        runtime_seconds
-        - oracle_seconds,
+        runtime_seconds - oracle_seconds,
     )
 
     return {
-        "sat_solver_builds":
-            int(
-                metrics[
-                    "solver_builds"
-                ]
-            ),
-        "sat_solver_reuses":
-            int(
-                metrics[
-                    "solver_reuses"
-                ]
-            ),
-        "sat_solve_calls":
-            int(
-                metrics[
-                    "solve_calls"
-                ]
-            ),
-        "sat_sat_results":
-            int(
-                metrics[
-                    "sat_results"
-                ]
-            ),
-        "sat_unsat_results":
-            int(
-                metrics[
-                    "unsat_results"
-                ]
-            ),
-        "sat_core_extractions":
-            int(
-                metrics[
-                    "core_extractions"
-                ]
-            ),
-        "sat_core_literals_total":
-            int(
-                metrics[
-                    "core_literals_total"
-                ]
-            ),
-        "sat_max_core_size":
-            int(
-                metrics[
-                    "max_core_size"
-                ]
-            ),
-        "sat_assumptions_total":
-            int(
-                metrics[
-                    "assumptions_total"
-                ]
-            ),
-        "sat_max_assumptions":
-            int(
-                metrics[
-                    "max_assumptions"
-                ]
-            ),
-        "cnf_clauses":
-            int(
-                metrics[
-                    "cnf_clauses"
-                ]
-            ),
-        "cnf_variables":
-            int(
-                metrics[
-                    "cnf_variables"
-                ]
-            ),
-        "cnf_clauses_loaded_total":
-            int(
-                metrics[
-                    "clauses_loaded_total"
-                ]
-            ),
-        "cnf_normalization_seconds":
-            float(
-                metrics[
-                    "cnf_normalization_seconds"
-                ]
-            ),
-        "sat_solver_bootstrap_seconds":
-            float(
-                metrics[
-                    "solver_bootstrap_seconds"
-                ]
-            ),
-        "sat_solve_seconds":
-            float(
-                metrics[
-                    "solve_seconds"
-                ]
-            ),
-        "sat_mean_solve_seconds":
-            float(
-                metrics[
-                    "mean_solve_seconds"
-                ]
-            ),
-        "sat_oracle_seconds":
-            oracle_seconds,
-        "non_oracle_seconds":
-            non_oracle_seconds,
+        "sat_solver_builds": int(
+            metrics["solver_builds"]
+        ),
+        "sat_solver_reuses": int(
+            metrics["solver_reuses"]
+        ),
+        "sat_solve_calls": int(
+            metrics["solve_calls"]
+        ),
+        "sat_sat_results": int(
+            metrics["sat_results"]
+        ),
+        "sat_unsat_results": int(
+            metrics["unsat_results"]
+        ),
+        "sat_core_extractions": int(
+            metrics["core_extractions"]
+        ),
+        "sat_core_literals_total": int(
+            metrics["core_literals_total"]
+        ),
+        "sat_max_core_size": int(
+            metrics["max_core_size"]
+        ),
+        "sat_assumptions_total": int(
+            metrics["assumptions_total"]
+        ),
+        "sat_max_assumptions": int(
+            metrics["max_assumptions"]
+        ),
+        "cnf_clauses": int(
+            metrics["cnf_clauses"]
+        ),
+        "cnf_variables": int(
+            metrics["cnf_variables"]
+        ),
+        "cnf_clauses_loaded_total": int(
+            metrics["clauses_loaded_total"]
+        ),
+        "cnf_normalization_seconds": float(
+            metrics["cnf_normalization_seconds"]
+        ),
+        "sat_solver_bootstrap_seconds": float(
+            metrics["solver_bootstrap_seconds"]
+        ),
+        "sat_solve_seconds": float(
+            metrics["solve_seconds"]
+        ),
+        "sat_mean_solve_seconds": float(
+            metrics["mean_solve_seconds"]
+        ),
+        "sat_oracle_seconds": oracle_seconds,
+        "non_oracle_seconds": non_oracle_seconds,
     }
+
+
+def _metrics_for_algorithm(
+    algorithm: str,
+    runtime_seconds: float,
+) -> dict:
+    if algorithm == "maxsat-rc2":
+        return _unavailable_sat_metrics()
+
+    return _collect_sat_metrics(
+        runtime_seconds
+    )
 
 
 def run_allocation_experiment(
@@ -332,29 +289,25 @@ def run_allocation_experiment(
     algorithm: str,
     output_dir: str | Path | None = None,
 ) -> AllocationExperimentResult:
-    revision_function = (
-        _get_revision_function(
-            algorithm
-        )
+
+    revision_function = _get_revision_function(
+        algorithm
     )
 
-    perturbation_type = (
-        _get_perturbation_type(
-            scenario
-        )
+    perturbation_type = _get_perturbation_type(
+        scenario
     )
 
-    perturbations = (
-        _get_scenario_perturbations(
-            scenario
-        )
+    perturbations = _get_scenario_perturbations(
+        scenario
     )
 
     perturbation_count = len(
         perturbations
     )
 
-    # Cada execução precisa de métricas isoladas.
+    # Mantem os contadores isolados por execucao.
+    # Para RC2, nao medem o trabalho interno do solver.
     PySATOracle.reset_global_metrics()
 
     start = perf_counter()
@@ -363,91 +316,60 @@ def run_allocation_experiment(
         result = revision_function(
             sigaa=sigaa,
             preferences=preferences,
-            perturbations=(
-                perturbations
-            ),
+            perturbations=perturbations,
             rooms=rooms,
-            original_allocations=(
-                original_allocations
-            ),
+            original_allocations=original_allocations,
         )
 
         runtime_seconds = (
             perf_counter() - start
         )
 
-        sat_metrics = (
-            _collect_sat_metrics(
-                runtime_seconds
-            )
+        sat_metrics = _metrics_for_algorithm(
+            algorithm,
+            runtime_seconds,
         )
 
         if output_dir is not None:
             _write_experiment_outputs(
                 result=result,
-                output_dir=Path(
-                    output_dir
-                ),
-                scenario_id=(
-                    scenario.scenario_id
-                ),
+                output_dir=Path(output_dir),
+                scenario_id=scenario.scenario_id,
                 algorithm=algorithm,
             )
 
-        distance = (
-            result.hamming_distance
-        )
+        distance = result.hamming_distance
 
         if perturbation_count > 0:
             hamming_per_perturbation = (
-                distance.total
-                / perturbation_count
+                distance.total / perturbation_count
             )
         else:
             hamming_per_perturbation = None
 
         return AllocationExperimentResult(
-            scenario_id=(
-                scenario.scenario_id
-            ),
+            scenario_id=scenario.scenario_id,
             seed=scenario.seed,
             algorithm=algorithm,
-            perturbation_type=(
-                perturbation_type
-            ),
+            perturbation_type=perturbation_type,
             status="solved",
-            runtime_seconds=(
-                runtime_seconds
-            ),
+            runtime_seconds=runtime_seconds,
             **sat_metrics,
-            total_changes=(
-                distance.total
-            ),
-            normalized_hamming_distance=(
-                distance.normalized
-            ),
-            professor_changes=(
-                distance.professor_changes
-            ),
-            time_changes=(
-                distance.time_changes
-            ),
-            room_changes=(
-                distance.room_changes
-            ),
-            total_decisions=(
-                distance.total_decisions
-            ),
-            changed_sections=len(
-                result.changes
-            ),
-            perturbation_count=(
-                perturbation_count
-            ),
+            total_changes=distance.total,
+            normalized_hamming_distance=distance.normalized,
+            professor_changes=distance.professor_changes,
+            time_changes=distance.time_changes,
+            room_changes=distance.room_changes,
+            total_decisions=distance.total_decisions,
+            changed_sections=len(result.changes),
+            perturbation_count=perturbation_count,
             hamming_per_perturbation=(
                 hamming_per_perturbation
             ),
             error_message=None,
+            maxsat_optimal_cost=(
+                result.maxsat_optimal_cost
+            ),
         )
 
     except Exception as error:
@@ -455,25 +377,18 @@ def run_allocation_experiment(
             perf_counter() - start
         )
 
-        sat_metrics = (
-            _collect_sat_metrics(
-                runtime_seconds
-            )
+        sat_metrics = _metrics_for_algorithm(
+            algorithm,
+            runtime_seconds,
         )
 
         return AllocationExperimentResult(
-            scenario_id=(
-                scenario.scenario_id
-            ),
+            scenario_id=scenario.scenario_id,
             seed=scenario.seed,
             algorithm=algorithm,
-            perturbation_type=(
-                perturbation_type
-            ),
+            perturbation_type=perturbation_type,
             status="error",
-            runtime_seconds=(
-                runtime_seconds
-            ),
+            runtime_seconds=runtime_seconds,
             **sat_metrics,
             total_changes=None,
             normalized_hamming_distance=None,
@@ -482,24 +397,22 @@ def run_allocation_experiment(
             room_changes=None,
             total_decisions=None,
             changed_sections=None,
-            perturbation_count=(
-                perturbation_count
-            ),
+            perturbation_count=perturbation_count,
             hamming_per_perturbation=None,
             error_message=(
-                f"{type(error).__name__}: "
-                f"{error}"
+                f"{type(error).__name__}: {error}"
             ),
+            maxsat_optimal_cost=None,
         )
 
 
 def write_experiment_summary_csv(
     results: tuple[
-        AllocationExperimentResult,
-        ...,
+        AllocationExperimentResult, ...
     ],
     path: str | Path,
 ) -> None:
+
     path = Path(path)
 
     path.parent.mkdir(
@@ -512,9 +425,7 @@ def write_experiment_summary_csv(
         for result in results
     ]
 
-    dataframe = pd.DataFrame(
-        rows
-    )
+    dataframe = pd.DataFrame(rows)
 
     columns = [
         "scenario_id",
@@ -544,6 +455,7 @@ def write_experiment_summary_csv(
         "sat_oracle_seconds",
         "non_oracle_seconds",
         "total_changes",
+        "maxsat_optimal_cost",
         "normalized_hamming_distance",
         "hamming_per_perturbation",
         "professor_changes",
@@ -577,21 +489,22 @@ def run_allocation_experiment_suite(
     rooms: pd.DataFrame,
     original_allocations: pd.DataFrame,
     scenarios: tuple[
-        ExperimentScenario,
-        ...,
+        ExperimentScenario, ...
     ],
     output_dir: str | Path,
-    algorithms: tuple[
-        str,
-        ...,
-    ] = (
+    algorithms: tuple[str, ...] = (
         "kernel-reiter",
         "partial-meet-reiter",
     ),
 ) -> tuple[
-    AllocationExperimentResult,
-    ...,
+    AllocationExperimentResult, ...
 ]:
+    """Executa os metodos selecionados nos mesmos cenarios.
+
+    A configuracao padrao com dois operadores e preservada.
+    MaxSAT deve ser solicitado explicitamente.
+    """
+
     output_dir = Path(
         output_dir
     )
@@ -605,20 +518,16 @@ def run_allocation_experiment_suite(
 
     for scenario in scenarios:
         for algorithm in algorithms:
-            result = (
-                run_allocation_experiment(
-                    sigaa=sigaa,
-                    preferences=preferences,
-                    rooms=rooms,
-                    original_allocations=(
-                        original_allocations
-                    ),
-                    scenario=scenario,
-                    algorithm=algorithm,
-                    output_dir=(
-                        output_dir
-                    ),
-                )
+            result = run_allocation_experiment(
+                sigaa=sigaa,
+                preferences=preferences,
+                rooms=rooms,
+                original_allocations=(
+                    original_allocations
+                ),
+                scenario=scenario,
+                algorithm=algorithm,
+                output_dir=output_dir,
             )
 
             results.append(
@@ -631,8 +540,7 @@ def run_allocation_experiment_suite(
 
     write_experiment_summary_csv(
         results_tuple,
-        output_dir
-        / "summary.csv",
+        output_dir / "summary.csv",
     )
 
     return results_tuple
