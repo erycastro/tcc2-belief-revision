@@ -1,3 +1,4 @@
+
 from dataclasses import dataclass
 
 import pandas as pd
@@ -17,9 +18,7 @@ from timetable_revision.domain.allocation_beliefs import (
     AllocationBeliefBase,
     AllocationDecisionBeliefBase,
 )
-from timetable_revision.domain.allocation_changes import (
-    AllocationChange,
-)
+from timetable_revision.domain.allocation_changes import AllocationChange
 from timetable_revision.domain.allocation_perturbations import (
     AllocationDecisionPerturbation,
     AllocationPerturbation,
@@ -53,24 +52,17 @@ from timetable_revision.io.sigaa_dataframe import (
     collapse_allocations_to_sigaa,
     explode_sigaa_allocations,
 )
-from timetable_revision.revision.kernel import (
-    ExactKernelRevision,
-)
-from timetable_revision.revision.kernel_reiter import (
-    ReiterKernelRevision,
-)
-from timetable_revision.revision.operator import (
-    RevisionOperator,
-)
+from timetable_revision.revision.kernel import ExactKernelRevision
+from timetable_revision.revision.kernel_reiter import ReiterKernelRevision
+from timetable_revision.revision.maxsat_rc2 import RC2MaxSATRevision
+from timetable_revision.revision.operator import RevisionOperator
 from timetable_revision.revision.partial_meet import (
     ExactPartialMeetRevision,
 )
 from timetable_revision.revision.partial_meet_reiter import (
     ReiterPartialMeetRevision,
 )
-from timetable_revision.sat.pysat_oracle import (
-    PySATOracle,
-)
+from timetable_revision.sat.pysat_oracle import PySATOracle
 
 
 @dataclass(frozen=True)
@@ -86,51 +78,36 @@ class AllocationDecisionRevisionPipelineResult:
     revised_allocations: pd.DataFrame
     hamming_distance: HammingDistanceResult
     changes: tuple[AllocationChange, ...] = ()
+    maxsat_optimal_cost: int | None = None
 
 
 def run_allocation_revision(
     sigaa: pd.DataFrame,
     preferences: pd.DataFrame,
-    perturbations: tuple[
-        AllocationPerturbation,
-        ...,
-    ],
+    perturbations: tuple[AllocationPerturbation, ...],
     operator: RevisionOperator,
 ) -> AllocationRevisionPipelineResult:
-    validate_allocation_inputs(
-        sigaa,
-        preferences,
-    )
 
-    allocations = explode_sigaa_allocations(
-        sigaa
-    )
+    validate_allocation_inputs(sigaa, preferences)
+
+    allocations = explode_sigaa_allocations(sigaa)
 
     candidates = build_allocation_candidates(
         allocations,
         preferences,
     )
 
-    validate_candidate_coverage(
-        allocations,
+    validate_candidate_coverage(allocations, candidates)
+
+    variable_map = AllocationVariableMap(candidates)
+
+    hard_clauses = AllocationHardConstraintEncoder(
         candidates,
-    )
+        variable_map,
+    ).encode()
 
-    variable_map = AllocationVariableMap(
-        candidates
-    )
-
-    hard_clauses = (
-        AllocationHardConstraintEncoder(
-            candidates,
-            variable_map,
-        ).encode()
-    )
-
-    belief_base = (
-        AllocationBeliefBase.from_allocations(
-            allocations
-        )
+    belief_base = AllocationBeliefBase.from_allocations(
+        allocations
     )
 
     belief_encoder = AllocationBeliefEncoder(
@@ -138,25 +115,17 @@ def run_allocation_revision(
         variable_map,
     )
 
-    belief_clauses = (
-        belief_encoder.encode()
+    belief_clauses = belief_encoder.encode()
+
+    perturbation_encoder = AllocationPerturbationEncoder(
+        variable_map
     )
 
-    perturbation_encoder = (
-        AllocationPerturbationEncoder(
-            variable_map
-        )
-    )
-
-    perturbation_clauses: list[
-        list[int]
-    ] = []
+    perturbation_clauses: list[list[int]] = []
 
     for perturbation in perturbations:
         perturbation_clauses.extend(
-            perturbation_encoder.encode(
-                perturbation
-            )
+            perturbation_encoder.encode(perturbation)
         )
 
     clauses = (
@@ -170,19 +139,14 @@ def run_allocation_revision(
         belief_encoder,
     )
 
-    decoder = AllocationDecoder(
-        variable_map,
-        candidates,
-    )
+    decoder = AllocationDecoder(variable_map, candidates)
 
     revised_allocations = decoder.decode(
         revision_result.model
     )
 
-    revised_sigaa = (
-        collapse_allocations_to_sigaa(
-            revised_allocations
-        )
+    revised_sigaa = collapse_allocations_to_sigaa(
+        revised_allocations
     )
 
     changes = compare_allocation_sigaa(
@@ -192,9 +156,7 @@ def run_allocation_revision(
 
     return AllocationRevisionPipelineResult(
         revised_sigaa=revised_sigaa,
-        revised_allocations=(
-            revised_allocations
-        ),
+        revised_allocations=revised_allocations,
         changes=changes,
     )
 
@@ -202,102 +164,75 @@ def run_allocation_revision(
 def run_allocation_kernel_revision(
     sigaa: pd.DataFrame,
     preferences: pd.DataFrame,
-    perturbations: tuple[
-        AllocationPerturbation,
-        ...,
-    ],
+    perturbations: tuple[AllocationPerturbation, ...],
 ) -> AllocationRevisionPipelineResult:
+
     return run_allocation_revision(
         sigaa=sigaa,
         preferences=preferences,
         perturbations=perturbations,
-        operator=ExactKernelRevision(
-            PySATOracle()
-        ),
+        operator=ExactKernelRevision(PySATOracle()),
     )
 
 
 def run_allocation_partial_meet_revision(
     sigaa: pd.DataFrame,
     preferences: pd.DataFrame,
-    perturbations: tuple[
-        AllocationPerturbation,
-        ...,
-    ],
+    perturbations: tuple[AllocationPerturbation, ...],
 ) -> AllocationRevisionPipelineResult:
+
     return run_allocation_revision(
         sigaa=sigaa,
         preferences=preferences,
         perturbations=perturbations,
-        operator=ExactPartialMeetRevision(
-            PySATOracle()
-        ),
+        operator=ExactPartialMeetRevision(PySATOracle()),
     )
 
 
 def run_allocation_reiter_kernel_revision(
     sigaa: pd.DataFrame,
     preferences: pd.DataFrame,
-    perturbations: tuple[
-        AllocationPerturbation,
-        ...,
-    ],
+    perturbations: tuple[AllocationPerturbation, ...],
 ) -> AllocationRevisionPipelineResult:
+
     return run_allocation_revision(
         sigaa=sigaa,
         preferences=preferences,
         perturbations=perturbations,
-        operator=ReiterKernelRevision(
-            PySATOracle()
-        ),
+        operator=ReiterKernelRevision(PySATOracle()),
     )
 
 
 def run_allocation_reiter_partial_meet_revision(
     sigaa: pd.DataFrame,
     preferences: pd.DataFrame,
-    perturbations: tuple[
-        AllocationPerturbation,
-        ...,
-    ],
+    perturbations: tuple[AllocationPerturbation, ...],
 ) -> AllocationRevisionPipelineResult:
+
     return run_allocation_revision(
         sigaa=sigaa,
         preferences=preferences,
         perturbations=perturbations,
-        operator=ReiterPartialMeetRevision(
-            PySATOracle()
-        ),
+        operator=ReiterPartialMeetRevision(PySATOracle()),
     )
 
 
 def _prepare_decision_allocations(
     sigaa: pd.DataFrame,
-    original_allocations: (
-        pd.DataFrame | None
-    ),
+    original_allocations: pd.DataFrame | None,
 ) -> pd.DataFrame:
+
     if original_allocations is None:
-        allocations = (
-            explode_sigaa_allocations(
-                sigaa
-            )
-        )
+        allocations = explode_sigaa_allocations(sigaa)
     else:
-        allocations = (
-            original_allocations.copy()
-        )
+        allocations = original_allocations.copy()
 
     if (
-        "docente_atual"
-        not in allocations.columns
-        and "docente"
-        in allocations.columns
+        "docente_atual" not in allocations.columns
+        and "docente" in allocations.columns
     ):
         allocations = allocations.rename(
-            columns={
-                "docente": "docente_atual",
-            }
+            columns={"docente": "docente_atual"}
         )
 
     required_columns = {
@@ -309,54 +244,31 @@ def _prepare_decision_allocations(
         "capacidade",
     }
 
-    missing = (
-        required_columns
-        - set(allocations.columns)
-    )
+    missing = required_columns - set(allocations.columns)
 
     if missing:
         raise ValueError(
-            "Colunas ausentes nas alocações "
-            "originais: "
+            "Colunas ausentes nas alocações originais: "
             f"{sorted(missing)}"
         )
 
     if (
-        "disciplina_nome"
-        not in allocations.columns
-        and "disciplina_nome"
-        in sigaa.columns
+        "disciplina_nome" not in allocations.columns
+        and "disciplina_nome" in sigaa.columns
     ):
-        course_names = (
-            sigaa[
-                [
-                    "disciplina",
-                    "turma",
-                    "disciplina_nome",
-                ]
-            ]
-            .drop_duplicates()
-        )
+        course_names = sigaa[
+            ["disciplina", "turma", "disciplina_nome"]
+        ].drop_duplicates()
 
         allocations = allocations.merge(
             course_names,
-            on=[
-                "disciplina",
-                "turma",
-            ],
+            on=["disciplina", "turma"],
             how="left",
             validate="many_to_one",
         )
 
-    if (
-        "meeting_index"
-        not in allocations.columns
-    ):
-        allocations = (
-            add_meeting_indices(
-                allocations
-            )
-        )
+    if "meeting_index" not in allocations.columns:
+        allocations = add_meeting_indices(allocations)
 
     return allocations
 
@@ -365,32 +277,21 @@ def _validate_room_inputs(
     allocations: pd.DataFrame,
     rooms: pd.DataFrame | None,
 ) -> bool:
-    has_original_rooms = (
-        "sala" in allocations.columns
-    )
 
-    has_room_domain = (
-        rooms is not None
-    )
+    has_original_rooms = "sala" in allocations.columns
+    has_room_domain = rooms is not None
 
-    if (
-        has_original_rooms
-        and not has_room_domain
-    ):
+    if has_original_rooms and not has_room_domain:
         raise ValueError(
             "A solução original possui salas, "
-            "mas o domínio de salas não foi "
-            "informado."
+            "mas o domínio de salas não foi informado."
         )
 
-    if (
-        has_room_domain
-        and not has_original_rooms
-    ):
+    if has_room_domain and not has_original_rooms:
         raise ValueError(
             "O domínio de salas foi informado, "
-            "mas as alocações originais não "
-            "possuem a coluna 'sala'."
+            "mas as alocações originais não possuem "
+            "a coluna 'sala'."
         )
 
     if not has_original_rooms:
@@ -400,36 +301,27 @@ def _validate_room_inputs(
 
     if "sala" not in rooms.columns:
         raise ValueError(
-            "O domínio de salas deve possuir "
-            "a coluna 'sala'."
+            "O domínio de salas deve possuir a coluna 'sala'."
         )
 
     if allocations["sala"].isna().any():
         raise ValueError(
-            "A solução original possui encontro "
-            "sem sala."
+            "A solução original possui encontro sem sala."
         )
 
     original_rooms = {
         str(room).strip()
-        for room in allocations[
-            "sala"
-        ].tolist()
+        for room in allocations["sala"].tolist()
         if str(room).strip()
     }
 
     available_rooms = {
         str(room).strip()
-        for room in rooms[
-            "sala"
-        ].dropna().tolist()
+        for room in rooms["sala"].dropna().tolist()
         if str(room).strip()
     }
 
-    missing_rooms = (
-        original_rooms
-        - available_rooms
-    )
+    missing_rooms = original_rooms - available_rooms
 
     if missing_rooms:
         raise ValueError(
@@ -445,35 +337,20 @@ def _attach_course_names(
     revised_allocations: pd.DataFrame,
     original_allocations: pd.DataFrame,
 ) -> pd.DataFrame:
-    if (
-        "disciplina_nome"
-        not in original_allocations.columns
-    ):
+
+    if "disciplina_nome" not in original_allocations.columns:
         return revised_allocations
 
-    if (
-        "disciplina_nome"
-        in revised_allocations.columns
-    ):
+    if "disciplina_nome" in revised_allocations.columns:
         return revised_allocations
 
-    names = (
-        original_allocations[
-            [
-                "disciplina",
-                "turma",
-                "disciplina_nome",
-            ]
-        ]
-        .drop_duplicates()
-    )
+    names = original_allocations[
+        ["disciplina", "turma", "disciplina_nome"]
+    ].drop_duplicates()
 
     return revised_allocations.merge(
         names,
-        on=[
-            "disciplina",
-            "turma",
-        ],
+        on=["disciplina", "turma"],
         how="left",
         validate="many_to_one",
     )
@@ -482,38 +359,26 @@ def _attach_course_names(
 def _build_original_room_aware_solution(
     allocations: pd.DataFrame,
 ) -> pd.DataFrame:
-    columns = [
-        "disciplina",
-    ]
 
-    if (
-        "disciplina_nome"
-        in allocations.columns
-    ):
-        columns.append(
-            "disciplina_nome"
-        )
+    columns = ["disciplina"]
 
-    columns.extend(
-        [
-            "turma",
-            "meeting_index",
-            "horario",
-            "docente_atual",
-            "sala",
-            "matriculados",
-            "capacidade",
-        ]
-    )
+    if "disciplina_nome" in allocations.columns:
+        columns.append("disciplina_nome")
 
-    original = allocations[
-        columns
-    ].copy()
+    columns.extend([
+        "turma",
+        "meeting_index",
+        "horario",
+        "docente_atual",
+        "sala",
+        "matriculados",
+        "capacidade",
+    ])
+
+    original = allocations[columns].copy()
 
     original = original.rename(
-        columns={
-            "docente_atual": "docente",
-        }
+        columns={"docente_atual": "docente"}
     )
 
     return original
@@ -523,45 +388,32 @@ def run_allocation_decision_revision(
     sigaa: pd.DataFrame,
     preferences: pd.DataFrame,
     perturbations: tuple[
-        AllocationDecisionPerturbation,
-        ...,
+        AllocationDecisionPerturbation, ...
     ],
     operator: RevisionOperator,
     rooms: pd.DataFrame | None = None,
-    original_allocations: (
-        pd.DataFrame | None
-    ) = None,
+    original_allocations: pd.DataFrame | None = None,
 ) -> AllocationDecisionRevisionPipelineResult:
-    validate_allocation_inputs(
+
+    validate_allocation_inputs(sigaa, preferences)
+
+    allocations = _prepare_decision_allocations(
         sigaa,
+        original_allocations,
+    )
+
+    room_aware = _validate_room_inputs(
+        allocations,
+        rooms,
+    )
+
+    professor_candidates = build_professor_decision_candidates(
+        allocations,
         preferences,
     )
 
-    allocations = (
-        _prepare_decision_allocations(
-            sigaa,
-            original_allocations,
-        )
-    )
-
-    room_aware = (
-        _validate_room_inputs(
-            allocations,
-            rooms,
-        )
-    )
-
-    professor_candidates = (
-        build_professor_decision_candidates(
-            allocations,
-            preferences,
-        )
-    )
-
-    time_candidates = (
-        build_time_decision_candidates(
-            allocations
-        )
+    time_candidates = build_time_decision_candidates(
+        allocations
     )
 
     room_candidates = None
@@ -569,63 +421,46 @@ def run_allocation_decision_revision(
     if room_aware:
         assert rooms is not None
 
-        room_candidates = (
-            build_room_decision_candidates(
-                allocations,
-                rooms,
-            )
+        room_candidates = build_room_decision_candidates(
+            allocations,
+            rooms,
         )
 
-    variable_map = (
-        AllocationDecisionVariableMap(
-            professor_candidates,
-            time_candidates,
-            room_candidates,
-        )
+    variable_map = AllocationDecisionVariableMap(
+        professor_candidates,
+        time_candidates,
+        room_candidates,
     )
 
-    hard_clauses = (
-        AllocationDecisionHardConstraintEncoder(
-            professor_candidates,
-            time_candidates,
-            variable_map,
-            room_candidates,
-        ).encode()
-    )
+    hard_clauses = AllocationDecisionHardConstraintEncoder(
+        professor_candidates,
+        time_candidates,
+        variable_map,
+        room_candidates,
+    ).encode()
 
     belief_base = (
-        AllocationDecisionBeliefBase
-        .from_allocations(
+        AllocationDecisionBeliefBase.from_allocations(
             allocations
         )
     )
 
-    belief_encoder = (
-        AllocationDecisionBeliefEncoder(
-            belief_base,
-            variable_map,
-        )
+    belief_encoder = AllocationDecisionBeliefEncoder(
+        belief_base,
+        variable_map,
     )
 
-    belief_clauses = (
-        belief_encoder.encode()
-    )
+    belief_clauses = belief_encoder.encode()
 
     perturbation_encoder = (
-        AllocationDecisionPerturbationEncoder(
-            variable_map
-        )
+        AllocationDecisionPerturbationEncoder(variable_map)
     )
 
-    perturbation_clauses: list[
-        list[int]
-    ] = []
+    perturbation_clauses: list[list[int]] = []
 
     for perturbation in perturbations:
         perturbation_clauses.extend(
-            perturbation_encoder.encode(
-                perturbation
-            )
+            perturbation_encoder.encode(perturbation)
         )
 
     clauses = (
@@ -639,6 +474,14 @@ def run_allocation_decision_revision(
         belief_encoder,
     )
 
+    # Os operadores existentes nao possuem custo MaxSAT.
+    # Para eles, este campo permanece None.
+    maxsat_optimal_cost = getattr(
+        revision_result,
+        "optimal_cost",
+        None,
+    )
+
     decoder = AllocationDecisionDecoder(
         variable_map,
         professor_candidates,
@@ -648,66 +491,63 @@ def run_allocation_decision_revision(
         revision_result.model
     )
 
-    revised_allocations = (
-        _attach_course_names(
-            revised_allocations,
-            allocations,
-        )
+    revised_allocations = _attach_course_names(
+        revised_allocations,
+        allocations,
     )
 
-    revised_sigaa = (
-        collapse_allocations_to_sigaa(
-            revised_allocations
-        )
+    revised_sigaa = collapse_allocations_to_sigaa(
+        revised_allocations
     )
 
     if room_aware:
         original_solution = (
-            _build_original_room_aware_solution(
-                allocations
-            )
+            _build_original_room_aware_solution(allocations)
         )
 
-        hamming_distance = (
-            semantic_hamming_distance(
-                original_solution,
-                revised_allocations,
-            )
+        hamming_distance = semantic_hamming_distance(
+            original_solution,
+            revised_allocations,
         )
 
-        changes = (
-            compare_allocation_sigaa(
-                original_solution,
-                revised_allocations,
-            )
+        changes = compare_allocation_sigaa(
+            original_solution,
+            revised_allocations,
         )
 
     else:
-        hamming_distance = (
-            semantic_hamming_distance(
-                sigaa,
-                revised_sigaa,
-            )
+        hamming_distance = semantic_hamming_distance(
+            sigaa,
+            revised_sigaa,
         )
 
-        changes = (
-            compare_allocation_sigaa(
-                sigaa,
-                revised_sigaa,
-            )
+        changes = compare_allocation_sigaa(
+            sigaa,
+            revised_sigaa,
         )
 
-    return (
-        AllocationDecisionRevisionPipelineResult(
-            revised_sigaa=revised_sigaa,
-            revised_allocations=(
-                revised_allocations
-            ),
-            hamming_distance=(
-                hamming_distance
-            ),
-            changes=changes,
+    # Nas instancias com salas, o custo otimo MaxSAT
+    # deve coincidir com a distancia de Hamming semantica.
+    #
+    # Sem salas, a metrica legada compara multiconjuntos
+    # de horarios e essa equivalencia nao e garantida.
+    if (
+        room_aware
+        and maxsat_optimal_cost is not None
+        and maxsat_optimal_cost != hamming_distance.total
+    ):
+        raise RuntimeError(
+            "Custo otimo MaxSAT diferente da HD decodificada: "
+            f"custo={maxsat_optimal_cost}, "
+            f"HD={hamming_distance.total}."
         )
+
+    return AllocationDecisionRevisionPipelineResult(
+        revised_sigaa=revised_sigaa,
+        revised_allocations=revised_allocations,
+        hamming_distance=hamming_distance,
+        changes=changes,
+        maxsat_optimal_cost=maxsat_optimal_cost,
     )
 
 
@@ -715,25 +555,19 @@ def run_allocation_decision_reiter_kernel_revision(
     sigaa: pd.DataFrame,
     preferences: pd.DataFrame,
     perturbations: tuple[
-        AllocationDecisionPerturbation,
-        ...,
+        AllocationDecisionPerturbation, ...
     ],
     rooms: pd.DataFrame | None = None,
-    original_allocations: (
-        pd.DataFrame | None
-    ) = None,
+    original_allocations: pd.DataFrame | None = None,
 ) -> AllocationDecisionRevisionPipelineResult:
+
     return run_allocation_decision_revision(
         sigaa=sigaa,
         preferences=preferences,
         perturbations=perturbations,
-        operator=ReiterKernelRevision(
-            PySATOracle()
-        ),
+        operator=ReiterKernelRevision(PySATOracle()),
         rooms=rooms,
-        original_allocations=(
-            original_allocations
-        ),
+        original_allocations=original_allocations,
     )
 
 
@@ -741,23 +575,41 @@ def run_allocation_decision_reiter_partial_meet_revision(
     sigaa: pd.DataFrame,
     preferences: pd.DataFrame,
     perturbations: tuple[
-        AllocationDecisionPerturbation,
-        ...,
+        AllocationDecisionPerturbation, ...
     ],
     rooms: pd.DataFrame | None = None,
-    original_allocations: (
-        pd.DataFrame | None
-    ) = None,
+    original_allocations: pd.DataFrame | None = None,
 ) -> AllocationDecisionRevisionPipelineResult:
+
     return run_allocation_decision_revision(
         sigaa=sigaa,
         preferences=preferences,
         perturbations=perturbations,
-        operator=ReiterPartialMeetRevision(
-            PySATOracle()
-        ),
+        operator=ReiterPartialMeetRevision(PySATOracle()),
         rooms=rooms,
-        original_allocations=(
-            original_allocations
-        ),
+        original_allocations=original_allocations,
+    )
+
+
+def run_allocation_decision_maxsat_revision(
+    sigaa: pd.DataFrame,
+    preferences: pd.DataFrame,
+    perturbations: tuple[
+        AllocationDecisionPerturbation, ...
+    ],
+    rooms: pd.DataFrame | None = None,
+    original_allocations: pd.DataFrame | None = None,
+) -> AllocationDecisionRevisionPipelineResult:
+    """Minimiza a HD usando RC2 na mesma codificacao dos demais operadores.
+
+    Implementa somente o objetivo primario de Lemos.
+    """
+
+    return run_allocation_decision_revision(
+        sigaa=sigaa,
+        preferences=preferences,
+        perturbations=perturbations,
+        operator=RC2MaxSATRevision(),
+        rooms=rooms,
+        original_allocations=original_allocations,
     )
