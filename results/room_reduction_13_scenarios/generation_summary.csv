@@ -1,0 +1,3 @@
+﻿candidate;rooms;meetings;time_scenarios;room_scenarios;time_perturbations;room_perturbations;room_candidates;seed;invalid_time_probability;invalid_room_probability
+candidate_01;13;210;50;50;2202;1433;115;2026;0.21;0.25
+candidate_02;13;210;50;50;2202;1428;114;2026;0.21;0.25
