@@ -1,0 +1,7 @@
+﻿algorithm;perturbation_type;scenarios;mean_runtime;median_runtime;mean_hd;mean_perturbations
+kernel-reiter;invalid_room;50;18.39075747798197;18.32445859996369;53.08;27.92
+kernel-reiter;invalid_time;50;18.50710479000816;18.17264540004544;44.04;44.04
+maxsat-rc2;invalid_room;50;10.836993775998709;10.68583909998415;53.08;27.92
+maxsat-rc2;invalid_time;50;10.920093900009524;10.609664750052616;44.04;44.04
+partial-meet-reiter;invalid_room;50;16.10980205199914;16.017727950005792;53.08;27.92
+partial-meet-reiter;invalid_time;50;16.246624061996116;15.983941549959127;44.04;44.04

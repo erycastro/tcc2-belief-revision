@@ -100,6 +100,7 @@ class AllocationExperimentResult:
     hamming_per_perturbation: float | None = None
     error_message: str | None = None
     maxsat_optimal_cost: int | None = None
+    max_shift_minutes: int | None = None
 
 
 def _get_revision_function(algorithm: str):
@@ -288,6 +289,7 @@ def run_allocation_experiment(
     scenario: ExperimentScenario,
     algorithm: str,
     output_dir: str | Path | None = None,
+    max_shift_minutes: int | None = None,
 ) -> AllocationExperimentResult:
 
     revision_function = _get_revision_function(
@@ -313,13 +315,19 @@ def run_allocation_experiment(
     start = perf_counter()
 
     try:
-        result = revision_function(
+        revision_kwargs = dict(
             sigaa=sigaa,
             preferences=preferences,
             perturbations=perturbations,
             rooms=rooms,
             original_allocations=original_allocations,
         )
+
+        # Sem janela, preserva a chamada legada.
+        if max_shift_minutes is not None:
+            revision_kwargs["max_shift_minutes"] = max_shift_minutes
+
+        result = revision_function(**revision_kwargs)
 
         runtime_seconds = (
             perf_counter() - start
@@ -370,6 +378,7 @@ def run_allocation_experiment(
             maxsat_optimal_cost=(
                 result.maxsat_optimal_cost
             ),
+            max_shift_minutes=max_shift_minutes,
         )
 
     except Exception as error:
@@ -403,6 +412,7 @@ def run_allocation_experiment(
                 f"{type(error).__name__}: {error}"
             ),
             maxsat_optimal_cost=None,
+            max_shift_minutes=max_shift_minutes,
         )
 
 
@@ -464,6 +474,7 @@ def write_experiment_summary_csv(
         "total_decisions",
         "changed_sections",
         "error_message",
+        "max_shift_minutes",
     ]
 
     if dataframe.empty:
@@ -496,6 +507,7 @@ def run_allocation_experiment_suite(
         "kernel-reiter",
         "partial-meet-reiter",
     ),
+    max_shift_minutes: int | None = None,
 ) -> tuple[
     AllocationExperimentResult, ...
 ]:
@@ -503,7 +515,17 @@ def run_allocation_experiment_suite(
 
     A configuracao padrao com dois operadores e preservada.
     MaxSAT deve ser solicitado explicitamente.
+    max_shift_minutes=None preserva os horarios originais do dominio.
     """
+
+    if max_shift_minutes is not None and (
+        isinstance(max_shift_minutes, bool)
+        or not isinstance(max_shift_minutes, int)
+        or max_shift_minutes < 0
+    ):
+        raise ValueError(
+            "max_shift_minutes deve ser inteiro nao negativo ou None."
+        )
 
     output_dir = Path(
         output_dir
@@ -518,17 +540,21 @@ def run_allocation_experiment_suite(
 
     for scenario in scenarios:
         for algorithm in algorithms:
-            result = run_allocation_experiment(
+            experiment_kwargs = dict(
                 sigaa=sigaa,
                 preferences=preferences,
                 rooms=rooms,
-                original_allocations=(
-                    original_allocations
-                ),
+                original_allocations=original_allocations,
                 scenario=scenario,
                 algorithm=algorithm,
                 output_dir=output_dir,
             )
+
+            # Preserva chamadas anteriores quando a janela esta livre.
+            if max_shift_minutes is not None:
+                experiment_kwargs["max_shift_minutes"] = max_shift_minutes
+
+            result = run_allocation_experiment(**experiment_kwargs)
 
             results.append(
                 result

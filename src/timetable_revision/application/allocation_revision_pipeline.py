@@ -52,6 +52,9 @@ from timetable_revision.io.sigaa_dataframe import (
     collapse_allocations_to_sigaa,
     explode_sigaa_allocations,
 )
+from timetable_revision.io.time_window import (
+    filter_time_candidates_by_window,
+)
 from timetable_revision.revision.kernel import ExactKernelRevision
 from timetable_revision.revision.kernel_reiter import ReiterKernelRevision
 from timetable_revision.revision.maxsat_rc2 import RC2MaxSATRevision
@@ -80,6 +83,10 @@ class AllocationDecisionRevisionPipelineResult:
     changes: tuple[AllocationChange, ...] = ()
     maxsat_optimal_cost: int | None = None
 
+
+# ============================================================
+# Pipeline legado de alocacao
+# ============================================================
 
 def run_allocation_revision(
     sigaa: pd.DataFrame,
@@ -139,7 +146,10 @@ def run_allocation_revision(
         belief_encoder,
     )
 
-    decoder = AllocationDecoder(variable_map, candidates)
+    decoder = AllocationDecoder(
+        variable_map,
+        candidates,
+    )
 
     revised_allocations = decoder.decode(
         revision_result.model
@@ -217,6 +227,10 @@ def run_allocation_reiter_partial_meet_revision(
     )
 
 
+# ============================================================
+# Preparacao das alocacoes e salas
+# ============================================================
+
 def _prepare_decision_allocations(
     sigaa: pd.DataFrame,
     original_allocations: pd.DataFrame | None,
@@ -248,7 +262,7 @@ def _prepare_decision_allocations(
 
     if missing:
         raise ValueError(
-            "Colunas ausentes nas alocações originais: "
+            "Colunas ausentes nas alocacoes originais: "
             f"{sorted(missing)}"
         )
 
@@ -283,14 +297,14 @@ def _validate_room_inputs(
 
     if has_original_rooms and not has_room_domain:
         raise ValueError(
-            "A solução original possui salas, "
-            "mas o domínio de salas não foi informado."
+            "A solucao original possui salas, "
+            "mas o dominio de salas nao foi informado."
         )
 
     if has_room_domain and not has_original_rooms:
         raise ValueError(
-            "O domínio de salas foi informado, "
-            "mas as alocações originais não possuem "
+            "O dominio de salas foi informado, "
+            "mas as alocacoes originais nao possuem "
             "a coluna 'sala'."
         )
 
@@ -301,12 +315,12 @@ def _validate_room_inputs(
 
     if "sala" not in rooms.columns:
         raise ValueError(
-            "O domínio de salas deve possuir a coluna 'sala'."
+            "O dominio de salas deve possuir a coluna 'sala'."
         )
 
     if allocations["sala"].isna().any():
         raise ValueError(
-            "A solução original possui encontro sem sala."
+            "A solucao original possui encontro sem sala."
         )
 
     original_rooms = {
@@ -325,8 +339,8 @@ def _validate_room_inputs(
 
     if missing_rooms:
         raise ValueError(
-            "Salas da solução original ausentes "
-            "do domínio de salas: "
+            "Salas da solucao original ausentes "
+            "do dominio de salas: "
             f"{sorted(missing_rooms)}"
         )
 
@@ -384,6 +398,10 @@ def _build_original_room_aware_solution(
     return original
 
 
+# ============================================================
+# Pipeline de revisao de decisoes
+# ============================================================
+
 def run_allocation_decision_revision(
     sigaa: pd.DataFrame,
     preferences: pd.DataFrame,
@@ -393,7 +411,17 @@ def run_allocation_decision_revision(
     operator: RevisionOperator,
     rooms: pd.DataFrame | None = None,
     original_allocations: pd.DataFrame | None = None,
+    max_shift_minutes: int | None = None,
 ) -> AllocationDecisionRevisionPipelineResult:
+    """Executa revisao de decisoes.
+
+    max_shift_minutes=None:
+        Mantem o dominio temporal original.
+
+    max_shift_minutes=N:
+        Restringe candidatos ao mesmo dia, com mesma
+        duracao e deslocamento maximo de N minutos.
+    """
 
     validate_allocation_inputs(sigaa, preferences)
 
@@ -415,6 +443,16 @@ def run_allocation_decision_revision(
     time_candidates = build_time_decision_candidates(
         allocations
     )
+
+    # NOVO: filtro aplicado antes da construcao de variaveis
+    # e clausulas SAT. Todos os operadores compartilham o
+    # mesmo dominio temporal filtrado.
+    if max_shift_minutes is not None:
+        time_candidates = filter_time_candidates_by_window(
+            allocations=allocations,
+            time_candidates=time_candidates,
+            max_shift_minutes=max_shift_minutes,
+        )
 
     room_candidates = None
 
@@ -474,8 +512,6 @@ def run_allocation_decision_revision(
         belief_encoder,
     )
 
-    # Os operadores existentes nao possuem custo MaxSAT.
-    # Para eles, este campo permanece None.
     maxsat_optimal_cost = getattr(
         revision_result,
         "optimal_cost",
@@ -502,7 +538,9 @@ def run_allocation_decision_revision(
 
     if room_aware:
         original_solution = (
-            _build_original_room_aware_solution(allocations)
+            _build_original_room_aware_solution(
+                allocations
+            )
         )
 
         hamming_distance = semantic_hamming_distance(
@@ -526,11 +564,8 @@ def run_allocation_decision_revision(
             revised_sigaa,
         )
 
-    # Nas instancias com salas, o custo otimo MaxSAT
-    # deve coincidir com a distancia de Hamming semantica.
-    #
-    # Sem salas, a metrica legada compara multiconjuntos
-    # de horarios e essa equivalencia nao e garantida.
+    # O custo otimo MaxSAT corresponde a HD semantica
+    # nas instancias com salas.
     if (
         room_aware
         and maxsat_optimal_cost is not None
@@ -551,6 +586,10 @@ def run_allocation_decision_revision(
     )
 
 
+# ============================================================
+# Funcoes publicas dos tres operadores
+# ============================================================
+
 def run_allocation_decision_reiter_kernel_revision(
     sigaa: pd.DataFrame,
     preferences: pd.DataFrame,
@@ -559,6 +598,7 @@ def run_allocation_decision_reiter_kernel_revision(
     ],
     rooms: pd.DataFrame | None = None,
     original_allocations: pd.DataFrame | None = None,
+    max_shift_minutes: int | None = None,
 ) -> AllocationDecisionRevisionPipelineResult:
 
     return run_allocation_decision_revision(
@@ -568,6 +608,7 @@ def run_allocation_decision_reiter_kernel_revision(
         operator=ReiterKernelRevision(PySATOracle()),
         rooms=rooms,
         original_allocations=original_allocations,
+        max_shift_minutes=max_shift_minutes,
     )
 
 
@@ -579,6 +620,7 @@ def run_allocation_decision_reiter_partial_meet_revision(
     ],
     rooms: pd.DataFrame | None = None,
     original_allocations: pd.DataFrame | None = None,
+    max_shift_minutes: int | None = None,
 ) -> AllocationDecisionRevisionPipelineResult:
 
     return run_allocation_decision_revision(
@@ -588,6 +630,7 @@ def run_allocation_decision_reiter_partial_meet_revision(
         operator=ReiterPartialMeetRevision(PySATOracle()),
         rooms=rooms,
         original_allocations=original_allocations,
+        max_shift_minutes=max_shift_minutes,
     )
 
 
@@ -599,10 +642,11 @@ def run_allocation_decision_maxsat_revision(
     ],
     rooms: pd.DataFrame | None = None,
     original_allocations: pd.DataFrame | None = None,
+    max_shift_minutes: int | None = None,
 ) -> AllocationDecisionRevisionPipelineResult:
-    """Minimiza a HD usando RC2 na mesma codificacao dos demais operadores.
+    """Minimiza a HD utilizando RC2.
 
-    Implementa somente o objetivo primario de Lemos.
+    Implementa o objetivo primario da adaptacao de Lemos.
     """
 
     return run_allocation_decision_revision(
@@ -612,4 +656,5 @@ def run_allocation_decision_maxsat_revision(
         operator=RC2MaxSATRevision(),
         rooms=rooms,
         original_allocations=original_allocations,
+        max_shift_minutes=max_shift_minutes,
     )

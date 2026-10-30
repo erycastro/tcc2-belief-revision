@@ -151,7 +151,20 @@ def main() -> None:
         default=Path("results/pilot_15_sections_maxsat_rc2"),
     )
 
+    parser.add_argument(
+        "--max-shift-minutes",
+        type=int,
+        default=None,
+        help=(
+            "Deslocamento temporal maximo, no mesmo dia. "
+            "Sem a opcao, mantem os 25 horarios candidatos."
+        ),
+    )
+
     args = parser.parse_args()
+
+    if args.max_shift_minutes is not None and args.max_shift_minutes < 0:
+        parser.error("--max-shift-minutes deve ser nao negativo.")
 
     names = (
         "input_sigaa.csv",
@@ -210,6 +223,14 @@ def main() -> None:
         f"Metodos: {', '.join(ALGORITHMS)}"
     )
 
+    if args.max_shift_minutes is None:
+        print("Janela temporal: livre")
+    else:
+        print(
+            "Janela temporal: mesmo dia, "
+            f"+/-{args.max_shift_minutes} minutos"
+        )
+
     print(f"Saida: {args.output_dir}")
 
     results = run_allocation_experiment_suite(
@@ -220,6 +241,7 @@ def main() -> None:
         scenarios=scenarios,
         output_dir=args.output_dir,
         algorithms=ALGORITHMS,
+        max_shift_minutes=args.max_shift_minutes,
     )
 
     print("\nComparacao:")
