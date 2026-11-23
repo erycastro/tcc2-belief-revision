@@ -1,0 +1,7 @@
+﻿scenario_id;seed;algorithm;family;objective;max_shift_minutes;status;runtime_seconds;total_changes;professor_changes;time_changes;room_changes;changed_sections;maxsat_optimal_cost;maxsat_secondary_optimal_cost;maxsat_weighted_cost
+peak-room-single-001;999001;kernel-reiter;kernel;HD;unrestricted;solved;34.957877499982715;4;0;2;2;1;;;
+peak-room-single-001;999001;kernel-reiter-lex;kernel;HD+time_lex;unrestricted;solved;33.41879890020937;4;0;0;4;2;;;
+peak-room-single-001;999001;partial-meet-reiter;partial-meet;HD;unrestricted;solved;58.73489319998771;4;0;0;4;2;;;
+peak-room-single-001;999001;partial-meet-reiter-lex;partial-meet;HD+time_lex;unrestricted;solved;60.057592700002715;4;0;0;4;2;;;
+peak-room-single-001;999001;maxsat-rc2;maxsat;HD;unrestricted;solved;12.22637900011614;4;0;2;2;3;4.0;;4.0
+peak-room-single-001;999001;maxsat-rc2-lex;maxsat;HD+time_lex;unrestricted;solved;12.488771999953315;4;0;0;4;3;4.0;0.0;844.0

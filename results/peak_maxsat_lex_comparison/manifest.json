@@ -1,0 +1,17 @@
+{
+  "scenario_id": "peak-room-single-001",
+  "seed": 999001,
+  "original_room": "BLOCO 1 - LABORATORIO 3",
+  "max_shift_minutes": null,
+  "objective_lex": [
+    "min_hamming_distance",
+    "min_time_changes"
+  ],
+  "inputs_sha256": {
+    "input_sigaa.csv": "497bea7b53a310cf18f34178675807e6e015639112d8546ec28929ce2ee80c99",
+    "input_preferences.csv": "f582b3a32e47e50d842d55da8d97a3897a701b4934a30381c5e44d44c2e23b7b",
+    "input_rooms.csv": "12cc84f348ca221905ffc26e56dc9a2f2fcc252514a5df9740cddcc55c453698",
+    "input_allocations.csv": "ac378c941348a616307b520c09a08daac3de7d8153154f1a1c5726e41a428b3a",
+    "scenarios.csv": "b85e87cb42f3f1616d5672867fbe49a4d7b9b81ad890724c7b1d1e775577bcdb"
+  }
+}

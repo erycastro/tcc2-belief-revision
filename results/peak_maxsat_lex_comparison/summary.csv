@@ -1,0 +1,3 @@
+﻿scenario_id;seed;algorithm;perturbation_type;perturbation_count;max_shift_minutes;status;runtime_seconds;total_changes;professor_changes;time_changes;room_changes;changed_sections;maxsat_optimal_cost;maxsat_secondary_optimal_cost;maxsat_weighted_cost
+peak-room-single-001;999001;maxsat-rc2;invalid_room;1;unrestricted;solved;15.21230909996666;4;0;2;2;3;4;;4
+peak-room-single-001;999001;maxsat-rc2-lex;invalid_room;1;unrestricted;solved;12.059790099970996;4;0;0;4;3;4;0.0;844

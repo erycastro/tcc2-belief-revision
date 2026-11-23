@@ -1,10 +1,13 @@
 
-"""Revisao por MaxSAT com minimizacao exata de mudancas.
+"""Revisao por MaxSAT com objetivos de minima perturbacao.
 
-Implementa o primeiro objetivo da estrategia de Lemos:
-preservar o maior numero possivel de decisoes originais.
+Modos suportados:
+1. HD minima: preserva o maximo de crencas originais.
+2. Lexicografico: minimiza HD e, em caso de empate,
+   minimiza a quantidade de crencas de horario relaxadas.
 
-Nao implementa ainda o objetivo secundario de qualidade.
+A segunda modalidade e uma adaptacao ao dominio estudado,
+nao uma reproducao integral da qualidade de Lemos.
 """
 
 from dataclasses import dataclass
@@ -24,14 +27,22 @@ class MaxSATRevisionResult:
     retained_selectors: tuple[int, ...]
     relaxed_selectors: tuple[int, ...]
 
+    # None significa que o objetivo secundario nao foi usado.
+    secondary_optimal_cost: int | None = None
+
+    # Custo bruto da formula MaxSAT ponderada.
+    weighted_cost: int | None = None
+
 
 class RC2MaxSATRevision:
-    """Encontra uma solucao com minimo de crencas relaxadas."""
+    """Revisa crencas por MaxSAT, com HD como prioridade."""
 
     def revise(
         self,
         clauses: list[list[int]],
         belief_encoder,
+        *,
+        time_selectors: tuple[int, ...] | None = None,
     ) -> MaxSATRevisionResult:
 
         selectors = tuple(belief_encoder.assumptions)
@@ -46,20 +57,49 @@ class RC2MaxSATRevision:
                 "Os seletores devem ser inteiros positivos."
             )
 
+        lexicographic = time_selectors is not None
+
+        if lexicographic:
+            time_selectors = tuple(time_selectors)
+
+            if len(time_selectors) != len(set(time_selectors)):
+                raise ValueError(
+                    "Existem seletores de horario duplicados."
+                )
+
+            unknown = set(time_selectors) - set(selectors)
+
+            if unknown:
+                raise ValueError(
+                    "Seletores de horario desconhecidos: "
+                    f"{sorted(unknown)}"
+                )
+
+            time_set = set(time_selectors)
+
+            # A prioridade primaria deve superar qualquer
+            # variacao possivel no custo secundario.
+            primary_weight = len(time_set) + 1
+
+        else:
+            time_set = set()
+            primary_weight = 1
+
         formula = WCNF()
 
-        # As restricoes do problema sao obrigatorias.
-        # Incluem restricoes de alocacao, perturbacoes
-        # e implicacoes entre seletores e decisoes.
+        # Todas as restricoes do problema sao obrigatorias.
         for clause in clauses:
             formula.append(list(clause))
 
-        # Cada decisao original recebe peso 1.
-        # Relaxar uma decisao custa uma unidade.
+        # O modo padrao conserva exatamente os pesos antigos.
         for selector in selectors:
-            formula.append([selector], weight=1)
+            weight = primary_weight
 
-        # RC2 resolve o problema MaxSAT.
+            if lexicographic and selector in time_set:
+                weight += 1
+
+            formula.append([selector], weight=weight)
+
         with RC2(formula) as solver:
             model = solver.compute()
 
@@ -69,7 +109,7 @@ class RC2MaxSATRevision:
                     "Relaxar crencas nao resolve o problema."
                 )
 
-            optimal_cost = int(solver.cost)
+            weighted_cost = int(solver.cost)
 
         positive_literals = {
             literal
@@ -89,10 +129,29 @@ class RC2MaxSATRevision:
             if selector not in positive_literals
         )
 
-        if len(relaxed) != optimal_cost:
+        # O custo primario permanece sendo a quantidade
+        # de decisoes originais nao preservadas.
+        optimal_cost = len(relaxed)
+
+        secondary_cost = None
+
+        if lexicographic:
+            secondary_cost = sum(
+                selector in time_set
+                for selector in relaxed
+            )
+
+            expected_cost = (
+                primary_weight * optimal_cost
+                + secondary_cost
+            )
+        else:
+            expected_cost = optimal_cost
+
+        if weighted_cost != expected_cost:
             raise RuntimeError(
-                "O custo MaxSAT nao corresponde ao "
-                "numero de seletores relaxados."
+                "O custo MaxSAT nao corresponde aos "
+                "seletores relaxados e seus pesos."
             )
 
         return MaxSATRevisionResult(
@@ -100,4 +159,6 @@ class RC2MaxSATRevision:
             optimal_cost=optimal_cost,
             retained_selectors=retained,
             relaxed_selectors=relaxed,
+            secondary_optimal_cost=secondary_cost,
+            weighted_cost=weighted_cost,
         )

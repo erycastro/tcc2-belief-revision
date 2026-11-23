@@ -1,0 +1,4 @@
+﻿family;algorithm_A;algorithm_B;hd_A;hd_B;time_changes_A;time_changes_B;room_changes_A;room_changes_B;changed_sections_A;changed_sections_B;runtime_seconds_A;runtime_seconds_B
+kernel;kernel-reiter;kernel-reiter-lex;4;4;2;0;2;4;1;2;34.957877499982715;33.41879890020937
+partial-meet;partial-meet-reiter;partial-meet-reiter-lex;4;4;0;0;4;4;2;2;58.73489319998771;60.057592700002715
+maxsat;maxsat-rc2;maxsat-rc2-lex;4;4;2;0;2;4;3;3;12.22637900011614;12.488771999953315

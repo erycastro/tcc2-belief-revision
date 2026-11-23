@@ -17,6 +17,7 @@ from timetable_revision.comparison.hamming_distance import (
 from timetable_revision.domain.allocation_beliefs import (
     AllocationBeliefBase,
     AllocationDecisionBeliefBase,
+    TimeAllocationBelief,
 )
 from timetable_revision.domain.allocation_changes import AllocationChange
 from timetable_revision.domain.allocation_perturbations import (
@@ -82,6 +83,8 @@ class AllocationDecisionRevisionPipelineResult:
     hamming_distance: HammingDistanceResult
     changes: tuple[AllocationChange, ...] = ()
     maxsat_optimal_cost: int | None = None
+    maxsat_secondary_optimal_cost: int | None = None
+    maxsat_weighted_cost: int | None = None
 
 
 # ============================================================
@@ -444,9 +447,9 @@ def run_allocation_decision_revision(
         allocations
     )
 
-    # NOVO: filtro aplicado antes da construcao de variaveis
-    # e clausulas SAT. Todos os operadores compartilham o
-    # mesmo dominio temporal filtrado.
+    # Filtro aplicado antes da construcao de variaveis
+    # e clausulas SAT. Todos os operadores compartilham
+    # o mesmo dominio temporal filtrado.
     if max_shift_minutes is not None:
         time_candidates = filter_time_candidates_by_window(
             allocations=allocations,
@@ -518,6 +521,18 @@ def run_allocation_decision_revision(
         None,
     )
 
+    maxsat_secondary_optimal_cost = getattr(
+        revision_result,
+        "secondary_optimal_cost",
+        None,
+    )
+
+    maxsat_weighted_cost = getattr(
+        revision_result,
+        "weighted_cost",
+        None,
+    )
+
     decoder = AllocationDecisionDecoder(
         variable_map,
         professor_candidates,
@@ -583,11 +598,43 @@ def run_allocation_decision_revision(
         hamming_distance=hamming_distance,
         changes=changes,
         maxsat_optimal_cost=maxsat_optimal_cost,
+        maxsat_secondary_optimal_cost=maxsat_secondary_optimal_cost,
+        maxsat_weighted_cost=maxsat_weighted_cost,
     )
 
 
 # ============================================================
-# Funcoes publicas dos tres operadores
+# Adaptador de RC2 lexicografico para crencas de horario
+# ============================================================
+
+class _RC2LexicographicTimeRevision(RC2MaxSATRevision):
+    """Usa a interface existente do pipeline, sem mudar o RC2 padrao.
+
+    O objetivo secundario incide exclusivamente sobre seletores
+    associados a TimeAllocationBelief da solucao inicial.
+    """
+
+    def revise(self, clauses, belief_encoder):
+        time_selectors = tuple(
+            belief_encoder.selector_for(belief)
+            for belief in belief_encoder.belief_base.beliefs
+            if isinstance(belief, TimeAllocationBelief)
+        )
+
+        if not time_selectors:
+            raise ValueError(
+                "A revisao lexicografica requer crencas de horario."
+            )
+
+        return super().revise(
+            clauses,
+            belief_encoder,
+            time_selectors=time_selectors,
+        )
+
+
+# ============================================================
+# Funcoes publicas dos operadores
 # ============================================================
 
 def run_allocation_decision_reiter_kernel_revision(
@@ -654,6 +701,33 @@ def run_allocation_decision_maxsat_revision(
         preferences=preferences,
         perturbations=perturbations,
         operator=RC2MaxSATRevision(),
+        rooms=rooms,
+        original_allocations=original_allocations,
+        max_shift_minutes=max_shift_minutes,
+    )
+
+
+def run_allocation_decision_maxsat_lex_revision(
+    sigaa: pd.DataFrame,
+    preferences: pd.DataFrame,
+    perturbations: tuple[
+        AllocationDecisionPerturbation, ...
+    ],
+    rooms: pd.DataFrame | None = None,
+    original_allocations: pd.DataFrame | None = None,
+    max_shift_minutes: int | None = None,
+) -> AllocationDecisionRevisionPipelineResult:
+    """Minimiza lexicograficamente (HD, mudancas de horario).
+
+    A segunda componente difere da qualidade geral de Lemos.
+    Nao modifica o operador RC2 convencional.
+    """
+
+    return run_allocation_decision_revision(
+        sigaa=sigaa,
+        preferences=preferences,
+        perturbations=perturbations,
+        operator=_RC2LexicographicTimeRevision(),
         rooms=rooms,
         original_allocations=original_allocations,
         max_shift_minutes=max_shift_minutes,
