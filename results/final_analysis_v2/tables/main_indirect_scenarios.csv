@@ -1,0 +1,9 @@
+﻿scenario_id;perturbation_type;perturbation_count;directly_invalidated_beliefs;total_changes;additional_changes;lower_bound_reached;condition
+invalid-room-002;invalid_room;31;57;58;1;False;R13
+invalid-room-003;invalid_room;35;64;65;1;False;R13
+invalid-room-004;invalid_room;34;64;65;1;False;R13
+invalid-room-010;invalid_room;34;61;62;1;False;R13
+invalid-room-016;invalid_room;30;56;58;2;False;R13
+invalid-room-036;invalid_room;26;45;46;1;False;R13
+invalid-room-038;invalid_room;27;51;52;1;False;R13
+invalid-room-042;invalid_room;32;62;63;1;False;R13

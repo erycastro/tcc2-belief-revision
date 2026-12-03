@@ -1,0 +1,4 @@
+﻿scenario_id;seed;disruption_type;perturbation_index;disciplina;turma;dia;inicio;fim;sala
+peak-room-single-001;999001;invalid_room;1;QXD0007;02A;;;;BLOCO 1 - LABORATORIO 3
+peak-room-single-002;999002;invalid_room;1;QXD0259;01A;;;;BLOCO 4 - SALA 3
+peak-room-single-003;999003;invalid_room;1;QXD0245;01A;;;;BLOCO 3 - SALA 1

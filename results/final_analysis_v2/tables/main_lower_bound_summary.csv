@@ -1,0 +1,5 @@
+﻿condition;perturbation_type;scenarios;reached;mean_hd;mean_d0;additional_changes_total
+R13;invalid_room;50;42;53.0;52.82;9
+R13;invalid_time;50;50;44.04;44.04;0
+R22;invalid_room;50;50;53.08;53.08;0
+R22;invalid_time;50;50;44.04;44.04;0

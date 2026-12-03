@@ -1,0 +1,7 @@
+﻿condition;scenario_id;cnf_clauses;cnf_variables
+R13;peak-room-single-001;643433.0;77039.0
+R14;peak-room-single-001;661813.0;82474.0
+R14;peak-room-single-002;661813.0;82474.0
+R13;peak-room-single-002;643433.0;77039.0
+R13;peak-room-single-003;643433.0;77039.0
+R14;peak-room-single-003;661813.0;82474.0

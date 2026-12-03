@@ -1,0 +1,73 @@
+﻿condition;scenario_id;stage;check;status;details;time_changes_avoided
+R13;peak-room-single-001;1;common_primary_optimum;ok;[4];
+R13;peak-room-single-001;1;common_lex_optimum;ok;[(4, 0)];
+R13;peak-room-single-001;1;feasibility_consistency;ok;['solved', 'solved', 'solved', 'solved', 'solved', 'solved'];
+R13;peak-room-single-001;1;paired_A_B_kernel;ok;A=(4,2), B=(4,0);2.0
+R13;peak-room-single-001;1;paired_A_B_partial-meet;ok;A=(4,0), B=(4,0);0.0
+R13;peak-room-single-001;1;paired_A_B_maxsat;ok;A=(4,2), B=(4,0);2.0
+R13;peak-room-single-001;1;theoretical_prediction_kernel-reiter;ok;"Esperado: HD >= 4; observado: HD=4, T=2, R=2, P=0";
+R13;peak-room-single-001;1;theoretical_prediction_kernel-reiter-lex;ok;"Esperado: HD >= 4; observado: HD=4, T=0, R=4, P=0";
+R13;peak-room-single-001;1;theoretical_prediction_partial-meet-reiter;ok;"Esperado: HD >= 4; observado: HD=4, T=0, R=4, P=0";
+R13;peak-room-single-001;1;theoretical_prediction_partial-meet-reiter-lex;ok;"Esperado: HD >= 4; observado: HD=4, T=0, R=4, P=0";
+R13;peak-room-single-001;1;theoretical_prediction_maxsat-rc2;ok;"Esperado: HD >= 4; observado: HD=4, T=2, R=2, P=0";
+R13;peak-room-single-001;1;theoretical_prediction_maxsat-rc2-lex;ok;"Esperado: HD >= 4; observado: HD=4, T=0, R=4, P=0";
+R14;peak-room-single-001;1;common_primary_optimum;ok;[2];
+R14;peak-room-single-001;1;common_lex_optimum;ok;[(2, 0)];
+R14;peak-room-single-001;1;feasibility_consistency;ok;['solved', 'solved', 'solved', 'solved', 'solved', 'solved'];
+R14;peak-room-single-001;1;paired_A_B_kernel;ok;A=(2,0), B=(2,0);0.0
+R14;peak-room-single-001;1;paired_A_B_partial-meet;ok;A=(2,0), B=(2,0);0.0
+R14;peak-room-single-001;1;paired_A_B_maxsat;ok;A=(2,0), B=(2,0);0.0
+R14;peak-room-single-001;1;theoretical_prediction_kernel-reiter;ok;"Esperado: HD=2, T=0, R=2, P=0; observado: HD=2, T=0, R=2, P=0";
+R14;peak-room-single-001;1;theoretical_prediction_kernel-reiter-lex;ok;"Esperado: HD=2, T=0, R=2, P=0; observado: HD=2, T=0, R=2, P=0";
+R14;peak-room-single-001;1;theoretical_prediction_partial-meet-reiter;ok;"Esperado: HD=2, T=0, R=2, P=0; observado: HD=2, T=0, R=2, P=0";
+R14;peak-room-single-001;1;theoretical_prediction_partial-meet-reiter-lex;ok;"Esperado: HD=2, T=0, R=2, P=0; observado: HD=2, T=0, R=2, P=0";
+R14;peak-room-single-001;1;theoretical_prediction_maxsat-rc2;ok;"Esperado: HD=2, T=0, R=2, P=0; observado: HD=2, T=0, R=2, P=0";
+R14;peak-room-single-001;1;theoretical_prediction_maxsat-rc2-lex;ok;"Esperado: HD=2, T=0, R=2, P=0; observado: HD=2, T=0, R=2, P=0";
+R13;peak-room-single-002;2;common_primary_optimum;ok;[4];
+R13;peak-room-single-002;2;common_lex_optimum;ok;[(4, 0)];
+R13;peak-room-single-002;2;feasibility_consistency;ok;['solved', 'solved', 'solved', 'solved', 'solved', 'solved'];
+R13;peak-room-single-002;2;paired_A_B_kernel;ok;A=(4,2), B=(4,0);2.0
+R13;peak-room-single-002;2;paired_A_B_partial-meet;ok;A=(4,0), B=(4,0);0.0
+R13;peak-room-single-002;2;paired_A_B_maxsat;ok;A=(4,2), B=(4,0);2.0
+R13;peak-room-single-002;2;theoretical_prediction_kernel-reiter;ok;"Esperado: HD >= 4; observado: HD=4, T=2, R=2, P=0";
+R13;peak-room-single-002;2;theoretical_prediction_kernel-reiter-lex;ok;"Esperado: HD >= 4; observado: HD=4, T=0, R=4, P=0";
+R13;peak-room-single-002;2;theoretical_prediction_partial-meet-reiter;ok;"Esperado: HD >= 4; observado: HD=4, T=0, R=4, P=0";
+R13;peak-room-single-002;2;theoretical_prediction_partial-meet-reiter-lex;ok;"Esperado: HD >= 4; observado: HD=4, T=0, R=4, P=0";
+R13;peak-room-single-002;2;theoretical_prediction_maxsat-rc2;ok;"Esperado: HD >= 4; observado: HD=4, T=2, R=2, P=0";
+R13;peak-room-single-002;2;theoretical_prediction_maxsat-rc2-lex;ok;"Esperado: HD >= 4; observado: HD=4, T=0, R=4, P=0";
+R14;peak-room-single-002;2;common_primary_optimum;ok;[2];
+R14;peak-room-single-002;2;common_lex_optimum;ok;[(2, 0)];
+R14;peak-room-single-002;2;feasibility_consistency;ok;['solved', 'solved', 'solved', 'solved', 'solved', 'solved'];
+R14;peak-room-single-002;2;paired_A_B_kernel;ok;A=(2,0), B=(2,0);0.0
+R14;peak-room-single-002;2;paired_A_B_partial-meet;ok;A=(2,0), B=(2,0);0.0
+R14;peak-room-single-002;2;paired_A_B_maxsat;ok;A=(2,0), B=(2,0);0.0
+R14;peak-room-single-002;2;theoretical_prediction_kernel-reiter;ok;"Esperado: HD=2, T=0, R=2, P=0; observado: HD=2, T=0, R=2, P=0";
+R14;peak-room-single-002;2;theoretical_prediction_kernel-reiter-lex;ok;"Esperado: HD=2, T=0, R=2, P=0; observado: HD=2, T=0, R=2, P=0";
+R14;peak-room-single-002;2;theoretical_prediction_partial-meet-reiter;ok;"Esperado: HD=2, T=0, R=2, P=0; observado: HD=2, T=0, R=2, P=0";
+R14;peak-room-single-002;2;theoretical_prediction_partial-meet-reiter-lex;ok;"Esperado: HD=2, T=0, R=2, P=0; observado: HD=2, T=0, R=2, P=0";
+R14;peak-room-single-002;2;theoretical_prediction_maxsat-rc2;ok;"Esperado: HD=2, T=0, R=2, P=0; observado: HD=2, T=0, R=2, P=0";
+R14;peak-room-single-002;2;theoretical_prediction_maxsat-rc2-lex;ok;"Esperado: HD=2, T=0, R=2, P=0; observado: HD=2, T=0, R=2, P=0";
+R13;peak-room-single-003;2;common_primary_optimum;ok;[4];
+R13;peak-room-single-003;2;common_lex_optimum;ok;[(4, 0)];
+R13;peak-room-single-003;2;feasibility_consistency;ok;['solved', 'solved', 'solved', 'solved', 'solved', 'solved'];
+R13;peak-room-single-003;2;paired_A_B_kernel;ok;A=(4,2), B=(4,0);2.0
+R13;peak-room-single-003;2;paired_A_B_partial-meet;ok;A=(4,0), B=(4,0);0.0
+R13;peak-room-single-003;2;paired_A_B_maxsat;ok;A=(4,1), B=(4,0);1.0
+R13;peak-room-single-003;2;theoretical_prediction_kernel-reiter;ok;"Esperado: HD >= 4; observado: HD=4, T=2, R=2, P=0";
+R13;peak-room-single-003;2;theoretical_prediction_kernel-reiter-lex;ok;"Esperado: HD >= 4; observado: HD=4, T=0, R=4, P=0";
+R13;peak-room-single-003;2;theoretical_prediction_partial-meet-reiter;ok;"Esperado: HD >= 4; observado: HD=4, T=0, R=4, P=0";
+R13;peak-room-single-003;2;theoretical_prediction_partial-meet-reiter-lex;ok;"Esperado: HD >= 4; observado: HD=4, T=0, R=4, P=0";
+R13;peak-room-single-003;2;theoretical_prediction_maxsat-rc2;ok;"Esperado: HD >= 4; observado: HD=4, T=1, R=3, P=0";
+R13;peak-room-single-003;2;theoretical_prediction_maxsat-rc2-lex;ok;"Esperado: HD >= 4; observado: HD=4, T=0, R=4, P=0";
+R14;peak-room-single-003;2;common_primary_optimum;ok;[2];
+R14;peak-room-single-003;2;common_lex_optimum;ok;[(2, 0)];
+R14;peak-room-single-003;2;feasibility_consistency;ok;['solved', 'solved', 'solved', 'solved', 'solved', 'solved'];
+R14;peak-room-single-003;2;paired_A_B_kernel;ok;A=(2,0), B=(2,0);0.0
+R14;peak-room-single-003;2;paired_A_B_partial-meet;ok;A=(2,0), B=(2,0);0.0
+R14;peak-room-single-003;2;paired_A_B_maxsat;ok;A=(2,0), B=(2,0);0.0
+R14;peak-room-single-003;2;theoretical_prediction_kernel-reiter;ok;"Esperado: HD=2, T=0, R=2, P=0; observado: HD=2, T=0, R=2, P=0";
+R14;peak-room-single-003;2;theoretical_prediction_kernel-reiter-lex;ok;"Esperado: HD=2, T=0, R=2, P=0; observado: HD=2, T=0, R=2, P=0";
+R14;peak-room-single-003;2;theoretical_prediction_partial-meet-reiter;ok;"Esperado: HD=2, T=0, R=2, P=0; observado: HD=2, T=0, R=2, P=0";
+R14;peak-room-single-003;2;theoretical_prediction_partial-meet-reiter-lex;ok;"Esperado: HD=2, T=0, R=2, P=0; observado: HD=2, T=0, R=2, P=0";
+R14;peak-room-single-003;2;theoretical_prediction_maxsat-rc2;ok;"Esperado: HD=2, T=0, R=2, P=0; observado: HD=2, T=0, R=2, P=0";
+R14;peak-room-single-003;2;theoretical_prediction_maxsat-rc2-lex;ok;"Esperado: HD=2, T=0, R=2, P=0; observado: HD=2, T=0, R=2, P=0";

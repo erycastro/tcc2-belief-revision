@@ -1,0 +1,1201 @@
+﻿condition;scenario_id;perturbation_type;stage;recorded_runs;check;status;compared_runs;expected_runs;complete_comparison;details;time_changes_avoided;runtime_delta_B_minus_A
+R22;invalid-time-047;invalid_time;pilot;6;common_primary_optimum;ok;6;6;True;[50];;
+R22;invalid-time-047;invalid_time;pilot;6;common_lex_optimum;ok;3;3;True;[(50, 50)];;
+R22;invalid-time-047;invalid_time;pilot;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-047;invalid_time;pilot;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.03450949999933073
+R22;invalid-time-047;invalid_time;pilot;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.4585534000016196
+R22;invalid-time-047;invalid_time;pilot;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.03242619999946328
+R22;invalid-room-039;invalid_room;pilot;6;common_primary_optimum;ok;6;6;True;[62];;
+R22;invalid-room-039;invalid_room;pilot;6;common_lex_optimum;ok;3;3;True;[(62, 0)];;
+R22;invalid-room-039;invalid_room;pilot;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-039;invalid_room;pilot;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.5806336000005103
+R22;invalid-room-039;invalid_room;pilot;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.15229750000071363
+R22;invalid-room-039;invalid_room;pilot;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.07642840000153228
+R13;invalid-time-046;invalid_time;pilot;6;common_primary_optimum;ok;6;6;True;[44];;
+R13;invalid-time-046;invalid_time;pilot;6;common_lex_optimum;ok;3;3;True;[(44, 44)];;
+R13;invalid-time-046;invalid_time;pilot;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-046;invalid_time;pilot;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.10894389999884879
+R13;invalid-time-046;invalid_time;pilot;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.042857899998125504
+R13;invalid-time-046;invalid_time;pilot;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.15751880000061647
+R13;invalid-room-029;invalid_room;pilot;6;common_primary_optimum;ok;6;6;True;[47];;
+R13;invalid-room-029;invalid_room;pilot;6;common_lex_optimum;ok;3;3;True;[(47, 0)];;
+R13;invalid-room-029;invalid_room;pilot;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-029;invalid_room;pilot;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.3406256000016583
+R13;invalid-room-029;invalid_room;pilot;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.27860449999934644
+R13;invalid-room-029;invalid_room;pilot;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.311205299998619
+R13;invalid-time-049;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[50];;
+R13;invalid-time-049;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(50, 50)];;
+R13;invalid-time-049;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-049;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.8489371000014216
+R13;invalid-time-049;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.04341529999874183
+R13;invalid-time-049;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.10113209999872197
+R13;invalid-time-029;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[50];;
+R13;invalid-time-029;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(50, 50)];;
+R13;invalid-time-029;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-029;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.1390289999999368
+R13;invalid-time-029;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.3613898999974481
+R13;invalid-time-029;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.0016183000007004011
+R13;invalid-room-005;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[67];;
+R13;invalid-room-005;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(67, 0)];;
+R13;invalid-room-005;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-005;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.24297909999950207
+R13;invalid-room-005;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.1562658000002557
+R13;invalid-room-005;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.0007845000000088476
+R22;invalid-room-042;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[62];;
+R22;invalid-room-042;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(62, 0)];;
+R22;invalid-room-042;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-042;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.3458622000016476
+R22;invalid-room-042;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.21301709999897867
+R22;invalid-room-042;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.5335962999997719
+R13;invalid-room-041;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[63];;
+R13;invalid-room-041;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(63, 0)];;
+R13;invalid-room-041;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-041;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.01967740000145568
+R13;invalid-room-041;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.16154760000063106
+R13;invalid-room-041;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.029417000001558335
+R13;invalid-time-025;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[33];;
+R13;invalid-time-025;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(33, 33)];;
+R13;invalid-time-025;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-025;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.0036854999998467974
+R13;invalid-time-025;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.11542470000131289
+R13;invalid-time-025;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.08192220000091766
+R13;invalid-time-039;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[39];;
+R13;invalid-time-039;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(39, 39)];;
+R13;invalid-time-039;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-039;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.026744000000689994
+R13;invalid-time-039;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.17357579999952577
+R13;invalid-time-039;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.05924319999940053
+R22;invalid-room-034;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[48];;
+R22;invalid-room-034;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(48, 0)];;
+R22;invalid-room-034;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-034;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.05628009999963979
+R22;invalid-room-034;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.033479499999884865
+R22;invalid-room-034;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.007491999998819665
+R22;invalid-time-020;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[46];;
+R22;invalid-time-020;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(46, 46)];;
+R22;invalid-time-020;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-020;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.25261629999840807
+R22;invalid-time-020;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.4392107000003307
+R22;invalid-time-020;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.05779839999922842
+R22;invalid-time-036;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[37];;
+R22;invalid-time-036;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(37, 37)];;
+R22;invalid-time-036;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-036;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.22880930000064836
+R22;invalid-time-036;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.13958670000101847
+R22;invalid-time-036;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.05799440000009781
+R22;invalid-time-001;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[46];;
+R22;invalid-time-001;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(46, 46)];;
+R22;invalid-time-001;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-001;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.14122969999880297
+R22;invalid-time-001;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.3318794999995589
+R22;invalid-time-001;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.006620499998462037
+R13;invalid-room-009;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[52];;
+R13;invalid-room-009;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(52, 0)];;
+R13;invalid-room-009;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-009;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-1.1007951999999932
+R13;invalid-room-009;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.4100509999989299
+R13;invalid-room-009;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.11013420000017504
+R22;invalid-room-010;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[62];;
+R22;invalid-room-010;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(62, 0)];;
+R22;invalid-room-010;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-010;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.03527629999916826
+R22;invalid-room-010;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.18232530000022962
+R22;invalid-room-010;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.36684670000067854
+R13;invalid-time-016;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[41];;
+R13;invalid-time-016;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(41, 41)];;
+R13;invalid-time-016;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-016;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.9465545999992173
+R13;invalid-time-016;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.05943260000094597
+R13;invalid-time-016;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.2753221000002668
+R22;invalid-room-015;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[59];;
+R22;invalid-room-015;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(59, 0)];;
+R22;invalid-room-015;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-015;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.47544229999948584
+R22;invalid-room-015;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.12096710000150779
+R22;invalid-room-015;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.37794229999963136
+R13;invalid-room-031;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[54];;
+R13;invalid-room-031;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(54, 0)];;
+R13;invalid-room-031;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-031;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.1655174999996234
+R13;invalid-room-031;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.010177799998928094
+R13;invalid-room-031;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.056188699998529046
+R22;invalid-time-002;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[36];;
+R22;invalid-time-002;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(36, 36)];;
+R22;invalid-time-002;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-002;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.45866709999972954
+R22;invalid-time-002;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.5990731000001688
+R22;invalid-time-002;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.5415802000006806
+R13;invalid-room-042;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[63];;
+R13;invalid-room-042;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(63, 0)];;
+R13;invalid-room-042;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-042;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;1.0;-0.3645308000013756
+R13;invalid-room-042;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.3215925000004063
+R13;invalid-room-042;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;1.0;0.10015910000038275
+R22;invalid-time-030;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[43];;
+R22;invalid-time-030;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(43, 43)];;
+R22;invalid-time-030;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-030;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.17889540000032866
+R22;invalid-time-030;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.055378400000336114
+R22;invalid-time-030;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.13929600000119535
+R22;invalid-room-027;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[53];;
+R22;invalid-room-027;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(53, 0)];;
+R22;invalid-room-027;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-027;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-1.3439472000009118
+R22;invalid-room-027;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-2.3056216000004497
+R22;invalid-room-027;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.14274870000008377
+R13;invalid-room-026;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[51];;
+R13;invalid-room-026;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(51, 0)];;
+R13;invalid-room-026;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-026;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.270846999999776
+R13;invalid-room-026;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.13891769999827375
+R13;invalid-room-026;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.4198183999978937
+R13;invalid-room-043;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[66];;
+R13;invalid-room-043;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(66, 0)];;
+R13;invalid-room-043;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-043;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.20056879999901867
+R13;invalid-room-043;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.02821829999993497
+R13;invalid-room-043;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.07315500000004249
+R22;invalid-time-004;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[36];;
+R22;invalid-time-004;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(36, 36)];;
+R22;invalid-time-004;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-004;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.1725828000016918
+R22;invalid-time-004;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.5704152999987855
+R22;invalid-time-004;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.3394600999999966
+R13;invalid-time-027;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[43];;
+R13;invalid-time-027;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(43, 43)];;
+R13;invalid-time-027;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-027;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.01965370000107214
+R13;invalid-time-027;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.22369179999986954
+R13;invalid-time-027;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.0767003000000841
+R13;invalid-time-047;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[50];;
+R13;invalid-time-047;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(50, 50)];;
+R13;invalid-time-047;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-047;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.08873459999995248
+R13;invalid-time-047;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.16821369999888702
+R13;invalid-time-047;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.06962680000106047
+R22;invalid-room-044;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[47];;
+R22;invalid-room-044;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(47, 0)];;
+R22;invalid-room-044;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-044;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;1.3313674999990326
+R22;invalid-room-044;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.07710829999996349
+R22;invalid-room-044;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.6183390000005602
+R13;invalid-time-017;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[39];;
+R13;invalid-time-017;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(39, 39)];;
+R13;invalid-time-017;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-017;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.01958120000017516
+R13;invalid-time-017;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.23359909999999218
+R13;invalid-time-017;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.34095739999975194
+R22;invalid-room-043;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[68];;
+R22;invalid-room-043;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(68, 0)];;
+R22;invalid-room-043;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-043;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.04752510000071197
+R22;invalid-room-043;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.07070970000131638
+R22;invalid-room-043;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.36035070000070846
+R13;invalid-time-018;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[54];;
+R13;invalid-time-018;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(54, 54)];;
+R13;invalid-time-018;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-018;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.10146290000011504
+R13;invalid-time-018;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.044785800000681775
+R13;invalid-time-018;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.08547590000125638
+R13;invalid-room-028;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[53];;
+R13;invalid-room-028;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(53, 0)];;
+R13;invalid-room-028;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-028;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.06493829999999434
+R13;invalid-room-028;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.20150830000056885
+R13;invalid-room-028;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.027653799999825424
+R13;invalid-time-033;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[53];;
+R13;invalid-time-033;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(53, 53)];;
+R13;invalid-time-033;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-033;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.3561054999991029
+R13;invalid-time-033;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.09678969999913534
+R13;invalid-time-033;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.13016249999964202
+R13;invalid-room-037;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[37];;
+R13;invalid-room-037;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(37, 0)];;
+R13;invalid-room-037;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-037;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.0526413000006869
+R13;invalid-room-037;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.10572709999905783
+R13;invalid-room-037;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.025131900001724716
+R22;invalid-time-043;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[57];;
+R22;invalid-time-043;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(57, 57)];;
+R22;invalid-time-043;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-043;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.04502599999977974
+R22;invalid-time-043;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.011351600000125472
+R22;invalid-time-043;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.04664440000124159
+R22;invalid-room-013;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[56];;
+R22;invalid-room-013;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(56, 0)];;
+R22;invalid-room-013;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-013;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.12737050000032468
+R22;invalid-room-013;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.4016113999987283
+R22;invalid-room-013;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.014473000001089531
+R22;invalid-time-049;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[50];;
+R22;invalid-time-049;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(50, 50)];;
+R22;invalid-time-049;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-049;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.01730179999867687
+R22;invalid-time-049;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.3693803999994998
+R22;invalid-time-049;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.4603294000007736
+R22;invalid-room-025;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[66];;
+R22;invalid-room-025;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(66, 0)];;
+R22;invalid-room-025;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-025;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.8274390000005951
+R22;invalid-room-025;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.05619649999971443
+R22;invalid-room-025;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.29615929999999935
+R13;invalid-time-021;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[42];;
+R13;invalid-time-021;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(42, 42)];;
+R13;invalid-time-021;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-021;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.333021500000541
+R13;invalid-time-021;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.17333050000161165
+R13;invalid-time-021;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.014291600000433391
+R13;invalid-room-014;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[53];;
+R13;invalid-room-014;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(53, 0)];;
+R13;invalid-room-014;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-014;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.2190472000020236
+R13;invalid-room-014;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.32907499999964784
+R13;invalid-room-014;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.013862300000255345
+R13;invalid-time-005;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[41];;
+R13;invalid-time-005;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(41, 41)];;
+R13;invalid-time-005;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-005;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.48254330000054324
+R13;invalid-time-005;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.12207889999990584
+R13;invalid-time-005;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.32501310000043304
+R13;invalid-room-050;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[67];;
+R13;invalid-room-050;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(67, 0)];;
+R13;invalid-room-050;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-050;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.6129080999999132
+R13;invalid-room-050;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.2902150999980222
+R13;invalid-room-050;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.14053659999990487
+R22;invalid-room-014;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[56];;
+R22;invalid-room-014;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(56, 0)];;
+R22;invalid-room-014;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-014;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;1.8397172000004502
+R22;invalid-room-014;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.5745757999993657
+R22;invalid-room-014;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.8350833000004059
+R22;invalid-room-024;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[33];;
+R22;invalid-room-024;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(33, 0)];;
+R22;invalid-room-024;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-024;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.8931178000002546
+R22;invalid-room-024;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.3341029000002891
+R22;invalid-room-024;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.44343799999842304
+R13;invalid-time-006;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[39];;
+R13;invalid-time-006;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(39, 39)];;
+R13;invalid-time-006;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-006;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.015494799999942188
+R13;invalid-time-006;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.2349117000012484
+R13;invalid-time-006;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.10296349999953236
+R22;invalid-time-011;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[41];;
+R22;invalid-time-011;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(41, 41)];;
+R22;invalid-time-011;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-011;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.05030850000002829
+R22;invalid-time-011;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.01493289999962144
+R22;invalid-time-011;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.17003720000138856
+R13;invalid-room-024;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[33];;
+R13;invalid-room-024;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(33, 0)];;
+R13;invalid-room-024;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-024;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.07247950000237324
+R13;invalid-room-024;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.2728138000020408
+R13;invalid-room-024;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.12086859999726585
+R13;invalid-room-015;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[59];;
+R13;invalid-room-015;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(59, 0)];;
+R13;invalid-room-015;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-015;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.0002398999968136195
+R13;invalid-room-015;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.13951990000350634
+R13;invalid-room-015;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.21826309999960358
+R13;invalid-time-030;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[43];;
+R13;invalid-time-030;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(43, 43)];;
+R13;invalid-time-030;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-030;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.24729520000255434
+R13;invalid-time-030;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.23246370000197203
+R13;invalid-time-030;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.37390660000164644
+R13;invalid-time-036;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[37];;
+R13;invalid-time-036;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(37, 37)];;
+R13;invalid-time-036;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-036;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.2511298000026727
+R13;invalid-time-036;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.0288113999995403
+R13;invalid-time-036;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.09719720000066445
+R22;invalid-time-042;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[41];;
+R22;invalid-time-042;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(41, 41)];;
+R22;invalid-time-042;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-042;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.21260089999850607
+R22;invalid-time-042;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.03868030000012368
+R22;invalid-time-042;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.08400830000027781
+R13;invalid-room-030;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[35];;
+R13;invalid-room-030;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(35, 0)];;
+R13;invalid-room-030;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-030;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.35885810000036145
+R13;invalid-room-030;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.1782442000003357
+R13;invalid-room-030;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.06343160000324133
+R22;invalid-time-003;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[33];;
+R22;invalid-time-003;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(33, 33)];;
+R22;invalid-time-003;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-003;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.029197799998655682
+R22;invalid-time-003;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.25817790000292007
+R22;invalid-time-003;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.1629008000018075
+R13;invalid-room-016;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[58];;
+R13;invalid-room-016;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(58, 0)];;
+R13;invalid-room-016;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-016;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;2.0;1.062874200000806
+R13;invalid-room-016;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-3.889959500000259
+R13;invalid-room-016;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;1.0;0.15863090000129887
+R13;invalid-room-044;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[44];;
+R13;invalid-room-044;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(44, 0)];;
+R13;invalid-room-044;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-044;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.16408049999881769
+R13;invalid-room-044;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.025270999994972954
+R13;invalid-room-044;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.45530389999839826
+R22;invalid-room-008;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[54];;
+R22;invalid-room-008;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(54, 0)];;
+R22;invalid-room-008;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-008;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.4930781000002753
+R22;invalid-room-008;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.223207300001377
+R22;invalid-room-008;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.18324099999881582
+R13;invalid-room-013;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[58];;
+R13;invalid-room-013;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(58, 0)];;
+R13;invalid-room-013;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-013;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.838245700000698
+R13;invalid-room-013;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.23952959999951418
+R13;invalid-room-013;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.5283656000028714
+R22;invalid-time-022;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[57];;
+R22;invalid-time-022;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(57, 57)];;
+R22;invalid-time-022;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-022;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.28081359999850974
+R22;invalid-time-022;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.33208789999844157
+R22;invalid-time-022;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.3597684999986086
+R13;invalid-time-041;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[52];;
+R13;invalid-time-041;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(52, 52)];;
+R13;invalid-time-041;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-041;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.3919821999988926
+R13;invalid-time-041;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.27097569999750704
+R13;invalid-time-041;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.37250919999860344
+R13;invalid-room-023;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[50];;
+R13;invalid-room-023;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(50, 0)];;
+R13;invalid-room-023;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-023;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.24379380000027595
+R13;invalid-room-023;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.029423800002405187
+R13;invalid-room-023;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.24559180000505876
+R22;invalid-room-031;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[54];;
+R22;invalid-room-031;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(54, 0)];;
+R22;invalid-room-031;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-031;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.020446400001674192
+R22;invalid-room-031;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.48725980000017444
+R22;invalid-room-031;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.10024650000195834
+R13;invalid-room-032;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[46];;
+R13;invalid-room-032;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(46, 0)];;
+R13;invalid-room-032;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-032;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.3550130000039644
+R13;invalid-room-032;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.19095610000294982
+R13;invalid-room-032;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.0019504000010783784
+R22;invalid-room-048;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[58];;
+R22;invalid-room-048;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(58, 0)];;
+R22;invalid-room-048;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-048;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;2.077251000002434
+R22;invalid-room-048;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.18452860000252258
+R22;invalid-room-048;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.05292840000038268
+R22;invalid-room-020;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[55];;
+R22;invalid-room-020;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(55, 0)];;
+R22;invalid-room-020;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-020;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.14431560000230093
+R22;invalid-room-020;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.059820799997396534
+R22;invalid-room-020;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.23366470000109985
+R22;invalid-room-029;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[47];;
+R22;invalid-room-029;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(47, 0)];;
+R22;invalid-room-029;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-029;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.01322240000081365
+R22;invalid-room-029;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.22908499999903142
+R22;invalid-room-029;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.450692499995057
+R13;invalid-time-034;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[37];;
+R13;invalid-time-034;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(37, 37)];;
+R13;invalid-time-034;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-034;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.26607919999878504
+R13;invalid-time-034;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.3068015999997442
+R13;invalid-time-034;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.002302699998836033
+R22;invalid-time-039;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[39];;
+R22;invalid-time-039;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(39, 39)];;
+R22;invalid-time-039;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-039;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.9481759999980568
+R22;invalid-time-039;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.48811559999739984
+R22;invalid-time-039;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.12143740000101388
+R13;invalid-time-014;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[46];;
+R13;invalid-time-014;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(46, 46)];;
+R13;invalid-time-014;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-014;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.4077910999985761
+R13;invalid-time-014;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.04607630000100471
+R13;invalid-time-014;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.001406600003974745
+R13;invalid-time-009;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[42];;
+R13;invalid-time-009;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(42, 42)];;
+R13;invalid-time-009;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-009;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.8061570000027132
+R13;invalid-time-009;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.043919399999140296
+R13;invalid-time-009;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.00727770000230521
+R13;invalid-time-050;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[42];;
+R13;invalid-time-050;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(42, 42)];;
+R13;invalid-time-050;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-050;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.9631335999984003
+R13;invalid-time-050;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.13986770000337856
+R13;invalid-time-050;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.17603930000041146
+R13;invalid-time-004;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[36];;
+R13;invalid-time-004;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(36, 36)];;
+R13;invalid-time-004;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-004;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.03033059999870602
+R13;invalid-time-004;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.04434869999749935
+R13;invalid-time-004;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.09435039999516448
+R13;invalid-room-038;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[52];;
+R13;invalid-room-038;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(52, 0)];;
+R13;invalid-room-038;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-038;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;1.0;1.0226370000018505
+R13;invalid-room-038;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.4581919000011112
+R13;invalid-room-038;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;1.0;-0.4129676999982621
+R22;invalid-room-026;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[48];;
+R22;invalid-room-026;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(48, 0)];;
+R22;invalid-room-026;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-026;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.9739936999976635
+R22;invalid-room-026;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.19249370000397903
+R22;invalid-room-026;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.1881950000024517
+R22;invalid-room-050;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[67];;
+R22;invalid-room-050;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(67, 0)];;
+R22;invalid-room-050;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-050;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.6368385000023409
+R22;invalid-room-050;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;1.3411881999963953
+R22;invalid-room-050;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.5235410999994201
+R22;invalid-room-002;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[59];;
+R22;invalid-room-002;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(59, 0)];;
+R22;invalid-room-002;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-002;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-1.504217300000164
+R22;invalid-room-002;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;1.1004415000024892
+R22;invalid-room-002;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.7832247000042116
+R22;invalid-time-045;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[44];;
+R22;invalid-time-045;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(44, 44)];;
+R22;invalid-time-045;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-045;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.5377960999976494
+R22;invalid-time-045;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.4885833000007551
+R22;invalid-time-045;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.3420374000015727
+R22;invalid-room-021;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[33];;
+R22;invalid-room-021;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(33, 0)];;
+R22;invalid-room-021;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-021;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.4853597000001173
+R22;invalid-room-021;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.7718233999985387
+R22;invalid-room-021;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.973532799998793
+R13;invalid-room-046;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[57];;
+R13;invalid-room-046;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(57, 0)];;
+R13;invalid-room-046;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-046;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.05361559999801102
+R13;invalid-room-046;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-1.2461082999980135
+R13;invalid-room-046;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.138693200002308
+R22;invalid-time-012;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[50];;
+R22;invalid-time-012;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(50, 50)];;
+R22;invalid-time-012;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-012;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.08290040000065346
+R22;invalid-time-012;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.05146919999970123
+R22;invalid-time-012;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.14410929999576183
+R22;invalid-time-033;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[53];;
+R22;invalid-time-033;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(53, 53)];;
+R22;invalid-time-033;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-033;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.44795589999921503
+R22;invalid-time-033;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.20245950000025914
+R22;invalid-time-033;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.26545289999921806
+R13;invalid-room-021;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[35];;
+R13;invalid-room-021;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(35, 0)];;
+R13;invalid-room-021;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-021;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.3664822000027925
+R13;invalid-room-021;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.027545199998712633
+R13;invalid-room-021;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.09446620000016992
+R13;invalid-room-004;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[65];;
+R13;invalid-room-004;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(65, 0)];;
+R13;invalid-room-004;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-004;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;1.0;-0.8888659000003827
+R13;invalid-room-004;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.12185020000106306
+R13;invalid-room-004;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;1.0;0.5292647000023862
+R22;invalid-time-019;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[39];;
+R22;invalid-time-019;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(39, 39)];;
+R22;invalid-time-019;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-019;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.14527799999996205
+R22;invalid-time-019;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.04629379999823868
+R22;invalid-time-019;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.09224339999855147
+R22;invalid-room-038;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[48];;
+R22;invalid-room-038;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(48, 0)];;
+R22;invalid-room-038;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-038;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.005758299997978611
+R22;invalid-room-038;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.009688800000731135
+R22;invalid-room-038;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.12992109999686363
+R13;invalid-room-003;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[65];;
+R13;invalid-room-003;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(65, 0)];;
+R13;invalid-room-003;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-003;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;1.0;-0.06505389999801992
+R13;invalid-room-003;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.046629699998447904
+R13;invalid-room-003;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;1.0;0.01813830000173766
+R13;invalid-time-043;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[57];;
+R13;invalid-time-043;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(57, 57)];;
+R13;invalid-time-043;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-043;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.7219207999987702
+R13;invalid-time-043;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.0331374000015785
+R13;invalid-time-043;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.10576850000143168
+R22;invalid-time-026;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[48];;
+R22;invalid-time-026;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(48, 48)];;
+R22;invalid-time-026;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-026;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.0017577999969944358
+R22;invalid-time-026;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.9291245000022172
+R22;invalid-time-026;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.3033071999998356
+R13;invalid-time-013;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[41];;
+R13;invalid-time-013;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(41, 41)];;
+R13;invalid-time-013;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-013;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.026912700002867496
+R13;invalid-time-013;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.2100544999993872
+R13;invalid-time-013;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.2065197999982047
+R13;invalid-time-042;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[41];;
+R13;invalid-time-042;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(41, 41)];;
+R13;invalid-time-042;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-042;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.02352249999967171
+R13;invalid-time-042;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.2589137000031769
+R13;invalid-time-042;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.21369830000185175
+R13;invalid-time-040;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[30];;
+R13;invalid-time-040;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(30, 30)];;
+R13;invalid-time-040;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-040;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.6349274000021978
+R13;invalid-time-040;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.6907384999976784
+R13;invalid-time-040;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.11728669999865815
+R22;invalid-time-028;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[43];;
+R22;invalid-time-028;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(43, 43)];;
+R22;invalid-time-028;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-028;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.8011914999988221
+R22;invalid-time-028;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;1.2071654999999737
+R22;invalid-time-028;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.5132436999992933
+R22;invalid-room-028;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[51];;
+R22;invalid-room-028;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(51, 0)];;
+R22;invalid-room-028;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-028;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.1212082999991253
+R22;invalid-room-028;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.1896468000013556
+R22;invalid-room-028;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.1987105000007432
+R22;invalid-room-007;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[51];;
+R22;invalid-room-007;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(51, 0)];;
+R22;invalid-room-007;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-007;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.1202990999991016
+R22;invalid-room-007;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.2375467000019853
+R22;invalid-room-007;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.6082765999999538
+R13;invalid-room-006;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[32];;
+R13;invalid-room-006;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(32, 0)];;
+R13;invalid-room-006;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-006;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.0965241000012611
+R13;invalid-room-006;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.09450409999772091
+R13;invalid-room-006;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.27598910000233445
+R13;invalid-time-011;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[41];;
+R13;invalid-time-011;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(41, 41)];;
+R13;invalid-time-011;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-011;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.1597066000031191
+R13;invalid-time-011;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.1658062999995309
+R13;invalid-time-011;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.17419100000188337
+R22;invalid-time-025;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[33];;
+R22;invalid-time-025;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(33, 33)];;
+R22;invalid-time-025;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-025;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.06454919999669073
+R22;invalid-time-025;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.585026700002345
+R22;invalid-time-025;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.060579900004086085
+R22;invalid-room-022;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[61];;
+R22;invalid-room-022;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(61, 0)];;
+R22;invalid-room-022;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-022;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.15325079999820446
+R22;invalid-room-022;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.03520310000021709
+R22;invalid-room-022;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.062179300002753735
+R13;invalid-time-045;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[44];;
+R13;invalid-time-045;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(44, 44)];;
+R13;invalid-time-045;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-045;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.05600330000015674
+R13;invalid-time-045;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.09732309999890276
+R13;invalid-time-045;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.040909899995313026
+R22;invalid-time-027;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[43];;
+R22;invalid-time-027;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(43, 43)];;
+R22;invalid-time-027;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-027;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.0637583999960043
+R22;invalid-time-027;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.4351948000003176
+R22;invalid-time-027;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.0184196999980486
+R22;invalid-room-019;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[59];;
+R22;invalid-room-019;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(59, 0)];;
+R22;invalid-room-019;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-019;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.20294690000082483
+R22;invalid-room-019;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.6577887000021292
+R22;invalid-room-019;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.03375369999776012
+R22;invalid-time-024;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[46];;
+R22;invalid-time-024;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(46, 46)];;
+R22;invalid-time-024;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-024;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.44365689999904134
+R22;invalid-time-024;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.07818789999873843
+R22;invalid-time-024;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.38934040000094683
+R22;invalid-room-033;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[43];;
+R22;invalid-room-033;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(43, 0)];;
+R22;invalid-room-033;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-033;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;1.4743677000005846
+R22;invalid-room-033;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.03960000000006403
+R22;invalid-room-033;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.17362380000122357
+R22;invalid-room-004;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[65];;
+R22;invalid-room-004;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(65, 0)];;
+R22;invalid-room-004;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-004;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.4397384000039892
+R22;invalid-room-004;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.48655780000262894
+R22;invalid-room-004;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.22397450000062236
+R22;invalid-time-014;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[46];;
+R22;invalid-time-014;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(46, 46)];;
+R22;invalid-time-014;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-014;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.3860755000023346
+R22;invalid-time-014;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.0036854999998467974
+R22;invalid-time-014;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.0603387000010116
+R13;invalid-room-017;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[55];;
+R13;invalid-room-017;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(55, 0)];;
+R13;invalid-room-017;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-017;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.08127429999876767
+R13;invalid-room-017;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.24632299999939278
+R13;invalid-room-017;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.07270530000096187
+R22;invalid-room-049;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[52];;
+R22;invalid-room-049;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(52, 0)];;
+R22;invalid-room-049;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-049;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.20804540000244742
+R22;invalid-room-049;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.1362364999986312
+R22;invalid-room-049;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.16054739999526646
+R22;invalid-time-046;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[44];;
+R22;invalid-time-046;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(44, 44)];;
+R22;invalid-time-046;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-046;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.17942889999903855
+R22;invalid-time-046;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.22426849999828846
+R22;invalid-time-046;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.0403351000022667
+R13;invalid-time-022;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[57];;
+R13;invalid-time-022;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(57, 57)];;
+R13;invalid-time-022;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-022;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.302614000000176
+R13;invalid-time-022;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.30233509999743546
+R13;invalid-time-022;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.18026949999693898
+R22;invalid-room-030;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[35];;
+R22;invalid-room-030;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(35, 0)];;
+R22;invalid-room-030;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-030;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.043481900000188034
+R22;invalid-room-030;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.4438728999994055
+R22;invalid-room-030;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.058845600000495324
+R22;invalid-room-045;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[56];;
+R22;invalid-room-045;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(56, 0)];;
+R22;invalid-room-045;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-045;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.18199639999875217
+R22;invalid-room-045;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.09441289999813307
+R22;invalid-room-045;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.08098039999822504
+R13;invalid-time-048;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[50];;
+R13;invalid-time-048;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(50, 50)];;
+R13;invalid-time-048;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-048;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.09582719999889378
+R13;invalid-time-048;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.07928499999979977
+R13;invalid-time-048;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.016717200000130106
+R13;invalid-room-048;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[56];;
+R13;invalid-room-048;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(56, 0)];;
+R13;invalid-room-048;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-048;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.04088029999911669
+R13;invalid-room-048;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.07186079999883077
+R13;invalid-room-048;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.014818000003288034
+R13;invalid-time-015;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[41];;
+R13;invalid-time-015;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(41, 41)];;
+R13;invalid-time-015;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-015;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.2959649999975227
+R13;invalid-time-015;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.7490883000027679
+R13;invalid-time-015;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.4497021000024688
+R13;invalid-room-018;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[42];;
+R13;invalid-room-018;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(42, 0)];;
+R13;invalid-room-018;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-018;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.4592067000012321
+R13;invalid-room-018;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.02133770000000368
+R13;invalid-room-018;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.36124439999912283
+R13;invalid-time-026;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[48];;
+R13;invalid-time-026;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(48, 48)];;
+R13;invalid-time-026;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-026;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.2789912000007462
+R13;invalid-time-026;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.3696767000001273
+R13;invalid-time-026;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.38289220000297064
+R13;invalid-room-025;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[62];;
+R13;invalid-room-025;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(62, 0)];;
+R13;invalid-room-025;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-025;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.09664310000152909
+R13;invalid-room-025;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.7029344999973546
+R13;invalid-room-025;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.11781509999855189
+R22;invalid-time-023;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[40];;
+R22;invalid-time-023;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(40, 40)];;
+R22;invalid-time-023;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-023;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;1.1326232999999775
+R22;invalid-time-023;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.2668541999992158
+R22;invalid-time-023;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.6932512999992468
+R22;invalid-time-010;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[50];;
+R22;invalid-time-010;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(50, 50)];;
+R22;invalid-time-010;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-010;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-1.1625571000040509
+R22;invalid-time-010;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.39427330000035
+R22;invalid-time-010;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.8332196000010299
+R22;invalid-time-037;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[48];;
+R22;invalid-time-037;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(48, 48)];;
+R22;invalid-time-037;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-037;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.7012008000019705
+R22;invalid-time-037;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.2944573999993736
+R22;invalid-time-037;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.19888580000406364
+R13;invalid-time-019;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[39];;
+R13;invalid-time-019;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(39, 39)];;
+R13;invalid-time-019;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-019;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.17298339999979362
+R13;invalid-time-019;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.280159799996909
+R13;invalid-time-019;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.11752699999851757
+R22;invalid-room-036;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[49];;
+R22;invalid-room-036;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(49, 0)];;
+R22;invalid-room-036;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-036;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.48559730000124546
+R22;invalid-room-036;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.6476922999972885
+R22;invalid-room-036;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.36082209999949555
+R13;invalid-time-023;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[40];;
+R13;invalid-time-023;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(40, 40)];;
+R13;invalid-time-023;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-023;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.38111229999776697
+R13;invalid-time-023;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.3774677999972482
+R13;invalid-time-023;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.3338233000031323
+R22;invalid-time-032;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[42];;
+R22;invalid-time-032;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(42, 42)];;
+R22;invalid-time-032;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-032;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;1.6559171000044444
+R22;invalid-time-032;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.6130413999999291
+R22;invalid-time-032;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.169264000000112
+R22;invalid-time-038;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[55];;
+R22;invalid-time-038;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(55, 55)];;
+R22;invalid-time-038;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-038;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.9774064000012004
+R22;invalid-time-038;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.27221109999663895
+R22;invalid-time-038;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.13534319999962463
+R22;invalid-time-021;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[42];;
+R22;invalid-time-021;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(42, 42)];;
+R22;invalid-time-021;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-021;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.46789849999549915
+R22;invalid-time-021;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.31857210000089253
+R22;invalid-time-021;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.01050770000074408
+R13;invalid-time-020;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[46];;
+R13;invalid-time-020;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(46, 46)];;
+R13;invalid-time-020;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-020;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.2867638999996416
+R13;invalid-time-020;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.37263660000098753
+R13;invalid-time-020;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.2441913000002387
+R22;invalid-room-003;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[66];;
+R22;invalid-room-003;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(66, 0)];;
+R22;invalid-room-003;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-003;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.4319652000012866
+R22;invalid-room-003;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.012192099999083439
+R22;invalid-room-003;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.3266117999992275
+R13;invalid-time-031;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[31];;
+R13;invalid-time-031;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(31, 31)];;
+R13;invalid-time-031;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-031;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.18167990000074496
+R13;invalid-time-031;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.05012929999793414
+R13;invalid-time-031;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.9068904999985534
+R22;invalid-room-040;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[37];;
+R22;invalid-room-040;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(37, 0)];;
+R22;invalid-room-040;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-040;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.42010669999945094
+R22;invalid-room-040;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.9338790999972844
+R22;invalid-room-040;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.4267784000039683
+R22;invalid-time-029;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[50];;
+R22;invalid-time-029;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(50, 50)];;
+R22;invalid-time-029;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-029;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.050079000004188856
+R22;invalid-time-029;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.024948599999333965
+R22;invalid-time-029;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.09647419999964768
+R13;invalid-room-035;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[53];;
+R13;invalid-room-035;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(53, 0)];;
+R13;invalid-room-035;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-035;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.08071140000174637
+R13;invalid-room-035;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.10927809999702731
+R13;invalid-room-035;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.007533200001489604
+R22;invalid-time-050;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[42];;
+R22;invalid-time-050;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(42, 42)];;
+R22;invalid-time-050;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-050;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;1.4952259000019694
+R22;invalid-time-050;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;1.2629726999984996
+R22;invalid-time-050;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.4553566000031424
+R22;invalid-room-035;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[53];;
+R22;invalid-room-035;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(53, 0)];;
+R22;invalid-room-035;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-035;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;21.431139899999835
+R22;invalid-room-035;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;3.2819288999999117
+R22;invalid-room-035;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-1.417294500002754
+R22;invalid-room-001;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[66];;
+R22;invalid-room-001;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(66, 0)];;
+R22;invalid-room-001;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-001;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-1.4956720000009227
+R22;invalid-room-001;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;6.089217400000052
+R22;invalid-room-001;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-2.5431362000017543
+R13;invalid-room-033;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[43];;
+R13;invalid-room-033;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(43, 0)];;
+R13;invalid-room-033;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-033;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;1.3130611999986286
+R13;invalid-room-033;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-1.6914313000052061
+R13;invalid-room-033;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-4.706711200004065
+R22;invalid-room-009;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[51];;
+R22;invalid-room-009;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(51, 0)];;
+R22;invalid-room-009;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-009;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;1.061806699999579
+R22;invalid-room-009;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;2.710220400000253
+R22;invalid-room-009;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-1.1073691999990842
+R22;invalid-time-048;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[50];;
+R22;invalid-time-048;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(50, 50)];;
+R22;invalid-time-048;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-048;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;1.2329303000005893
+R22;invalid-time-048;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;3.2475664999983564
+R22;invalid-time-048;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.47925490000125137
+R22;invalid-room-047;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[52];;
+R22;invalid-room-047;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(52, 0)];;
+R22;invalid-room-047;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-047;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.0959292999941681
+R22;invalid-room-047;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.7137808000006771
+R22;invalid-room-047;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;1.3581389999999374
+R13;invalid-time-002;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[36];;
+R13;invalid-time-002;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(36, 36)];;
+R13;invalid-time-002;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-002;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;1.4580889999997453
+R13;invalid-time-002;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;3.508878699998604
+R13;invalid-time-002;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.06613450000077137
+R22;invalid-time-005;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[41];;
+R22;invalid-time-005;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(41, 41)];;
+R22;invalid-time-005;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-005;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.14628100000118138
+R22;invalid-time-005;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.17266989999916404
+R22;invalid-time-005;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.34762189999673865
+R22;invalid-time-035;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[43];;
+R22;invalid-time-035;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(43, 43)];;
+R22;invalid-time-035;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-035;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.44719720000284724
+R22;invalid-time-035;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.2955362000029709
+R22;invalid-time-035;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.552555599999323
+R13;invalid-room-039;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[62];;
+R13;invalid-room-039;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(62, 0)];;
+R13;invalid-room-039;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-039;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.3723115000029793
+R13;invalid-room-039;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.2693378000003577
+R13;invalid-room-039;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.02300209999884828
+R22;invalid-room-018;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[40];;
+R22;invalid-room-018;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(40, 0)];;
+R22;invalid-room-018;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-018;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-1.0170273000003363
+R22;invalid-room-018;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.1712915999996767
+R22;invalid-room-018;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.44173009999940405
+R13;invalid-time-008;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[58];;
+R13;invalid-time-008;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(58, 58)];;
+R13;invalid-time-008;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-008;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.30063180000070133
+R13;invalid-time-008;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.5902686000044923
+R13;invalid-time-008;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.24607369999648654
+R22;invalid-room-005;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[70];;
+R22;invalid-room-005;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(70, 0)];;
+R22;invalid-room-005;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-005;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.27663870000105817
+R22;invalid-room-005;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.1011235999976634
+R22;invalid-room-005;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.0501440999978513
+R22;invalid-time-008;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[58];;
+R22;invalid-time-008;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(58, 58)];;
+R22;invalid-time-008;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-008;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.44221700000343844
+R22;invalid-time-008;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.03536090000125114
+R22;invalid-time-008;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.5356128999992507
+R13;invalid-room-045;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[60];;
+R13;invalid-room-045;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(60, 0)];;
+R13;invalid-room-045;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-045;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.030472599999484373
+R13;invalid-room-045;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.2883597000000009
+R13;invalid-room-045;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.19153880000158097
+R22;invalid-room-006;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[34];;
+R22;invalid-room-006;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(34, 0)];;
+R22;invalid-room-006;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-006;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.43766039999900386
+R22;invalid-room-006;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.11730750000060652
+R22;invalid-room-006;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.45445639999888954
+R13;invalid-time-032;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[42];;
+R13;invalid-time-032;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(42, 42)];;
+R13;invalid-time-032;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-032;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.6968033000011928
+R13;invalid-time-032;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.2192137999991246
+R13;invalid-time-032;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.34444040000016685
+R22;invalid-time-040;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[30];;
+R22;invalid-time-040;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(30, 30)];;
+R22;invalid-time-040;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-040;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.5807655999960843
+R22;invalid-time-040;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.18109679999906803
+R22;invalid-time-040;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.21734420000211685
+R13;invalid-time-003;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[33];;
+R13;invalid-time-003;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(33, 33)];;
+R13;invalid-time-003;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-003;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.1035254000016721
+R13;invalid-time-003;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.28134510000018054
+R13;invalid-time-003;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.3138795000013488
+R13;invalid-room-002;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[58];;
+R13;invalid-room-002;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(58, 0)];;
+R13;invalid-room-002;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-002;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;1.0;0.2416627000020526
+R13;invalid-room-002;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.3869873000039661
+R13;invalid-room-002;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;1.0;0.4709401000000071
+R22;invalid-time-013;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[41];;
+R22;invalid-time-013;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(41, 41)];;
+R22;invalid-time-013;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-013;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.32742099999813945
+R22;invalid-time-013;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.08839709999665502
+R22;invalid-time-013;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.7507073000015225
+R22;invalid-room-016;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[54];;
+R22;invalid-room-016;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(54, 0)];;
+R22;invalid-room-016;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-016;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.3115284999985306
+R22;invalid-room-016;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.12378259999968577
+R22;invalid-room-016;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.2584994999997434
+R22;invalid-time-007;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[46];;
+R22;invalid-time-007;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(46, 46)];;
+R22;invalid-time-007;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-007;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.00404030000208877
+R22;invalid-time-007;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.02870930000062799
+R22;invalid-time-007;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.24140900000202237
+R22;invalid-time-041;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[52];;
+R22;invalid-time-041;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(52, 52)];;
+R22;invalid-time-041;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-041;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-1.040568300002633
+R22;invalid-time-041;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.08929209999769228
+R22;invalid-time-041;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.14029759999903035
+R22;invalid-time-015;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[41];;
+R22;invalid-time-015;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(41, 41)];;
+R22;invalid-time-015;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-015;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.7587690000000293
+R22;invalid-time-015;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.2863913000037428
+R22;invalid-time-015;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.3696628999969107
+R22;invalid-time-006;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[39];;
+R22;invalid-time-006;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(39, 39)];;
+R22;invalid-time-006;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-006;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.525608200005081
+R22;invalid-time-006;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.21201319999818224
+R22;invalid-time-006;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.13896229999954812
+R13;invalid-room-019;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[57];;
+R13;invalid-room-019;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(57, 0)];;
+R13;invalid-room-019;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-019;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.5016875999972399
+R13;invalid-room-019;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.280936399998609
+R13;invalid-room-019;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.2943000999985088
+R22;invalid-time-009;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[42];;
+R22;invalid-time-009;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(42, 42)];;
+R22;invalid-time-009;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-009;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.2075146000024688
+R22;invalid-time-009;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.2948694999977306
+R22;invalid-time-009;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.5640933000031509
+R22;invalid-time-031;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[31];;
+R22;invalid-time-031;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(31, 31)];;
+R22;invalid-time-031;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-031;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.17337730000144802
+R22;invalid-time-031;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.2767391999987012
+R22;invalid-time-031;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.1347055999976874
+R13;invalid-time-001;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[46];;
+R13;invalid-time-001;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(46, 46)];;
+R13;invalid-time-001;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-001;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.5659655000054045
+R13;invalid-time-001;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.6399941000017861
+R13;invalid-time-001;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.4804374999985157
+R22;invalid-room-023;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[48];;
+R22;invalid-room-023;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(48, 0)];;
+R22;invalid-room-023;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-023;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.4353274000022793
+R22;invalid-room-023;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.31074509999962174
+R22;invalid-room-023;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.43001340000046184
+R13;invalid-room-040;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[36];;
+R13;invalid-room-040;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(36, 0)];;
+R13;invalid-room-040;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-040;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.515002000003733
+R13;invalid-room-040;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.08005700000285287
+R13;invalid-room-040;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.9963710000047286
+R22;invalid-time-017;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[39];;
+R22;invalid-time-017;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(39, 39)];;
+R22;invalid-time-017;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-017;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.5367579999983718
+R22;invalid-time-017;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.2553976999988663
+R22;invalid-time-017;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.34202319999894826
+R13;invalid-time-012;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[50];;
+R13;invalid-time-012;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(50, 50)];;
+R13;invalid-time-012;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-012;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.3452433000020392
+R13;invalid-time-012;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.14242409999860683
+R13;invalid-time-012;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.10599530000035884
+R22;invalid-room-041;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[65];;
+R22;invalid-room-041;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(65, 0)];;
+R22;invalid-room-041;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-041;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.21034690000306
+R22;invalid-room-041;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.39879149999978836
+R22;invalid-room-041;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.22004580000066198
+R13;invalid-room-036;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[46];;
+R13;invalid-room-036;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(46, 0)];;
+R13;invalid-room-036;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-036;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;1.0;0.19720139999844832
+R13;invalid-room-036;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.5106559000014386
+R13;invalid-room-036;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;1.0;-0.017313100001047133
+R13;invalid-time-038;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[55];;
+R13;invalid-time-038;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(55, 55)];;
+R13;invalid-time-038;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-038;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.12449229999765521
+R13;invalid-time-038;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.5754450999993423
+R13;invalid-time-038;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.31999419999920065
+R13;invalid-time-007;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[46];;
+R13;invalid-time-007;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(46, 46)];;
+R13;invalid-time-007;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-007;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.4709457000026305
+R13;invalid-time-007;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;7.307552799997211
+R13;invalid-time-007;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-4.117575099997339
+R13;invalid-room-027;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[52];;
+R13;invalid-room-027;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(52, 0)];;
+R13;invalid-room-027;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-027;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.8569656000036048
+R13;invalid-room-027;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-1.9579464000016742
+R13;invalid-room-027;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-5.109828399999969
+R13;invalid-room-008;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[53];;
+R13;invalid-room-008;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(53, 0)];;
+R13;invalid-room-008;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-008;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;2.7419472000001406
+R13;invalid-room-008;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.7683894999972836
+R13;invalid-room-008;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.5881497000009404
+R13;invalid-room-010;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[62];;
+R13;invalid-room-010;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(62, 0)];;
+R13;invalid-room-010;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-010;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;1.0;-0.1003173000026436
+R13;invalid-room-010;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;1.0;0.9711258999996062
+R13;invalid-room-010;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;1.0;1.1865433000020857
+R13;invalid-time-044;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[47];;
+R13;invalid-time-044;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(47, 47)];;
+R13;invalid-time-044;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-044;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;2.1826497000001837
+R13;invalid-time-044;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-2.2972948999995424
+R13;invalid-time-044;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.16746219999913592
+R22;invalid-room-046;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[59];;
+R22;invalid-room-046;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(59, 0)];;
+R22;invalid-room-046;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-046;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.2779779000047711
+R22;invalid-room-046;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.39439929999934975
+R22;invalid-room-046;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.9519056999997701
+R13;invalid-room-047;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[52];;
+R13;invalid-room-047;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(52, 0)];;
+R13;invalid-room-047;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-047;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;1.4165552999984357
+R13;invalid-room-047;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.6844926000012492
+R13;invalid-room-047;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.05688459999510087
+R13;invalid-room-011;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[48];;
+R13;invalid-room-011;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(48, 0)];;
+R13;invalid-room-011;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-011;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.5222589000004518
+R13;invalid-room-011;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.05363489999945159
+R13;invalid-room-011;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.5721819999998843
+R13;invalid-time-024;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[46];;
+R13;invalid-time-024;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(46, 46)];;
+R13;invalid-time-024;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-024;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.3979261000022234
+R13;invalid-time-024;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.44100840000101016
+R13;invalid-time-024;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.3729911999980686
+R13;invalid-room-001;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[69];;
+R13;invalid-room-001;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(69, 0)];;
+R13;invalid-room-001;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-001;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.705763100002514
+R13;invalid-room-001;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.3598624000005657
+R13;invalid-room-001;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.6270630999970308
+R13;invalid-room-022;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[61];;
+R13;invalid-room-022;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(61, 0)];;
+R13;invalid-room-022;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-022;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;3.705817299996852
+R13;invalid-room-022;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-1.2546959000028437
+R13;invalid-room-022;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;2.6238101000017195
+R22;invalid-room-012;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[57];;
+R22;invalid-room-012;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(57, 0)];;
+R22;invalid-room-012;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-012;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.0033382000001438428
+R22;invalid-room-012;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;2.172551799998473
+R22;invalid-room-012;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;3.959363800000574
+R13;invalid-room-049;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[51];;
+R13;invalid-room-049;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(51, 0)];;
+R13;invalid-room-049;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-049;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.3006029000025592
+R13;invalid-room-049;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-2.2798528999992413
+R13;invalid-room-049;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-1.0757926000005682
+R22;invalid-room-017;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[57];;
+R22;invalid-room-017;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(57, 0)];;
+R22;invalid-room-017;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-017;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;3.5337371000023268
+R22;invalid-room-017;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;5.83352649999506
+R22;invalid-room-017;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.9745316000007733
+R13;invalid-time-028;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[43];;
+R13;invalid-time-028;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(43, 43)];;
+R13;invalid-time-028;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-028;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-2.500433699999121
+R13;invalid-time-028;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.31483210000078543
+R13;invalid-time-028;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.48339259999920614
+R13;invalid-time-010;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[50];;
+R13;invalid-time-010;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(50, 50)];;
+R13;invalid-time-010;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-010;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;2.3999256000024616
+R13;invalid-time-010;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;1.450745400001324
+R13;invalid-time-010;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;6.08475879999969
+R13;invalid-room-012;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[55];;
+R13;invalid-room-012;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(55, 0)];;
+R13;invalid-room-012;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-012;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.14155099999697995
+R13;invalid-room-012;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;2.1462532000005012
+R13;invalid-room-012;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;3.3167654999961087
+R22;invalid-time-018;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[54];;
+R22;invalid-time-018;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(54, 54)];;
+R22;invalid-time-018;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-018;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.4050195999989228
+R22;invalid-time-018;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;2.0338590999999724
+R22;invalid-time-018;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;2.703560499998275
+R22;invalid-time-016;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[41];;
+R22;invalid-time-016;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(41, 41)];;
+R22;invalid-time-016;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-016;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-2.5719889999963925
+R22;invalid-time-016;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.6528222000015376
+R22;invalid-time-016;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.2081363000033889
+R13;invalid-time-037;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[48];;
+R13;invalid-time-037;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(48, 48)];;
+R13;invalid-time-037;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-037;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-4.861992800000735
+R13;invalid-time-037;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.34075469999879715
+R13;invalid-time-037;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.6239393999967433
+R13;invalid-room-020;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[55];;
+R13;invalid-room-020;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(55, 0)];;
+R13;invalid-room-020;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-020;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;5.63432549999925
+R13;invalid-room-020;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;2.636730300000636
+R13;invalid-room-020;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;1.2198504999942088
+R13;invalid-time-035;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[43];;
+R13;invalid-time-035;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(43, 43)];;
+R13;invalid-time-035;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-time-035;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.7601782999990974
+R13;invalid-time-035;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.24498740000126418
+R13;invalid-time-035;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.10161580000203685
+R22;invalid-room-032;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[47];;
+R22;invalid-room-032;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(47, 0)];;
+R22;invalid-room-032;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-032;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.26458049999928335
+R22;invalid-room-032;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;-0.6500515000006999
+R22;invalid-room-032;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.5479787999975088
+R22;invalid-room-011;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[42];;
+R22;invalid-room-011;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(42, 0)];;
+R22;invalid-room-011;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-011;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.5652092000018456
+R22;invalid-room-011;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.7354863000000478
+R22;invalid-room-011;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.19818020000093384
+R22;invalid-room-037;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[39];;
+R22;invalid-room-037;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(39, 0)];;
+R22;invalid-room-037;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-room-037;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.1796649999996589
+R22;invalid-room-037;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.14919410000220523
+R22;invalid-room-037;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.026364400000602473
+R13;invalid-room-007;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[53];;
+R13;invalid-room-007;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(53, 0)];;
+R13;invalid-room-007;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-007;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.005445800001325551
+R13;invalid-room-007;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.8272513000010804
+R13;invalid-room-007;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.36348609999913606
+R22;invalid-time-034;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[37];;
+R22;invalid-time-034;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(37, 37)];;
+R22;invalid-time-034;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-034;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.4843679000005068
+R22;invalid-time-034;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.691021800001181
+R22;invalid-time-034;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.42378699999972014
+R22;invalid-time-044;invalid_time;full;6;common_primary_optimum;ok;6;6;True;[47];;
+R22;invalid-time-044;invalid_time;full;6;common_lex_optimum;ok;3;3;True;[(47, 47)];;
+R22;invalid-time-044;invalid_time;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R22;invalid-time-044;invalid_time;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;-0.26410459999897284
+R22;invalid-time-044;invalid_time;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.5665673000003153
+R22;invalid-time-044;invalid_time;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;0.09906629999750294
+R13;invalid-room-034;invalid_room;full;6;common_primary_optimum;ok;6;6;True;[47];;
+R13;invalid-room-034;invalid_room;full;6;common_lex_optimum;ok;3;3;True;[(47, 0)];;
+R13;invalid-room-034;invalid_room;full;6;feasibility_consistency;ok;6;6;True;['solved'];;
+R13;invalid-room-034;invalid_room;full;6;paired_A_B_kernel;ok;2;2;True;A=solved, B=solved;0.0;0.4116396000026725
+R13;invalid-room-034;invalid_room;full;6;paired_A_B_partial-meet;ok;2;2;True;A=solved, B=solved;0.0;0.761297499997454
+R13;invalid-room-034;invalid_room;full;6;paired_A_B_maxsat;ok;2;2;True;A=solved, B=solved;0.0;-0.17477129999679164

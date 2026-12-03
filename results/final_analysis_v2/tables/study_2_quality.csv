@@ -1,0 +1,13 @@
+﻿algorithm;perturbation_type;perturbation_count;directly_invalidated_beliefs;total_changes;additional_changes;professor_changes;time_changes;room_changes;changed_sections;normalized_hamming_distance;hamming_per_perturbation
+kernel-reiter;invalid_room;28.66;52.82;53.0;0.18;0.0;0.18;52.82;28.56;0.10037878787878783;1.8495978470683665
+kernel-reiter;invalid_time;44.04;44.04;44.04;0.0;0.0;44.04;0.0;39.34;0.08340909090909086;1.0
+kernel-reiter-lex;invalid_room;28.66;52.82;53.0;0.18;0.0;0.0;53.0;28.58;0.10037878787878783;1.8495978470683665
+kernel-reiter-lex;invalid_time;44.04;44.04;44.04;0.0;0.0;44.04;0.0;39.34;0.08340909090909086;1.0
+maxsat-rc2;invalid_room;28.66;52.82;53.0;0.18;0.0;0.16;52.84;28.56;0.10037878787878783;1.8495978470683665
+maxsat-rc2;invalid_time;44.04;44.04;44.04;0.0;0.0;44.04;0.0;39.34;0.08340909090909086;1.0
+maxsat-rc2-lex;invalid_room;28.66;52.82;53.0;0.18;0.0;0.0;53.0;28.52;0.10037878787878783;1.8495978470683665
+maxsat-rc2-lex;invalid_time;44.04;44.04;44.04;0.0;0.0;44.04;0.0;39.34;0.08340909090909086;1.0
+partial-meet-reiter;invalid_room;28.66;52.82;53.0;0.18;0.0;0.02;52.98;28.56;0.10037878787878783;1.8495978470683665
+partial-meet-reiter;invalid_time;44.04;44.04;44.04;0.0;0.0;44.04;0.0;39.34;0.08340909090909086;1.0
+partial-meet-reiter-lex;invalid_room;28.66;52.82;53.0;0.18;0.0;0.0;53.0;28.58;0.10037878787878783;1.8495978470683665
+partial-meet-reiter-lex;invalid_time;44.04;44.04;44.04;0.0;0.0;44.04;0.0;39.34;0.08340909090909086;1.0

@@ -1,0 +1,4 @@
+﻿scenario_id;family;hd_A;hd_B;time_changes_A;time_changes_B;time_changes_avoided;runtime_seconds_A;runtime_seconds_B;runtime_delta_B_minus_A;room_changes_A;professor_changes_A;changed_sections_A;room_changes_B;professor_changes_B;changed_sections_B;runtime_ratio_B_A;runtime_change_pct;improved
+peak-room-single-001;kernel;4;4;2;0;2;34.957877499982715;33.41879890020937;-1.5390785997733474;2;0;1;4;0;2;0.9559733396349904;-4.402666036500957;True
+peak-room-single-001;partial-meet;4;4;0;0;0;58.73489319998771;60.05759270000272;1.3226995000150126;4;0;2;4;0;2;1.0225198247234626;2.251982472346259;False
+peak-room-single-001;maxsat;4;4;2;0;2;12.22637900011614;12.488771999953316;0.2623929998371768;2;0;3;4;0;3;1.0214612192076398;2.146121920763977;True
