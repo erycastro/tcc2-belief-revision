@@ -5,7 +5,6 @@ from timetable_revision.io.professor_preferences_loader import (
     load_professor_preferences,
 )
 from timetable_revision.io.sigaa_dataframe import (
-    build_allocation_candidates,
     explode_sigaa_allocations,
     load_sigaa_dataframe,
     build_room_decision_candidates,
@@ -44,53 +43,6 @@ def test_explodes_sigaa_allocations():
     )
     assert first["horario"] == "QUI 10:00-12:00"
 
-
-def test_builds_allocation_candidates():
-    dataframe = load_sigaa_dataframe(
-        SIGAA_FILE
-    )
-
-    allocations = explode_sigaa_allocations(
-        dataframe
-    )
-
-    preferences = load_professor_preferences(
-        PREFERENCES_FILE
-    )
-
-    candidates = build_allocation_candidates(
-        allocations,
-        preferences,
-    )
-
-    selected = candidates[
-        (
-            candidates["disciplina"]
-            == "QXD0176"
-        )
-        & (
-            candidates["turma"]
-            == "01A"
-        )
-        & (
-            candidates["horario"]
-            == "QUI 10:00-12:00"
-        )
-    ]
-
-    assert set(
-        selected["docente_candidato"]
-    ) == {
-        "RENAN GOMES VIEIRA",
-        "ATILIO GOMES LUIZ",
-    }
-
-    assert set(
-        selected["prioridade"]
-    ) == {
-        1,
-        2,
-    }
 
 def test_course_name_is_preserved_in_decision_candidates():
     allocations = pd.DataFrame(
@@ -188,3 +140,41 @@ def test_course_name_is_preserved_in_room_candidates():
         ]
         == "APRENDIZADO DE MÁQUINA"
     )
+
+
+def test_builds_professor_decision_candidates():
+
+    dataframe = load_sigaa_dataframe(
+        SIGAA_FILE
+    )
+
+    allocations = explode_sigaa_allocations(
+        dataframe
+    )
+
+    preferences = load_professor_preferences(
+        PREFERENCES_FILE
+    )
+
+    candidates = build_professor_decision_candidates(
+        allocations,
+        preferences,
+    )
+
+    selected = candidates[
+        (candidates["disciplina"] == "QXD0176")
+        & (candidates["turma"] == "01A")
+    ]
+
+    assert set(
+        selected["docente_candidato"]
+    ) == {
+        "RENAN GOMES VIEIRA",
+        "ATILIO GOMES LUIZ",
+    }
+
+    assert set(
+        selected["prioridade"]
+    ) == {1, 2}
+
+    assert len(selected) == 2

@@ -152,57 +152,6 @@ def explode_sigaa_allocations(
     ]
 
 
-def build_allocation_candidates(
-    allocations: pd.DataFrame,
-    preferences: pd.DataFrame,
-) -> pd.DataFrame:
-    candidate_preferences = (
-        preferences.rename(
-            columns={
-                "docente":
-                    "docente_candidato",
-            }
-        )
-    )
-
-    candidate_preferences = (
-        candidate_preferences[
-            [
-                "disciplina",
-                "docente_candidato",
-                "prioridade",
-            ]
-        ]
-        .drop_duplicates()
-    )
-
-    candidates = allocations.merge(
-        candidate_preferences,
-        on="disciplina",
-        how="inner",
-    )
-
-    columns = [
-        "disciplina",
-        "turma",
-        "horario",
-        "docente_atual",
-        "docente_candidato",
-        "prioridade",
-        "matriculados",
-        "capacidade",
-    ]
-
-    columns = _include_course_name(
-        candidates,
-        columns,
-    )
-
-    return candidates[
-        columns
-    ]
-
-
 def collapse_allocations_to_sigaa(
     allocations: pd.DataFrame,
 ) -> pd.DataFrame:

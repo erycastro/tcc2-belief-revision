@@ -10,11 +10,6 @@ class ProfessorUnavailable:
     meeting: Meeting
 
 
-AllocationPerturbation: TypeAlias = (
-    ProfessorUnavailable
-)
-
-
 @dataclass(frozen=True)
 class InvalidTime:
     course_code: str

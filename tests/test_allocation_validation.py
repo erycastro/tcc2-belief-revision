@@ -4,7 +4,6 @@ import pytest
 from timetable_revision.application.allocation_validation import (
     AllocationInputError,
     validate_allocation_inputs,
-    validate_candidate_coverage,
 )
 
 
@@ -110,42 +109,4 @@ def test_rejects_course_without_candidates():
         validate_allocation_inputs(
             make_sigaa(),
             preferences,
-        )
-
-
-def test_rejects_missing_candidate_coverage():
-    allocations = pd.DataFrame(
-        [
-            {
-                "disciplina": "QXD0010",
-                "turma": "01A",
-                "horario": "SEG 08:00-10:00",
-                "docente_atual": "ATILIO",
-            },
-            {
-                "disciplina": "QXD0010",
-                "turma": "01A",
-                "horario": "TER 08:00-10:00",
-                "docente_atual": "ATILIO",
-            },
-        ]
-    )
-
-    candidates = pd.DataFrame(
-        [
-            {
-                "disciplina": "QXD0010",
-                "turma": "01A",
-                "horario": "SEG 08:00-10:00",
-            }
-        ]
-    )
-
-    with pytest.raises(
-        AllocationInputError,
-        match="sem nenhum candidato",
-    ):
-        validate_candidate_coverage(
-            allocations,
-            candidates,
         )

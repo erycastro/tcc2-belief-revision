@@ -1,0 +1,1 @@
+"""Infraestrutura auxiliar de testes."""

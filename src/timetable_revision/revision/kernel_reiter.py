@@ -1,9 +1,8 @@
+from timetable_revision.revision.base import SelectorEncoder
+
 from collections import deque
 from collections.abc import Sequence
 
-from timetable_revision.encoding.beliefs import (
-    BeliefEncoder,
-)
 from timetable_revision.revision.base import (
     UnrevisableBeliefBaseError,
     selectors_to_beliefs,
@@ -235,7 +234,7 @@ class ReiterKernelRevision:
     def revise(
         self,
         clauses: CNF,
-        belief_encoder: BeliefEncoder,
+        belief_encoder: SelectorEncoder,
     ) -> KernelRevisionResult:
         """
         Revisa a base por Kernel utilizando Reiter

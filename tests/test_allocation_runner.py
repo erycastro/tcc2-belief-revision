@@ -7,11 +7,11 @@ from timetable_revision.domain.allocation_perturbations import (
 from timetable_revision.domain.sigaa import (
     Meeting,
 )
-from timetable_revision.experiments.allocation_runner import (
+from tests.support.allocation_runner import (
     run_allocation_experiment_suite,
 )
+from tests.support.allocation_runner import AllocationDecisionScenario
 from timetable_revision.experiments.allocation_scenarios import (
-    AllocationDecisionScenario,
     AllocationDisruptionScenario,
 )
 

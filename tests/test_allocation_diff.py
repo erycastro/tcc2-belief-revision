@@ -1,76 +1,46 @@
-from pathlib import Path
+import pandas as pd
 
-from timetable_revision.application.allocation_revision_pipeline import (
-    run_allocation_kernel_revision,
-)
-from timetable_revision.domain.allocation_perturbations import (
-    ProfessorUnavailable,
-    InvalidRoom,
-    InvalidTime,
-)
-from timetable_revision.domain.sigaa import (
-    Meeting,
-)
-from timetable_revision.io.professor_preferences_loader import (
-    load_professor_preferences,
-)
-from timetable_revision.io.sigaa_dataframe import (
-    load_sigaa_dataframe,
+from timetable_revision.comparison.allocation_diff import (
+    compare_allocation_sigaa,
 )
 from timetable_revision.presentation.allocation_change_formatter import (
     format_allocation_changes,
 )
-from timetable_revision.comparison.allocation_diff import (
-    compare_allocation_sigaa,
-)
-import pandas as pd
-
-SIGAA_FILE = Path(
-    "data/sigaa/turmas.csv"
-)
-
-PREFERENCES_FILE = Path(
-    "data/sigaa/preferencias.csv"
-)
 
 
-def _run_revision():
-    sigaa = load_sigaa_dataframe(
-        SIGAA_FILE
+def _professor_changes():
+
+    original = pd.DataFrame([
+        {
+            "disciplina": "QXD0176",
+            "turma": "01A",
+            "meeting_index": index,
+            "horario": horario,
+            "docente": "RENAN GOMES VIEIRA",
+            "sala": "SALA A",
+        }
+        for index, horario in enumerate([
+            "QUI 10:00-12:00",
+            "SEX 10:00-12:00",
+        ])
+    ])
+
+    revised = original.copy()
+
+    revised["docente"] = "ATILIO GOMES LUIZ"
+
+    return compare_allocation_sigaa(
+        original,
+        revised,
     )
-
-    preferences = (
-        load_professor_preferences(
-            PREFERENCES_FILE
-        )
-    )
-
-    result = run_allocation_kernel_revision(
-        sigaa,
-        preferences,
-        (
-            ProfessorUnavailable(
-                professor=(
-                    "RENAN GOMES VIEIRA"
-                ),
-                meeting=Meeting(
-                    "QUI",
-                    "10:00",
-                    "12:00",
-                ),
-            ),
-        ),
-    )
-
-    return result
 
 
 def test_detects_professor_change():
-    result = _run_revision()
+    changes = _professor_changes()
 
-    assert len(result.changes) == 1
+    assert len(changes) == 1
 
-    change = result.changes[0]
+    change = changes[0]
 
     assert change.course_code == "QXD0176"
     assert change.section_code == "01A"
@@ -87,10 +57,10 @@ def test_detects_professor_change():
 
 
 def test_formats_professor_change():
-    result = _run_revision()
+    changes = _professor_changes()
 
     report = format_allocation_changes(
-        result.changes
+        changes
     )
 
     assert "QXD0176" in report
@@ -108,6 +78,7 @@ def test_formats_professor_change():
 
     assert "QUI 10:00-12:00" in report
     assert "SEX 10:00-12:00" in report
+
 
 def test_compare_room_aware_allocation_detects_room_change():
     original = pd.DataFrame(

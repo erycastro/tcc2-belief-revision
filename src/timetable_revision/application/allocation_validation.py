@@ -20,66 +20,6 @@ def validate_allocation_inputs(
     _validate_current_professors(sigaa, preferences)
 
 
-def validate_candidate_coverage(
-    allocations: pd.DataFrame,
-    candidates: pd.DataFrame,
-) -> None:
-    """
-    Garante que nenhum encontro de nenhuma turma
-    foi perdido durante a geração de candidatos.
-    """
-
-    key_columns = [
-        "disciplina",
-        "turma",
-        "horario",
-    ]
-
-    expected = (
-        allocations[key_columns]
-        .drop_duplicates()
-    )
-
-    actual = (
-        candidates[key_columns]
-        .drop_duplicates()
-    )
-
-    comparison = expected.merge(
-        actual,
-        on=key_columns,
-        how="left",
-        indicator=True,
-    )
-
-    missing = comparison[
-        comparison["_merge"]
-        == "left_only"
-    ]
-
-    if missing.empty:
-        return
-
-    missing_descriptions = [
-        (
-            f"{row.disciplina}/"
-            f"{row.turma}/"
-            f"{row.horario}"
-        )
-        for row in missing.itertuples(
-            index=False
-        )
-    ]
-
-    raise AllocationInputError(
-        "Há encontros sem nenhum candidato "
-        "a docente: "
-        + ", ".join(
-            missing_descriptions
-        )
-    )
-
-
 def _validate_unique_sections(
     sigaa: pd.DataFrame,
 ) -> None:

@@ -1,13 +1,13 @@
 import pytest
-from timetable_revision.domain.instance import TimetableInstance
-from timetable_revision.domain.models import (
+from tests.support.synthetic_timetable.domain.instance import TimetableInstance
+from tests.support.synthetic_timetable.domain.models import (
     Assignment,
     Course,
     Professor,
     Room,
     Timeslot,
 )
-from timetable_revision.domain.solution import TimetableSolution
+from tests.support.synthetic_timetable.domain.solution import TimetableSolution
 
 @pytest.fixture
 def small_instance() -> TimetableInstance:

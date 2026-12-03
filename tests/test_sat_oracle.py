@@ -1,7 +1,7 @@
-from timetable_revision.domain.instance import TimetableInstance
-from timetable_revision.domain.solution import TimetableSolution
-from timetable_revision.encoding.constraints import HardConstraintEncoder
-from timetable_revision.encoding.variables import VariableMap
+from tests.support.synthetic_timetable.domain.instance import TimetableInstance
+from tests.support.synthetic_timetable.domain.solution import TimetableSolution
+from tests.support.synthetic_timetable.encoding.constraints import HardConstraintEncoder
+from tests.support.synthetic_timetable.encoding.variables import VariableMap
 from timetable_revision.sat.pysat_oracle import PySATOracle
 
 

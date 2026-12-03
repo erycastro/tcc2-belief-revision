@@ -1,11 +1,9 @@
-
 from dataclasses import dataclass
 
 import pandas as pd
 
 from timetable_revision.application.allocation_validation import (
     validate_allocation_inputs,
-    validate_candidate_coverage,
 )
 from timetable_revision.comparison.allocation_diff import (
     compare_allocation_sigaa,
@@ -15,38 +13,30 @@ from timetable_revision.comparison.hamming_distance import (
     semantic_hamming_distance,
 )
 from timetable_revision.domain.allocation_beliefs import (
-    AllocationBeliefBase,
     AllocationDecisionBeliefBase,
     TimeAllocationBelief,
 )
 from timetable_revision.domain.allocation_changes import AllocationChange
 from timetable_revision.domain.allocation_perturbations import (
     AllocationDecisionPerturbation,
-    AllocationPerturbation,
 )
 from timetable_revision.encoding.allocation_beliefs import (
-    AllocationBeliefEncoder,
     AllocationDecisionBeliefEncoder,
 )
 from timetable_revision.encoding.allocation_constraints import (
     AllocationDecisionHardConstraintEncoder,
-    AllocationHardConstraintEncoder,
 )
 from timetable_revision.encoding.allocation_decoder import (
     AllocationDecisionDecoder,
-    AllocationDecoder,
 )
 from timetable_revision.encoding.allocation_perturbations import (
     AllocationDecisionPerturbationEncoder,
-    AllocationPerturbationEncoder,
 )
 from timetable_revision.encoding.allocation_variables import (
     AllocationDecisionVariableMap,
-    AllocationVariableMap,
 )
 from timetable_revision.io.sigaa_dataframe import (
     add_meeting_indices,
-    build_allocation_candidates,
     build_professor_decision_candidates,
     build_room_decision_candidates,
     build_time_decision_candidates,
@@ -56,24 +46,13 @@ from timetable_revision.io.sigaa_dataframe import (
 from timetable_revision.io.time_window import (
     filter_time_candidates_by_window,
 )
-from timetable_revision.revision.kernel import ExactKernelRevision
 from timetable_revision.revision.kernel_reiter import ReiterKernelRevision
 from timetable_revision.revision.maxsat_rc2 import RC2MaxSATRevision
 from timetable_revision.revision.operator import RevisionOperator
-from timetable_revision.revision.partial_meet import (
-    ExactPartialMeetRevision,
-)
 from timetable_revision.revision.partial_meet_reiter import (
     ReiterPartialMeetRevision,
 )
 from timetable_revision.sat.pysat_oracle import PySATOracle
-
-
-@dataclass(frozen=True)
-class AllocationRevisionPipelineResult:
-    revised_sigaa: pd.DataFrame
-    revised_allocations: pd.DataFrame
-    changes: tuple[AllocationChange, ...]
 
 
 @dataclass(frozen=True)
@@ -85,149 +64,6 @@ class AllocationDecisionRevisionPipelineResult:
     maxsat_optimal_cost: int | None = None
     maxsat_secondary_optimal_cost: int | None = None
     maxsat_weighted_cost: int | None = None
-
-
-# ============================================================
-# Pipeline legado de alocacao
-# ============================================================
-
-def run_allocation_revision(
-    sigaa: pd.DataFrame,
-    preferences: pd.DataFrame,
-    perturbations: tuple[AllocationPerturbation, ...],
-    operator: RevisionOperator,
-) -> AllocationRevisionPipelineResult:
-
-    validate_allocation_inputs(sigaa, preferences)
-
-    allocations = explode_sigaa_allocations(sigaa)
-
-    candidates = build_allocation_candidates(
-        allocations,
-        preferences,
-    )
-
-    validate_candidate_coverage(allocations, candidates)
-
-    variable_map = AllocationVariableMap(candidates)
-
-    hard_clauses = AllocationHardConstraintEncoder(
-        candidates,
-        variable_map,
-    ).encode()
-
-    belief_base = AllocationBeliefBase.from_allocations(
-        allocations
-    )
-
-    belief_encoder = AllocationBeliefEncoder(
-        belief_base,
-        variable_map,
-    )
-
-    belief_clauses = belief_encoder.encode()
-
-    perturbation_encoder = AllocationPerturbationEncoder(
-        variable_map
-    )
-
-    perturbation_clauses: list[list[int]] = []
-
-    for perturbation in perturbations:
-        perturbation_clauses.extend(
-            perturbation_encoder.encode(perturbation)
-        )
-
-    clauses = (
-        hard_clauses
-        + belief_clauses
-        + perturbation_clauses
-    )
-
-    revision_result = operator.revise(
-        clauses,
-        belief_encoder,
-    )
-
-    decoder = AllocationDecoder(
-        variable_map,
-        candidates,
-    )
-
-    revised_allocations = decoder.decode(
-        revision_result.model
-    )
-
-    revised_sigaa = collapse_allocations_to_sigaa(
-        revised_allocations
-    )
-
-    changes = compare_allocation_sigaa(
-        sigaa,
-        revised_sigaa,
-    )
-
-    return AllocationRevisionPipelineResult(
-        revised_sigaa=revised_sigaa,
-        revised_allocations=revised_allocations,
-        changes=changes,
-    )
-
-
-def run_allocation_kernel_revision(
-    sigaa: pd.DataFrame,
-    preferences: pd.DataFrame,
-    perturbations: tuple[AllocationPerturbation, ...],
-) -> AllocationRevisionPipelineResult:
-
-    return run_allocation_revision(
-        sigaa=sigaa,
-        preferences=preferences,
-        perturbations=perturbations,
-        operator=ExactKernelRevision(PySATOracle()),
-    )
-
-
-def run_allocation_partial_meet_revision(
-    sigaa: pd.DataFrame,
-    preferences: pd.DataFrame,
-    perturbations: tuple[AllocationPerturbation, ...],
-) -> AllocationRevisionPipelineResult:
-
-    return run_allocation_revision(
-        sigaa=sigaa,
-        preferences=preferences,
-        perturbations=perturbations,
-        operator=ExactPartialMeetRevision(PySATOracle()),
-    )
-
-
-def run_allocation_reiter_kernel_revision(
-    sigaa: pd.DataFrame,
-    preferences: pd.DataFrame,
-    perturbations: tuple[AllocationPerturbation, ...],
-) -> AllocationRevisionPipelineResult:
-
-    return run_allocation_revision(
-        sigaa=sigaa,
-        preferences=preferences,
-        perturbations=perturbations,
-        operator=ReiterKernelRevision(PySATOracle()),
-    )
-
-
-def run_allocation_reiter_partial_meet_revision(
-    sigaa: pd.DataFrame,
-    preferences: pd.DataFrame,
-    perturbations: tuple[AllocationPerturbation, ...],
-) -> AllocationRevisionPipelineResult:
-
-    return run_allocation_revision(
-        sigaa=sigaa,
-        preferences=preferences,
-        perturbations=perturbations,
-        operator=ReiterPartialMeetRevision(PySATOracle()),
-    )
 
 
 # ============================================================

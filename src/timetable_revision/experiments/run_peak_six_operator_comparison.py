@@ -1,13 +1,13 @@
-
 """Compara os seis operadores no mesmo cenario real de 13 salas.
 
 Executar da raiz do projeto:
     python -m timetable_revision.experiments.run_peak_six_operator_comparison
 
-Reusa a leitura e a comparacao semantica do experimento RC2 anterior.
+Utiliza as entradas do cenario de saturacao e a validacao compartilhada.
 Nao modifica dados nem resultados anteriores.
 """
 
+import argparse
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -25,13 +25,119 @@ from timetable_revision.application.allocation_revision_pipeline import (
     run_allocation_decision_reiter_kernel_revision,
     run_allocation_decision_reiter_partial_meet_revision,
 )
-from timetable_revision.experiments.run_peak_maxsat_lex_comparison import (
-    INPUT_DIR,
-    SCENARIO_ID,
-    SEED,
-    _change_details,
-    _load_inputs,
-)
+from timetable_revision.domain.allocation_perturbations import InvalidRoom
+from timetable_revision.experiments.validation import _change_details
+
+
+INPUT_DIR = Path("results/room_reduction_13_peak_single_input")
+
+
+SCENARIO_ID = "peak-room-single-001"
+
+
+SEED = 999001
+
+
+EXPECTED_ROOM = "BLOCO 1 - LABORATORIO 3"
+
+
+def _read_csv(
+    filename: str,
+    *,
+    room_column: bool = False,
+) -> pd.DataFrame:
+    path = INPUT_DIR / filename
+
+    if not path.is_file():
+        raise FileNotFoundError(f"Entrada ausente: {path}")
+
+    dtype = {
+        "disciplina": str,
+        "turma": str,
+    }
+
+    if room_column:
+        dtype["sala"] = str
+
+    return pd.read_csv(
+        path,
+        sep=";",
+        encoding="utf-8-sig",
+        dtype=dtype,
+    )
+
+
+def _load_inputs():
+    sigaa = _read_csv("input_sigaa.csv")
+    preferences = _read_csv("input_preferences.csv")
+    rooms = _read_csv(
+        "input_rooms.csv",
+        room_column=True,
+    )
+    allocations = _read_csv(
+        "input_allocations.csv",
+        room_column=True,
+    )
+    scenarios = _read_csv(
+        "scenarios.csv",
+        room_column=True,
+    )
+
+    if (
+        len(sigaa) != 108
+        or len(allocations) != 210
+        or rooms["sala"].nunique() != 13
+    ):
+        raise ValueError(
+            "Entradas nao correspondem a "
+            "108 turmas, 210 encontros e 13 salas."
+        )
+
+    if len(scenarios) != 1:
+        raise ValueError(
+            "Esperada exatamente uma perturbacao "
+            "no arquivo scenarios.csv."
+        )
+
+    scenario = scenarios.iloc[0]
+
+    expected = {
+        "scenario_id": SCENARIO_ID,
+        "seed": str(SEED),
+        "disruption_type": "invalid_room",
+        "disciplina": "QXD0007",
+        "turma": "02A",
+        "sala": EXPECTED_ROOM,
+    }
+
+    for field, value in expected.items():
+        if str(scenario[field]).strip() != value:
+            raise ValueError(
+                f"Cenario divergente no campo {field}: "
+                f"encontrado={scenario[field]!r}, "
+                f"esperado={value!r}"
+            )
+
+    if int(scenario["perturbation_index"]) != 1:
+        raise ValueError(
+            "Esperado perturbation_index = 1."
+        )
+
+    perturbations = (
+        InvalidRoom(
+            course_code=str(scenario["disciplina"]),
+            section_code=str(scenario["turma"]),
+            room=str(scenario["sala"]),
+        ),
+    )
+
+    return (
+        sigaa,
+        preferences,
+        rooms,
+        allocations,
+        perturbations,
+    )
 
 
 OUTPUT_DIR = Path("results/peak_six_operator_comparison")
@@ -78,6 +184,66 @@ VARIANTS = (
 
 
 def main() -> None:
+
+    global OUTPUT_DIR
+
+    parser = argparse.ArgumentParser(
+        description=__doc__
+    )
+
+    parser.add_argument(
+        "--check-only",
+        action="store_true",
+    )
+
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=None,
+        help="Nova pasta para os resultados.",
+    )
+
+    args = parser.parse_args()
+
+    if args.check_only:
+
+        sigaa, preferences, rooms, allocations, perturbations = (
+            _load_inputs()
+        )
+
+        print("Cenario:", SCENARIO_ID)
+        print("Seed:", SEED)
+        print("Turmas:", len(sigaa))
+        print("Encontros:", len(allocations))
+        print("Salas:", rooms["sala"].nunique())
+        print("Perturbacoes:", len(perturbations))
+        print("Configuracoes:", len(VARIANTS))
+        print("Entradas experimentais: OK")
+        print("Nenhum operador foi executado.")
+
+        return
+
+    if args.output_dir is None:
+
+        parser.error(
+            "--output-dir e obrigatorio "
+            "para executar o experimento."
+        )
+
+    historical = OUTPUT_DIR.resolve()
+    requested = args.output_dir.resolve()
+
+    if (
+        requested == historical
+        or historical in requested.parents
+    ):
+
+        parser.error(
+            "A pasta historica esta protegida."
+        )
+
+    OUTPUT_DIR = requested
+
     if OUTPUT_DIR.exists():
         raise FileExistsError(
             f"Pasta de saida existente: {OUTPUT_DIR}. "

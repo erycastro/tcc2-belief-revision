@@ -1,15 +1,13 @@
-from timetable_revision.domain.beliefs import BeliefBase
-from timetable_revision.domain.instance import TimetableInstance
-from timetable_revision.domain.perturbations import RoomUnavailable
-from timetable_revision.domain.solution import TimetableSolution
-from timetable_revision.encoding.beliefs import BeliefEncoder
-from timetable_revision.encoding.constraints import HardConstraintEncoder
-from timetable_revision.encoding.perturbations import PerturbationEncoder
-from timetable_revision.encoding.variables import VariableMap
-from timetable_revision.revision.kernel import ExactKernelRevision
-from timetable_revision.revision.partial_meet import (
-    ExactPartialMeetRevision,
-)
+from tests.support.synthetic_timetable.domain.beliefs import BeliefBase
+from tests.support.synthetic_timetable.domain.instance import TimetableInstance
+from tests.support.synthetic_timetable.domain.perturbations import RoomUnavailable
+from tests.support.synthetic_timetable.domain.solution import TimetableSolution
+from tests.support.synthetic_timetable.encoding.beliefs import BeliefEncoder
+from tests.support.synthetic_timetable.encoding.constraints import HardConstraintEncoder
+from tests.support.synthetic_timetable.encoding.perturbations import PerturbationEncoder
+from tests.support.synthetic_timetable.encoding.variables import VariableMap
+from tests.support.exact_revision import ExactKernelRevision
+from tests.support.exact_revision import ExactPartialMeetRevision
 from timetable_revision.sat.pysat_oracle import PySATOracle
 
 

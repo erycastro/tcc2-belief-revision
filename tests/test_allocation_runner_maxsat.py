@@ -6,13 +6,11 @@ import pandas as pd
 from timetable_revision.domain.allocation_perturbations import (
     InvalidRoom,
 )
-from timetable_revision.experiments.allocation_runner import (
+from tests.support.allocation_runner import (
     run_allocation_experiment,
     run_allocation_experiment_suite,
 )
-from timetable_revision.experiments.allocation_scenarios import (
-    AllocationDecisionScenario,
-)
+from tests.support.allocation_runner import AllocationDecisionScenario
 
 
 def _inputs():
