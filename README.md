@@ -141,3 +141,13 @@ Os tempos de execução dependem do hardware, do sistema operacional, das versõ
 As consultas SAT e os tamanhos dos núcleos de insatisfatibilidade são registrados pelo oráculo utilizado em Kernel e Partial Meet. O campo `sat_max_core_size` corresponde ao maior UNSAT core retornado pelo solucionador, não necessariamente a um kernel minimal. As consultas internas do RC2 não foram instrumentadas na bateria final; valores ausentes nessas métricas não representam zero consultas.
 
 A implementação consolidada está identificada pelo commit `e4e95a1`; os resultados definitivos foram incorporados em `5233341`. Os manifestos preservam a proveniência histórica das execuções, inclusive hashes das entradas e, quando registrados, do código original anterior à refatoração. A regressão após a refatoração verificou 66 execuções selecionadas, sem reexecutar toda a bateria principal.
+
+## Licença
+
+O código-fonte deste projeto é disponibilizado sob a licença
+MIT, conforme o arquivo LICENSE.
+
+Os dados institucionais e resultados experimentais são
+disponibilizados para fins de reprodução científica.
+A licença MIT do código não se estende automaticamente
+aos dados de terceiros.
